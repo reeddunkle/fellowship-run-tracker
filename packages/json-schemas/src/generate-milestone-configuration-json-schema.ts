@@ -39,7 +39,7 @@ const program = E.gen(function* () {
   });
 
   // [KEEP] Pretty-printing is intentional for this
-  // @effect-diagnostics-next-line preferSchemaOverJson:off
+  // @effect-diagnostics-next-line globalJsonInEffect:off
   const contents = JSON.stringify(jsonSchema, null, 2);
 
   yield* fileSystem.writeFileString(resolvedOutputPath, `${contents}\n`);
@@ -49,8 +49,4 @@ const program = E.gen(function* () {
   });
 });
 
-program.pipe(
-  // @effect-diagnostics-next-line strictEffectProvide:off
-  E.provide(NodeServices.layer),
-  NodeRuntime.runMain,
-);
+program.pipe(E.provide(NodeServices.layer), NodeRuntime.runMain);

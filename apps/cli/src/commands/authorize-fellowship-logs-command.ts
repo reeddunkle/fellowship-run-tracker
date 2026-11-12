@@ -1,3 +1,4 @@
+import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Console from "effect/Console";
 import * as Command from "effect/cli/Command";
 import * as Flag from "effect/cli/Flag";
@@ -69,7 +70,13 @@ function makeThrowawayAuthorizationLayer(directory: string, path: Path.Path) {
     ),
   );
   const ConnectionLayer = FellowshipLogsConnection.layerNoDeps.pipe(
-    Layer.provide(Layer.mergeAll(DAOLayer, ProtectedValueStorageLayer)),
+    Layer.provide(
+      Layer.mergeAll(
+        DAOLayer,
+        ProtectedValueStorageLayer,
+        NodeCrypto.layerSecureRandom,
+      ),
+    ),
   );
   const AccessTokenLayer = FellowshipLogsAccessToken.layerNoDeps.pipe(
     Layer.provide(

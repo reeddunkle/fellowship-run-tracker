@@ -4,6 +4,7 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import type * as HttpClientResponse from "effect/http/HttpClientResponse";
+import type * as HttpMethod from "effect/http/HttpMethod";
 import * as HttpServer from "effect/http/HttpServer";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
 import * as Layer from "effect/Layer";
@@ -64,7 +65,7 @@ class HttpResponseParseError extends Data.TaggedError(
 
 type RequestOptions = {
   readonly body?: unknown;
-  readonly method?: HttpClientRequest.HttpClientRequest["method"];
+  readonly method?: HttpMethod.HttpMethod;
 };
 
 type ConfigurationRouteContext = {
@@ -365,7 +366,7 @@ describe("configuration routes", () => {
   describe("invalid request bodies", () => {
     function sendInvalidBody(
       getUrl: (urls: ConfigurationRouteContext["urls"]) => string,
-      method: HttpClientRequest.HttpClientRequest["method"],
+      method: HttpMethod.HttpMethod,
     ) {
       return runWithConfigurationLibrary({}, ({ urls }) => {
         return requestWithTextBody(getUrl(urls), {

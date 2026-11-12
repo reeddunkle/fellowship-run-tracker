@@ -3,7 +3,7 @@ import path from "node:path";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as A from "effect/Array";
-import * as Crypto from "effect/Crypto";
+import * as Digest from "effect/crypto/Digest";
 import * as E from "effect/Effect";
 import * as Hex from "effect/encoding/Hex";
 import * as FileSystem from "effect/FileSystem";
@@ -57,11 +57,11 @@ const sortByJson = E.fn("sortByJson")(function* <Value>(
 const hashCatalog = E.fn("hashCatalog")(function* (
   catalog: ReadonlyArray<unknown>,
 ) {
-  const crypto = yield* Crypto.Crypto;
+  const digestService = yield* Digest.Digest;
 
   const contents = yield* encodeJson(catalog);
-  const digest = yield* crypto.digest(
-    "SHA-256",
+  const digest = yield* digestService.digest(
+    Digest.sha256,
     new TextEncoder().encode(contents),
   );
 
@@ -94,7 +94,7 @@ export const CATALOG_CHECKSUMS = ${encodedChecksums} as const;
   yield* fileSystem.writeFileString(OUTPUT_FILE_PATH, contents);
 });
 
-const RuntimeLayer = Layer.mergeAll(NodeCrypto.layer, NodeServices.layer);
+const RuntimeLayer = Layer.mergeAll(NodeCrypto.layerDigest, NodeServices.layer);
 
 const runtime = ManagedRuntime.make(RuntimeLayer);
 

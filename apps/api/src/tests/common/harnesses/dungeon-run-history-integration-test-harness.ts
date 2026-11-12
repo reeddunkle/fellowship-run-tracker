@@ -1,5 +1,5 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
-import * as Crypto from "effect/Crypto";
+import * as SecureRandom from "effect/crypto/SecureRandom";
 import type * as DateTime from "effect/DateTime";
 import * as E from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -63,10 +63,10 @@ export const seedDungeonRunWithObservations = E.fnUntraced(function* ({
   const dungeonRunStore = yield* DungeonRunStore;
 
   if (!isOwnRun) {
-    const crypto = yield* Crypto.Crypto;
+    const secureRandom = yield* SecureRandom.SecureRandom;
     const reportCode = yield* Schema.decodeEffect(
       FellowshipLogsReportCodeSchema,
-    )(yield* crypto.randomUUIDv4({ format: "hex" }).pipe(E.orDie));
+    )(yield* secureRandom.uuidV4());
 
     return yield* dungeonRunStore.importFellowshipLogs({
       dungeonId,

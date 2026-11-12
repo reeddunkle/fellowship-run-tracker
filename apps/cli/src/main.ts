@@ -43,8 +43,4 @@ const cli = Command.make("fellowship-run-tracker").pipe(
 
 Command.run(cli, {
   version: packageJson.version,
-}).pipe(
-  // @effect-diagnostics-next-line strictEffectProvide:off
-  E.provide(NodeServices.layer),
-  NodeRuntime.runMain,
-);
+}).pipe(E.provide(NodeServices.layer), NodeRuntime.runMain);

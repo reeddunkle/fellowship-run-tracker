@@ -1,6 +1,6 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Context from "effect/Context";
-import * as Crypto from "effect/Crypto";
+import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as E from "effect/Effect";
 import * as Layer from "effect/Layer";
@@ -286,7 +286,7 @@ const makeFellowshipLogsConnection = E.gen(function* () {
   const authorizationTransactionDAO =
     yield* FellowshipLogsAuthorizationTransactionDAO;
   const connectionDAO = yield* FellowshipLogsConnectionDAO;
-  const crypto = yield* Crypto.Crypto;
+  const secureRandom = yield* SecureRandom.SecureRandom;
   const mainDatabase = yield* MainDatabase;
   const protectedValueStorage = yield* ProtectedValueStorage;
   const revisionRef = yield* SubscriptionRef.make(0);
@@ -364,12 +364,9 @@ const makeFellowshipLogsConnection = E.gen(function* () {
             return yield* new FellowshipLogsConnectionChangedError();
           }
 
-          const generation = yield* crypto
-            .randomUUIDv4()
-            .pipe(
-              E.map(FellowshipLogsConnectionGenerationSchema.make),
-              E.mapError(mapConnectionError("Save")),
-            );
+          const generation = yield* secureRandom
+            .uuidV4()
+            .pipe(E.map(FellowshipLogsConnectionGenerationSchema.make));
 
           yield* connectionDAO
             .save({ ...connection, generation })
@@ -666,7 +663,7 @@ export class FellowshipLogsConnection extends Context.Service<
     this.layerNoDeps.pipe(
       Layer.provide(FellowshipLogsAuthorizationTransactionDAO.layer),
       Layer.provide(FellowshipLogsConnectionDAO.layer),
-      Layer.provide(NodeCrypto.layer),
+      Layer.provide(NodeCrypto.layerSecureRandom),
       Layer.provide(protectedValueStorageLayer),
     );
 }

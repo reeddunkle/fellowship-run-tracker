@@ -49,6 +49,7 @@ const makeAtomicFileSystemKeyValueStore = E.fnUntraced(function* (
     clear: fileStore.clear,
     get: fileStore.get,
     getUint8Array: fileStore.getUint8Array,
+    keys: fileStore.keys,
     remove: fileStore.remove,
     set,
     size: fileStore.size,

@@ -10,6 +10,7 @@
         "namespaceImportPackages": ["effect"],
         "topLevelNamedReexports": "follow",
         "allowedUnstableApis": [
+          "@effect/platform-node-shared/NodeCrypto",
           "@effect/platform-node-shared/NodeSocket",
           "@effect/platform-node/NodeCrypto",
           "@effect/platform-node/NodeFileSystem",
@@ -20,7 +21,7 @@
           "@effect/platform-node/NodeServices",
           "@effect/sql-sqlite-node/SqliteClient",
           "effect/ByteSize",
-          "effect/Crypto",
+          "effect/crypto",
           "effect/FileSystem",
           "effect/cli",
           "effect/http",
@@ -139,7 +140,8 @@
                 "missedPipeableOpportunity": "suggestion",
                 "newPromise": "warning",
                 "nodeBuiltinImport": "warning",
-                "preferSchemaOverJson": "warning",
+                "globalJson": "off",
+                "globalJsonInEffect": "warning",
                 "processEnv": "warning",
                 "processEnvInEffect": "warning",
                 "schemaSync": "warning",
@@ -162,7 +164,8 @@
             "options": {
               "diagnosticSeverity": {
                 "asyncFunction": "off",
-                "preferSchemaOverJson": "off",
+                "globalJson": "off",
+                "globalJsonInEffect": "off",
                 "schemaSync": "off",
                 "strictEffectProvide": "off"
               }

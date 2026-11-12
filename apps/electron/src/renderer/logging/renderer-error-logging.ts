@@ -28,7 +28,6 @@ export function isUnexpectedRendererError(error: unknown) {
 export function logRendererError(message: string, error: unknown) {
   E.runFork(
     E.logError(message, { cause: formatUnknownError(error) }).pipe(
-      // @effect-diagnostics-next-line strictEffectProvide:off
       E.provide(RendererLoggerLayer),
     ),
   );

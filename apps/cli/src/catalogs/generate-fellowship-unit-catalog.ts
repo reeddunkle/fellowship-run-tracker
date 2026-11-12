@@ -139,7 +139,7 @@ export const generateFellowshipUnitCatalog = E.fn(
   )(catalog);
 
   // [KEEP] Pretty-printing is intentional for this generated human-readable artifact.
-  // @effect-diagnostics-next-line preferSchemaOverJson:off
+  // @effect-diagnostics-next-line globalJsonInEffect:off
   const outputContents = `${JSON.stringify(validatedCatalog, null, 2)}\n`;
 
   yield* fileSystem.writeFileString(OUTPUT_FILE_PATH, outputContents);

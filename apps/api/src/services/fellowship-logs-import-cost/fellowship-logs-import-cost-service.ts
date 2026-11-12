@@ -1,7 +1,7 @@
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import * as Cause from "effect/Cause";
 import * as Context from "effect/Context";
-import * as Crypto from "effect/Crypto";
+import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as E from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -116,7 +116,7 @@ function getOutcome(
 
 const makeFellowshipLogsImportCost = E.gen(function* () {
   const connection = yield* FellowshipLogsConnection;
-  const crypto = yield* Crypto.Crypto;
+  const secureRandom = yield* SecureRandom.SecureRandom;
   const importCostDAO = yield* FellowshipLogsImportCostDAO;
   const lookupWorkflowDAO = yield* FellowshipLogsLookupWorkflowDAO;
 
@@ -127,9 +127,9 @@ const makeFellowshipLogsImportCost = E.gen(function* () {
   const recordLookupWorkflow: FellowshipLogsImportCostShape["recordLookupWorkflow"] =
     E.fn("FellowshipLogsImportCost.recordLookupWorkflow")(function* (options) {
       const now = yield* DateTime.now;
-      const workflowId = yield* crypto
-        .randomUUIDv4()
-        .pipe(E.map(FellowshipLogsLookupWorkflowIdSchema.make), E.orDie);
+      const workflowId = yield* secureRandom
+        .uuidV4()
+        .pipe(E.map(FellowshipLogsLookupWorkflowIdSchema.make));
 
       yield* lookupWorkflowDAO
         .prune({
@@ -465,6 +465,6 @@ export class FellowshipLogsImportCost extends Context.Service<
   );
 
   static readonly layer = this.layerNoDeps.pipe(
-    Layer.provide(NodeCrypto.layer),
+    Layer.provide(NodeCrypto.layerSecureRandom),
   );
 }
