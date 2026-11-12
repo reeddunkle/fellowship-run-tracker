@@ -36,19 +36,16 @@ export function makeRepeatedFailureLogger({
       return Ref.updateAndGet(failureCountRef, (count) => {
         return count + 1;
       }).pipe(
-        E.flatMap((consecutiveFailures) => {
+        E.tap((consecutiveFailures) => {
           const payload = {
             ...annotations,
             cause: Cause.pretty(cause),
             consecutiveFailures,
           };
 
-          const log =
-            consecutiveFailures === threshold
-              ? LOG_AT_THRESHOLD[level](message, payload)
-              : E.logDebug(message, payload);
-
-          return log.pipe(E.as(consecutiveFailures));
+          return consecutiveFailures === threshold
+            ? LOG_AT_THRESHOLD[level](message, payload)
+            : E.logDebug(message, payload);
         }),
       );
     };

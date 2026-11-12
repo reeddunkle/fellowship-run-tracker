@@ -11,47 +11,54 @@ const FellowshipLogsApiRunFields = {
   reportCode: FellowshipLogsReportCodeSchema,
 };
 
-export class FellowshipLogsApiRunNotFoundError extends Schema.TaggedError<FellowshipLogsApiRunNotFoundError>()(
-  "FellowshipLogsApiRunNotFoundError",
-  FellowshipLogsApiRunFields,
-  { httpApiStatus: 404 },
-) {
+export class FellowshipLogsApiRunNotFoundError extends Schema.TaggedError<
+  FellowshipLogsApiRunNotFoundError,
+  { readonly brand: unique symbol }
+>()("FellowshipLogsApiRunNotFoundError", FellowshipLogsApiRunFields, {
+  httpApiStatus: 404,
+}) {
   override get message() {
     return "We couldn't find that report and fight.";
   }
 }
 
-export class FellowshipLogsApiReportAccessDeniedError extends Schema.TaggedError<FellowshipLogsApiReportAccessDeniedError>()(
-  "FellowshipLogsApiReportAccessDeniedError",
-  FellowshipLogsApiRunFields,
-  { httpApiStatus: 403 },
-) {
+export class FellowshipLogsApiReportAccessDeniedError extends Schema.TaggedError<
+  FellowshipLogsApiReportAccessDeniedError,
+  { readonly brand: unique symbol }
+>()("FellowshipLogsApiReportAccessDeniedError", FellowshipLogsApiRunFields, {
+  httpApiStatus: 403,
+}) {
   override get message() {
     return "This connection doesn't have permission to view that report.";
   }
 }
 
-export class FellowshipLogsApiRunNotFinishedError extends Schema.TaggedError<FellowshipLogsApiRunNotFinishedError>()(
-  "FellowshipLogsApiRunNotFinishedError",
-  FellowshipLogsApiRunFields,
-  { httpApiStatus: 409 },
-) {
+export class FellowshipLogsApiRunNotFinishedError extends Schema.TaggedError<
+  FellowshipLogsApiRunNotFinishedError,
+  { readonly brand: unique symbol }
+>()("FellowshipLogsApiRunNotFinishedError", FellowshipLogsApiRunFields, {
+  httpApiStatus: 409,
+}) {
   override get message() {
     return "This run hasn't finished yet.";
   }
 }
 
-export class FellowshipLogsApiDungeonLevelNotFoundError extends Schema.TaggedError<FellowshipLogsApiDungeonLevelNotFoundError>()(
-  "FellowshipLogsApiDungeonLevelNotFoundError",
-  FellowshipLogsApiRunFields,
-  { httpApiStatus: 422 },
-) {
+export class FellowshipLogsApiDungeonLevelNotFoundError extends Schema.TaggedError<
+  FellowshipLogsApiDungeonLevelNotFoundError,
+  { readonly brand: unique symbol }
+>()("FellowshipLogsApiDungeonLevelNotFoundError", FellowshipLogsApiRunFields, {
+  httpApiStatus: 422,
+}) {
   override get message() {
     return "This run doesn't have a dungeon level, so it can't be imported.";
   }
 }
 
-export class FellowshipLogsApiAlreadyImportedError extends Schema.TaggedError<FellowshipLogsApiAlreadyImportedError>()(
+export class FellowshipLogsApiAlreadyImportedError extends Schema.TaggedError<
+  FellowshipLogsApiAlreadyImportedError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiAlreadyImportedError",
   {
     ...FellowshipLogsApiRunFields,
@@ -72,7 +79,10 @@ const RATE_LIMIT_EXCEEDED_MESSAGES = {
   USER_POINTS_EXHAUSTED: "You've used all your account points for now.",
 } as const;
 
-export class FellowshipLogsApiRateLimitExceededError extends Schema.TaggedError<FellowshipLogsApiRateLimitExceededError>()(
+export class FellowshipLogsApiRateLimitExceededError extends Schema.TaggedError<
+  FellowshipLogsApiRateLimitExceededError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiRateLimitExceededError",
   {
     reason: Schema.Literals([
@@ -94,7 +104,10 @@ const CONNECTION_REQUIRED_MESSAGES = {
   REAUTHORIZATION_REQUIRED: "Sign in to Fellowship Logs again.",
 } as const;
 
-export class FellowshipLogsApiConnectionRequiredError extends Schema.TaggedError<FellowshipLogsApiConnectionRequiredError>()(
+export class FellowshipLogsApiConnectionRequiredError extends Schema.TaggedError<
+  FellowshipLogsApiConnectionRequiredError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiConnectionRequiredError",
   {
     reason: Schema.Literals(["NOT_CONNECTED", "REAUTHORIZATION_REQUIRED"]),
@@ -106,7 +119,10 @@ export class FellowshipLogsApiConnectionRequiredError extends Schema.TaggedError
   }
 }
 
-export class FellowshipLogsApiLocalProtectionAcknowledgementRequiredError extends Schema.TaggedError<FellowshipLogsApiLocalProtectionAcknowledgementRequiredError>()(
+export class FellowshipLogsApiLocalProtectionAcknowledgementRequiredError extends Schema.TaggedError<
+  FellowshipLogsApiLocalProtectionAcknowledgementRequiredError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiLocalProtectionAcknowledgementRequiredError",
   {},
   { httpApiStatus: 409 },
@@ -116,7 +132,10 @@ export class FellowshipLogsApiLocalProtectionAcknowledgementRequiredError extend
   }
 }
 
-export class FellowshipLogsApiPointSystemOptInRequiredError extends Schema.TaggedError<FellowshipLogsApiPointSystemOptInRequiredError>()(
+export class FellowshipLogsApiPointSystemOptInRequiredError extends Schema.TaggedError<
+  FellowshipLogsApiPointSystemOptInRequiredError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiPointSystemOptInRequiredError",
   {},
   { httpApiStatus: 409 },
@@ -133,7 +152,10 @@ const OPERATION_UNAVAILABLE_MESSAGES = {
     "This request can't be limited to your account points, so it wasn't sent.",
 } as const;
 
-export class FellowshipLogsApiOperationUnavailableError extends Schema.TaggedError<FellowshipLogsApiOperationUnavailableError>()(
+export class FellowshipLogsApiOperationUnavailableError extends Schema.TaggedError<
+  FellowshipLogsApiOperationUnavailableError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiOperationUnavailableError",
   {
     reason: Schema.Literals(["NON_USER_POINTS_REQUIRED", "NOT_USER_ELIGIBLE"]),
@@ -145,11 +167,10 @@ export class FellowshipLogsApiOperationUnavailableError extends Schema.TaggedErr
   }
 }
 
-export class FellowshipLogsApiInvalidCredentialsError extends Schema.TaggedError<FellowshipLogsApiInvalidCredentialsError>()(
-  "FellowshipLogsApiInvalidCredentialsError",
-  {},
-  { httpApiStatus: 422 },
-) {
+export class FellowshipLogsApiInvalidCredentialsError extends Schema.TaggedError<
+  FellowshipLogsApiInvalidCredentialsError,
+  { readonly brand: unique symbol }
+>()("FellowshipLogsApiInvalidCredentialsError", {}, { httpApiStatus: 422 }) {
   override get message() {
     return "Fellowship Logs didn't accept that client ID and secret.";
   }
@@ -161,7 +182,10 @@ const CALLBACK_INVALID_MESSAGES = {
     "That sign-in response belongs to a different sign-in attempt.",
 } as const;
 
-export class FellowshipLogsApiAuthorizationCallbackInvalidError extends Schema.TaggedError<FellowshipLogsApiAuthorizationCallbackInvalidError>()(
+export class FellowshipLogsApiAuthorizationCallbackInvalidError extends Schema.TaggedError<
+  FellowshipLogsApiAuthorizationCallbackInvalidError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiAuthorizationCallbackInvalidError",
   {
     reason: Schema.Literals(["INVALID_CALLBACK", "STATE_MISMATCH"]),
@@ -178,7 +202,10 @@ const AUTHORIZATION_NOT_PENDING_MESSAGES = {
   NO_PENDING_AUTHORIZATION: "There's no Fellowship Logs sign-in in progress.",
 } as const;
 
-export class FellowshipLogsApiAuthorizationNotPendingError extends Schema.TaggedError<FellowshipLogsApiAuthorizationNotPendingError>()(
+export class FellowshipLogsApiAuthorizationNotPendingError extends Schema.TaggedError<
+  FellowshipLogsApiAuthorizationNotPendingError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiAuthorizationNotPendingError",
   {
     reason: Schema.Literals(["EXPIRED", "NO_PENDING_AUTHORIZATION"]),
@@ -199,7 +226,10 @@ const AUTHORIZATION_FAILED_MESSAGES = {
     "Fellowship Logs sent a response the app didn't understand.",
 } as const;
 
-export class FellowshipLogsApiAuthorizationFailedError extends Schema.TaggedError<FellowshipLogsApiAuthorizationFailedError>()(
+export class FellowshipLogsApiAuthorizationFailedError extends Schema.TaggedError<
+  FellowshipLogsApiAuthorizationFailedError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiAuthorizationFailedError",
   {
     failure: Schema.Literals([
@@ -216,7 +246,10 @@ export class FellowshipLogsApiAuthorizationFailedError extends Schema.TaggedErro
   }
 }
 
-export class FellowshipLogsApiAuthorizationNotConfiguredError extends Schema.TaggedError<FellowshipLogsApiAuthorizationNotConfiguredError>()(
+export class FellowshipLogsApiAuthorizationNotConfiguredError extends Schema.TaggedError<
+  FellowshipLogsApiAuthorizationNotConfiguredError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiAuthorizationNotConfiguredError",
   {},
   { httpApiStatus: 503 },
@@ -226,17 +259,19 @@ export class FellowshipLogsApiAuthorizationNotConfiguredError extends Schema.Tag
   }
 }
 
-export class FellowshipLogsApiConnectionChangedError extends Schema.TaggedError<FellowshipLogsApiConnectionChangedError>()(
-  "FellowshipLogsApiConnectionChangedError",
-  {},
-  { httpApiStatus: 409 },
-) {
+export class FellowshipLogsApiConnectionChangedError extends Schema.TaggedError<
+  FellowshipLogsApiConnectionChangedError,
+  { readonly brand: unique symbol }
+>()("FellowshipLogsApiConnectionChangedError", {}, { httpApiStatus: 409 }) {
   override get message() {
     return "Your Fellowship Logs connection changed. Review it, then try again.";
   }
 }
 
-export class FellowshipLogsApiConnectionReplacementConfirmationRequiredError extends Schema.TaggedError<FellowshipLogsApiConnectionReplacementConfirmationRequiredError>()(
+export class FellowshipLogsApiConnectionReplacementConfirmationRequiredError extends Schema.TaggedError<
+  FellowshipLogsApiConnectionReplacementConfirmationRequiredError,
+  { readonly brand: unique symbol }
+>()(
   "FellowshipLogsApiConnectionReplacementConfirmationRequiredError",
   {
     currentProfile: FellowshipLogsConnectionProfileSchema,

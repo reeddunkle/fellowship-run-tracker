@@ -20,9 +20,13 @@ const FellowshipLogsRateLimitDataSchema = Schema.Struct({
   currentRequest: Schema.optionalKey(Schema.Unknown),
   databaseLimitPerHour: Schema.optionalKey(NonNegativeIntegerSchema),
   databasePointsSpentThisHour: Schema.optionalKey(NonNegativeFiniteSchema),
-  userHasRemainingPoints: Schema.optionalKey(Schema.NullOr(Schema.Boolean)),
-  userPointsResetIn: Schema.optionalKey(
-    Schema.NullOr(NonNegativeIntegerSchema),
+  userHasRemainingPoints: Schema.Boolean.pipe(
+    Schema.NullOr,
+    Schema.optionalKey,
+  ),
+  userPointsResetIn: NonNegativeIntegerSchema.pipe(
+    Schema.NullOr,
+    Schema.optionalKey,
   ),
 });
 

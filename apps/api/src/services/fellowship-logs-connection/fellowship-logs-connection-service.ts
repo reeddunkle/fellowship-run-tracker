@@ -379,7 +379,7 @@ const makeFellowshipLogsConnection = E.gen(function* () {
       .pipe(
         withExclusiveLease,
         E.catchTag("SqlError", (cause) => {
-          return E.fail(mapConnectionError("Save")(cause));
+          return cause.pipe(mapConnectionError("Save"), E.fail);
         }),
         notifyChange,
       );

@@ -2,7 +2,10 @@ import * as Schema from "effect/Schema";
 
 import { BackgroundJobIdSchema } from "@frt/shared/background-job/background-job-id-schema.ts";
 
-export class BackgroundJobApiNotFoundError extends Schema.TaggedError<BackgroundJobApiNotFoundError>()(
+export class BackgroundJobApiNotFoundError extends Schema.TaggedError<
+  BackgroundJobApiNotFoundError,
+  { readonly brand: unique symbol }
+>()(
   "BackgroundJobApiNotFoundError",
   {
     id: BackgroundJobIdSchema,

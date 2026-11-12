@@ -101,7 +101,7 @@ function getOutcome(
     return Option.some("CANCELLED");
   }
 
-  const error = Option.getOrNull(Cause.findErrorOption(exit.cause));
+  const error = exit.cause.pipe(Cause.findErrorOption, Option.getOrNull);
 
   if (
     getErrorTag(error) === "FellowshipLogsDungeonRunImportAlreadyImportedError"

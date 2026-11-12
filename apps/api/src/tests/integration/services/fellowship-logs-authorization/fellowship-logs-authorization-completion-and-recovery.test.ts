@@ -268,27 +268,21 @@ describe("FellowshipLogsAuthorization completion and recovery", () => {
       });
       yield* TestClock.adjust("10 minutes");
 
-      yield* Layer.build(
-        Layer.fresh(FellowshipLogsAuthorization.layerNoDeps).pipe(
-          Layer.provide(
-            Layer.mergeAll(
-              Layer.succeed(
-                ProtectedValueStorage,
-                OsBackedProtectedValueStorage,
-              ),
-              Layer.succeed(
-                FellowshipLogsOAuthClient,
-                makeOAuthClient().client,
-              ),
-              Layer.succeed(
-                FellowshipLogsPointSystemOptIn,
-                makePointSystemOptIn().service,
-              ),
-              Layer.succeed(SystemBrowser, makeSystemBrowser().browser),
-              ConfigProvider.layer(ConfigProvider.fromUnknown(DEFAULT_CONFIG)),
+      yield* FellowshipLogsAuthorization.layerNoDeps.pipe(
+        Layer.fresh,
+        Layer.provide(
+          Layer.mergeAll(
+            Layer.succeed(ProtectedValueStorage, OsBackedProtectedValueStorage),
+            Layer.succeed(FellowshipLogsOAuthClient, makeOAuthClient().client),
+            Layer.succeed(
+              FellowshipLogsPointSystemOptIn,
+              makePointSystemOptIn().service,
             ),
+            Layer.succeed(SystemBrowser, makeSystemBrowser().browser),
+            ConfigProvider.layer(ConfigProvider.fromUnknown(DEFAULT_CONFIG)),
           ),
         ),
+        Layer.build,
       );
 
       return yield* transactionDAO.get();
