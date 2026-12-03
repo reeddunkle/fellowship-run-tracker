@@ -15,6 +15,7 @@ function withStatus(
 ): FellowshipLogsApiConnectionStatus {
   return {
     authorization: { state: "IDLE" },
+    availableProfiles: ["OWN_CLIENT", "OWN_CLIENT_USER"],
     connection: {
       clientId: null,
       connectedUserName: null,
@@ -39,6 +40,7 @@ describe("getConnectionBlockedMessage", () => {
     expect(
       getConnectionBlockedMessage({
         authorization: { state: "IDLE" },
+        availableProfiles: ["OWN_CLIENT", "OWN_CLIENT_USER"],
         connection: null,
       }),
     ).toBe("Connect to Fellowship Logs above to import runs.");
@@ -48,5 +50,11 @@ describe("getConnectionBlockedMessage", () => {
     expect(
       getConnectionBlockedMessage(withStatus("POINT_SYSTEM_OPT_IN_REQUIRED")),
     ).toBe("Opt into the Fellowship Logs point system above to import runs.");
+    expect(getConnectionBlockedMessage(withStatus("CLIENT_REVOKED"))).toBe(
+      "Choose another way to connect to Fellowship Logs above to import runs.",
+    );
+    expect(getConnectionBlockedMessage(withStatus("PROFILE_UNAVAILABLE"))).toBe(
+      "Choose another way to connect to Fellowship Logs above to import runs.",
+    );
   });
 });

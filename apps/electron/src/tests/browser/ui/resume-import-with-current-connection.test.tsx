@@ -37,6 +37,11 @@ const HELD_JOB = makeImportJob("held-job", "WAITING", {
 
 const CONNECTED_STATUS: FellowshipLogsApiConnectionStatus = {
   authorization: { state: "IDLE" },
+  availableProfiles: [
+    "FELLOWSHIP_RUN_TRACKER_USER",
+    "OWN_CLIENT",
+    "OWN_CLIENT_USER",
+  ],
   connection: {
     clientId: null,
     connectedUserName: FellowshipLogsConnectedUserNameSchema.make("Player"),
@@ -157,6 +162,11 @@ describe("ResumeImportWithCurrentConnection", () => {
   test("asks for a connection instead of offering to continue while disconnected", async () => {
     const screen = await renderControl({
       authorization: { state: "IDLE" },
+      availableProfiles: [
+        "FELLOWSHIP_RUN_TRACKER_USER",
+        "OWN_CLIENT",
+        "OWN_CLIENT_USER",
+      ],
       connection: null,
     }).screen;
 

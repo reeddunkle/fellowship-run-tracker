@@ -103,6 +103,7 @@ function makeConnection(
         ),
       );
     },
+    markClientRevoked: () => E.die("Unexpected client revocation."),
     replaceTokens: () => E.die("Unexpected token replacement."),
     requireReauthorization: () => E.die("Unexpected reauthorization."),
     saveAuthorizedSession: () => E.die("Unexpected session save."),

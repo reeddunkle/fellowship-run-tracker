@@ -13,6 +13,7 @@ import * as Schema from "effect/Schema";
 import { describe, expect, test } from "vitest";
 
 import { SystemBrowserError } from "@frt/api/errors/system-browser-error.ts";
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import { FellowshipLogsAuthorization } from "@frt/api/services/fellowship-logs-authorization/fellowship-logs-authorization-service.ts";
 import { FellowshipLogsConnection } from "@frt/api/services/fellowship-logs-connection/fellowship-logs-connection-service.ts";
 import { FellowshipLogsConnectionManager } from "@frt/api/services/fellowship-logs-connection-manager/fellowship-logs-connection-manager-service.ts";
@@ -82,7 +83,12 @@ function makeTestLayer() {
   );
   const ConnectionLayer = FellowshipLogsConnection.layerNoDeps.pipe(
     Layer.provide(
-      Layer.mergeAll(DAOLayer, NodeCrypto.layer, ProtectedValueStorageLayer),
+      Layer.mergeAll(
+        FeatureFlags.layer,
+        DAOLayer,
+        NodeCrypto.layer,
+        ProtectedValueStorageLayer,
+      ),
     ),
   );
   const OAuthClientLayer = Layer.succeed(FellowshipLogsOAuthClient, {
@@ -97,6 +103,7 @@ function makeTestLayer() {
   const AuthorizationLayer = FellowshipLogsAuthorization.layerNoDeps.pipe(
     Layer.provide(
       Layer.mergeAll(
+        FeatureFlags.layer,
         DAOLayer,
         ConnectionLayer,
         ProtectedValueStorageLayer,

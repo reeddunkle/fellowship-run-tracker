@@ -21,11 +21,15 @@ export class FellowshipLogsGatewayRequestError extends Data.TaggedError(
 }
 
 const ACCESS_REASON_DESCRIPTIONS = {
+  ClientRevoked:
+    "Fellowship Logs no longer accepts Fellowship Run Tracker's shared sign-in.",
   ConnectionChanged:
     "The Fellowship Logs connection changed since this import was queued.",
   LocalProtectionAcknowledgementRequired:
     "Fellowship Logs credentials cannot be stored until local-key protection is acknowledged.",
   NotConnected: "Fellowship Logs is not connected.",
+  ProfileUnavailable:
+    "This build of Fellowship Run Tracker no longer offers its shared sign-in.",
   ReauthorizationRequired: "Sign in to Fellowship Logs again.",
 } as const;
 

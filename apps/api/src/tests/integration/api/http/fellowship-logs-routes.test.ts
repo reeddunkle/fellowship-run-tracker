@@ -268,6 +268,26 @@ describe("fellowship logs routes", () => {
       status: 409,
     },
     {
+      expected: new FellowshipLogsApiConnectionRequiredError({
+        reason: "SHARED_CLIENT_UNAVAILABLE",
+      }),
+      gatewayError: new FellowshipLogsGatewayAccessError({
+        cause: null,
+        reason: "ClientRevoked",
+      }),
+      status: 409,
+    },
+    {
+      expected: new FellowshipLogsApiConnectionRequiredError({
+        reason: "SHARED_CLIENT_UNAVAILABLE",
+      }),
+      gatewayError: new FellowshipLogsGatewayAccessError({
+        cause: null,
+        reason: "ProfileUnavailable",
+      }),
+      status: 409,
+    },
+    {
       expected:
         new FellowshipLogsApiLocalProtectionAcknowledgementRequiredError(),
       gatewayError: new FellowshipLogsGatewayAccessError({

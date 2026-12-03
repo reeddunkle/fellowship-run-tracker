@@ -102,6 +102,8 @@ export class FellowshipLogsApiRateLimitExceededError extends Schema.TaggedError<
 const CONNECTION_REQUIRED_MESSAGES = {
   NOT_CONNECTED: "Connect to Fellowship Logs first.",
   REAUTHORIZATION_REQUIRED: "Sign in to Fellowship Logs again.",
+  SHARED_CLIENT_UNAVAILABLE:
+    "Fellowship Run Tracker's shared sign-in is no longer available. Choose another way to connect.",
 } as const;
 
 export class FellowshipLogsApiConnectionRequiredError extends Schema.TaggedError<
@@ -110,7 +112,11 @@ export class FellowshipLogsApiConnectionRequiredError extends Schema.TaggedError
 >()(
   "FellowshipLogsApiConnectionRequiredError",
   {
-    reason: Schema.Literals(["NOT_CONNECTED", "REAUTHORIZATION_REQUIRED"]),
+    reason: Schema.Literals([
+      "NOT_CONNECTED",
+      "REAUTHORIZATION_REQUIRED",
+      "SHARED_CLIENT_UNAVAILABLE",
+    ]),
   },
   { httpApiStatus: 409 },
 ) {

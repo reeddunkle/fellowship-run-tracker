@@ -25,7 +25,15 @@ function makeQueryClient() {
 
   client.setQueryData(
     getFellowshipLogsConnectionStatusQueryOptions().queryKey,
-    { authorization: { state: "IDLE" }, connection: null },
+    {
+      authorization: { state: "IDLE" },
+      availableProfiles: [
+        "FELLOWSHIP_RUN_TRACKER_USER",
+        "OWN_CLIENT",
+        "OWN_CLIENT_USER",
+      ],
+      connection: null,
+    },
   );
   client.setQueryData(
     getFellowshipLogsImportCostEstimateQueryOptions().queryKey,

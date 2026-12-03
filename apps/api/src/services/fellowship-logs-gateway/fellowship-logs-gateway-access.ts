@@ -4,6 +4,7 @@ import * as Option from "effect/Option";
 import * as Redacted from "effect/Redacted";
 
 import {
+  type FellowshipLogsClientRevokedError,
   type FellowshipLogsNoSignedInSessionError,
   type FellowshipLogsReauthorizationRequiredError,
 } from "@frt/api/errors/fellowship-logs-access-token-error.ts";
@@ -105,6 +106,7 @@ export function makeClientCredentialsGatewayAccessSource(
 }
 
 type ConnectionAccessError =
+  | FellowshipLogsClientRevokedError
   | FellowshipLogsConnectionError
   | FellowshipLogsGatewayAccessError
   | FellowshipLogsGatewayPointPolicyError
@@ -118,6 +120,11 @@ function mapConnectionAccessError(
 ): FellowshipLogsGatewayAccessSourceError {
   return Match.value(error).pipe(
     Match.tagsExhaustive({
+      FellowshipLogsClientRevokedError: (revokedError) =>
+        new FellowshipLogsGatewayAccessError({
+          cause: revokedError,
+          reason: "ClientRevoked",
+        }),
       FellowshipLogsConnectionError: (connectionError) =>
         new FellowshipLogsGatewayRequestError({
           cause: connectionError,
@@ -190,6 +197,13 @@ export const makeConnectionGatewayAccessSource = E.fnUntraced(function* ({
           clientSecret: credentials.value.clientSecret,
           profile: credentials.value.profile,
         } satisfies FellowshipLogsGatewayAccess;
+      }
+
+      if (credentials.value.unavailableReason !== null) {
+        return yield* new FellowshipLogsGatewayAccessError({
+          cause: null,
+          reason: credentials.value.unavailableReason,
+        });
       }
 
       if (

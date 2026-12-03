@@ -9,6 +9,7 @@ import type * as Redacted from "effect/Redacted";
 import * as Semaphore from "effect/Semaphore";
 
 import {
+  FellowshipLogsClientRevokedError,
   FellowshipLogsNoSignedInSessionError,
   FellowshipLogsReauthorizationRequiredError,
 } from "@frt/api/errors/fellowship-logs-access-token-error.ts";
@@ -43,6 +44,7 @@ type SessionError =
   | FellowshipLogsReauthorizationRequiredError;
 
 type GetAccessTokenError =
+  | FellowshipLogsClientRevokedError
   | FellowshipLogsOAuthProviderError
   | LocalProtectionAcknowledgementRequiredError
   | SessionError;
@@ -59,6 +61,12 @@ export type FellowshipLogsAccessTokenShape = {
 
 function isRejectedRefreshToken(error: FellowshipLogsOAuthProviderError) {
   return error.reason === "Rejected" && error.providerError === "invalid_grant";
+}
+
+function isRejectedClient(error: FellowshipLogsOAuthProviderError) {
+  return (
+    error.reason === "Rejected" && error.providerError === "invalid_client"
+  );
 }
 
 const makeFellowshipLogsAccessToken = E.gen(function* () {
@@ -89,6 +97,10 @@ const makeFellowshipLogsAccessToken = E.gen(function* () {
   const requireTokens = E.fnUntraced(function* (
     credentials: SignedInCredentials,
   ) {
+    if (credentials.unavailableReason === "ClientRevoked") {
+      return yield* new FellowshipLogsClientRevokedError();
+    }
+
     if (credentials.tokens === null) {
       return yield* new FellowshipLogsReauthorizationRequiredError({
         profile: credentials.profile,
@@ -116,6 +128,20 @@ const makeFellowshipLogsAccessToken = E.gen(function* () {
       profile,
       reason,
     });
+  });
+
+  const markClientRevoked = E.fnUntraced(function* (
+    accessToken: Redacted.Redacted<string>,
+  ) {
+    const update = yield* connection.markClientRevoked({
+      expectedAccessToken: accessToken,
+    });
+
+    if (update === "SESSION_CHANGED") {
+      return update;
+    }
+
+    return yield* new FellowshipLogsClientRevokedError();
   });
 
   const ensureRefreshedTokensCanBeStored = E.fnUntraced(function* () {
@@ -190,6 +216,13 @@ const makeFellowshipLogsAccessToken = E.gen(function* () {
             tokens.accessToken,
             "RefreshTokenRejected",
           ),
+        ),
+        E.catchIf(
+          (error) =>
+            error._tag === "FellowshipLogsOAuthProviderError" &&
+            credentials.profile === "FELLOWSHIP_RUN_TRACKER_USER" &&
+            isRejectedClient(error),
+          () => markClientRevoked(tokens.accessToken),
         ),
       );
 

@@ -29,6 +29,13 @@ export const createFellowshipLogsTables = E.gen(function* () {
         point_system_opt_in_required_at IS NULL
         OR profile = 'FELLOWSHIP_RUN_TRACKER_USER'
       ),
+      client_revoked_at INTEGER CHECK (
+        client_revoked_at IS NULL
+        OR (
+          profile = 'FELLOWSHIP_RUN_TRACKER_USER'
+          AND access_token IS NULL
+        )
+      ),
       created_at INTEGER NOT NULL,
       updated_at INTEGER NOT NULL,
       CHECK (

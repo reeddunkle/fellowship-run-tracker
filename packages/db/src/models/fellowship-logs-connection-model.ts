@@ -18,6 +18,7 @@ export class FellowshipLogsConnectionModel extends Model.Class<FellowshipLogsCon
   accessToken: Schema.NullOr(ProtectedValueEncodedSchema),
   accessTokenExpiresAt: Schema.NullOr(Schema.DateTimeUtcFromMillis),
   clientId: FellowshipLogsClientIdSchema,
+  clientRevokedAt: Schema.NullOr(Schema.DateTimeUtcFromMillis),
   clientSecret: Schema.NullOr(ProtectedValueEncodedSchema),
   connectedUserId: Schema.NullOr(FellowshipLogsConnectedUserIdSchema),
   connectedUserName: Schema.NullOr(FellowshipLogsConnectedUserNameSchema),

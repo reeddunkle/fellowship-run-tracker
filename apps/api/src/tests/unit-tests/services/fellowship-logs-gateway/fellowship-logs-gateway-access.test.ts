@@ -5,7 +5,10 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 
-import { FellowshipLogsReauthorizationRequiredError } from "@frt/api/errors/fellowship-logs-access-token-error.ts";
+import {
+  FellowshipLogsClientRevokedError,
+  FellowshipLogsReauthorizationRequiredError,
+} from "@frt/api/errors/fellowship-logs-access-token-error.ts";
 import { FellowshipLogsOAuthProviderError } from "@frt/api/errors/fellowship-logs-oauth-provider-error.ts";
 import {
   FellowshipLogsAccessToken,
@@ -38,6 +41,7 @@ function makeConnection(
     disconnect: () => E.die("Unexpected disconnect."),
     getCredentials: () => E.succeed(credentials),
     getSummary: () => E.die("Unexpected summary read."),
+    markClientRevoked: () => E.die("Unexpected client revocation."),
     replaceTokens: () => E.die("Unexpected token replacement."),
     requireReauthorization: () => E.die("Unexpected reauthorization."),
     saveAuthorizedSession: () => E.die("Unexpected session save."),
@@ -89,6 +93,7 @@ const signedInCredentials = {
   pointSystemOptInRequired: false,
   profile: "FELLOWSHIP_RUN_TRACKER_USER",
   tokens: null,
+  unavailableReason: null,
 } satisfies FellowshipLogsCredentials;
 
 const ownClientCredentials = {
@@ -177,6 +182,43 @@ describe("makeConnectionGatewayAccessSource", () => {
       failure: {
         _tag: "FellowshipLogsGatewayPointPolicyError",
         reason: "PointSystemOptInRequired",
+      },
+    });
+  });
+
+  test.each(["ClientRevoked", "ProfileUnavailable"] as const)(
+    "refuses a session that is unavailable as %s, before reading a token",
+    async (unavailableReason) => {
+      const result = await getAccess(
+        Option.some({
+          ...signedInCredentials,
+          pointSystemOptInRequired: true,
+          unavailableReason,
+        }),
+        unexpectedAccessToken,
+      );
+
+      expect(result).toMatchObject({
+        failure: {
+          _tag: "FellowshipLogsGatewayAccessError",
+          reason: unavailableReason,
+        },
+      });
+    },
+  );
+
+  test("reports a revoked shared client found during refresh", async () => {
+    const result = await getAccess(
+      Option.some(signedInCredentials),
+      makeAccessToken(() => {
+        return E.fail(new FellowshipLogsClientRevokedError());
+      }),
+    );
+
+    expect(result).toMatchObject({
+      failure: {
+        _tag: "FellowshipLogsGatewayAccessError",
+        reason: "ClientRevoked",
       },
     });
   });

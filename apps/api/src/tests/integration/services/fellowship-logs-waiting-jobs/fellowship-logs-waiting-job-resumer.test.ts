@@ -53,6 +53,7 @@ describe("getFellowshipLogsWaitingReasonsToResume", () => {
         "LOCAL_PROTECTION_ACKNOWLEDGEMENT_REQUIRED",
         "POINT_SYSTEM_OPT_IN_REQUIRED",
         "REAUTHORIZATION_REQUIRED",
+        "SHARED_CLIENT_UNAVAILABLE",
       ],
       summary: Option.none(),
     },
@@ -62,6 +63,7 @@ describe("getFellowshipLogsWaitingReasonsToResume", () => {
         "LOCAL_PROTECTION_ACKNOWLEDGEMENT_REQUIRED",
         "POINT_SYSTEM_OPT_IN_REQUIRED",
         "REAUTHORIZATION_REQUIRED",
+        "SHARED_CLIENT_UNAVAILABLE",
       ],
       summary: Option.some({ status: "CONNECTED" as const }),
     },
@@ -70,6 +72,7 @@ describe("getFellowshipLogsWaitingReasonsToResume", () => {
         "CONNECTION_REQUIRED",
         "LOCAL_PROTECTION_ACKNOWLEDGEMENT_REQUIRED",
         "REAUTHORIZATION_REQUIRED",
+        "SHARED_CLIENT_UNAVAILABLE",
       ],
       summary: Option.some({ status: "POINT_SYSTEM_OPT_IN_REQUIRED" as const }),
     },
@@ -78,8 +81,27 @@ describe("getFellowshipLogsWaitingReasonsToResume", () => {
         "CONNECTION_REQUIRED",
         "LOCAL_PROTECTION_ACKNOWLEDGEMENT_REQUIRED",
         "POINT_SYSTEM_OPT_IN_REQUIRED",
+        "SHARED_CLIENT_UNAVAILABLE",
       ],
       summary: Option.some({ status: "REAUTHORIZATION_REQUIRED" as const }),
+    },
+    {
+      expected: [
+        "CONNECTION_REQUIRED",
+        "LOCAL_PROTECTION_ACKNOWLEDGEMENT_REQUIRED",
+        "POINT_SYSTEM_OPT_IN_REQUIRED",
+        "REAUTHORIZATION_REQUIRED",
+      ],
+      summary: Option.some({ status: "CLIENT_REVOKED" as const }),
+    },
+    {
+      expected: [
+        "CONNECTION_REQUIRED",
+        "LOCAL_PROTECTION_ACKNOWLEDGEMENT_REQUIRED",
+        "POINT_SYSTEM_OPT_IN_REQUIRED",
+        "REAUTHORIZATION_REQUIRED",
+      ],
+      summary: Option.some({ status: "PROFILE_UNAVAILABLE" as const }),
     },
   ])(
     "resumes every condition wait except the current one: $summary",
@@ -100,6 +122,7 @@ describe("getFellowshipLogsWaitingReasonsToResume", () => {
       "CONNECTION_REQUIRED",
       "POINT_SYSTEM_OPT_IN_REQUIRED",
       "REAUTHORIZATION_REQUIRED",
+      "SHARED_CLIENT_UNAVAILABLE",
     ]);
   });
 });
@@ -132,6 +155,7 @@ describe("FellowshipLogsWaitingJobResumerLayer", () => {
         disconnect: unexpected("disconnect"),
         getCredentials: unexpected("getCredentials"),
         getSummary: () => Ref.get(summaryRef),
+        markClientRevoked: unexpected("markClientRevoked"),
         replaceTokens: unexpected("replaceTokens"),
         requireReauthorization: unexpected("requireReauthorization"),
         saveAuthorizedSession: unexpected("saveAuthorizedSession"),
@@ -230,6 +254,7 @@ describe("FellowshipLogsWaitingJobResumerLayer", () => {
         disconnect: unexpected("disconnect"),
         getCredentials: unexpected("getCredentials"),
         getSummary: () => E.succeedSome(makeSummary("CONNECTED")),
+        markClientRevoked: unexpected("markClientRevoked"),
         replaceTokens: unexpected("replaceTokens"),
         requireReauthorization: unexpected("requireReauthorization"),
         saveAuthorizedSession: unexpected("saveAuthorizedSession"),
@@ -277,6 +302,7 @@ describe("FellowshipLogsWaitingJobResumerLayer", () => {
       "CONNECTION_REQUIRED",
       "POINT_SYSTEM_OPT_IN_REQUIRED",
       "REAUTHORIZATION_REQUIRED",
+      "SHARED_CLIENT_UNAVAILABLE",
     ]);
   });
 });

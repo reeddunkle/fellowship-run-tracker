@@ -547,6 +547,22 @@ describe("BackgroundJobQueue condition waits", () => {
       waitingReason: "PROFILE_CHANGE_CONFIRMATION_REQUIRED",
     },
     {
+      error: new FellowshipLogsGatewayAccessError({
+        cause: null,
+        reason: "ClientRevoked",
+      }),
+      hasResetTime: false,
+      waitingReason: "SHARED_CLIENT_UNAVAILABLE",
+    },
+    {
+      error: new FellowshipLogsGatewayAccessError({
+        cause: null,
+        reason: "ProfileUnavailable",
+      }),
+      hasResetTime: false,
+      waitingReason: "SHARED_CLIENT_UNAVAILABLE",
+    },
+    {
       error: new FellowshipLogsGatewayPointPolicyError({
         reason: "PointSystemOptInRequired",
       }),

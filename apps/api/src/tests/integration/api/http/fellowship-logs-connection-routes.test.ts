@@ -102,6 +102,7 @@ describe("fellowship logs connection routes", () => {
               profile: "FELLOWSHIP_RUN_TRACKER_USER",
               state: "PENDING",
             },
+            availableProfiles: ["OWN_CLIENT", "OWN_CLIENT_USER"],
             connection: null,
           });
         },
@@ -121,6 +122,7 @@ describe("fellowship logs connection routes", () => {
         profile: "FELLOWSHIP_RUN_TRACKER_USER",
         state: "PENDING",
       },
+      availableProfiles: ["OWN_CLIENT", "OWN_CLIENT_USER"],
       connection: null,
     });
   });

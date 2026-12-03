@@ -51,6 +51,10 @@ describe("getImportJobWaitingMessage", () => {
       "Paused until you opt into the Fellowship Logs point system above.",
     ],
     [
+      "SHARED_CLIENT_UNAVAILABLE",
+      "Paused until you choose another way to connect to Fellowship Logs above.",
+    ],
+    [
       "PROFILE_CHANGE_CONFIRMATION_REQUIRED",
       "Queued under a different Fellowship Logs connection. Continue it with the current connection or cancel it.",
     ],

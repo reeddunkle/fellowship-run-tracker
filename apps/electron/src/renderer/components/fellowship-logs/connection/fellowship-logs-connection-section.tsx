@@ -97,7 +97,7 @@ function ConnectionSkeleton() {
 }
 
 function ConnectionContent() {
-  const { authorization, connection } =
+  const { authorization, availableProfiles, connection } =
     useFellowshipLogsConnectionStatusSuspense();
   const [isChanging, setIsChanging] = useState(false);
   const [isAwaitingOutcome, setIsAwaitingOutcome] = useState(false);
@@ -129,6 +129,7 @@ function ConnectionContent() {
     return (
       <ConnectionChooser
         authorization={authorization}
+        availableProfiles={availableProfiles}
         currentConnection={connection}
         onCancel={
           connection === null

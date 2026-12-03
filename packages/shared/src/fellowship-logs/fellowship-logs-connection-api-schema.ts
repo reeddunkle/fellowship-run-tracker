@@ -86,6 +86,7 @@ export type FellowshipLogsApiAuthorizationStatus =
 
 export const FellowshipLogsApiConnectionStatusSchema = Schema.Struct({
   authorization: FellowshipLogsApiAuthorizationStatusSchema,
+  availableProfiles: Schema.Array(FellowshipLogsConnectionProfileSchema),
   connection: Schema.NullOr(FellowshipLogsApiConnectionSchema),
 });
 

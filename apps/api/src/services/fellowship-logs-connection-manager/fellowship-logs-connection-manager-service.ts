@@ -92,6 +92,16 @@ type ConnectionTarget = {
   readonly replaceConnection: boolean;
 };
 
+const OWN_CLIENT_PROFILES = [
+  "OWN_CLIENT",
+  "OWN_CLIENT_USER",
+] as const satisfies ReadonlyArray<FellowshipLogsConnectionProfile>;
+
+const ALL_PROFILES = [
+  "FELLOWSHIP_RUN_TRACKER_USER",
+  ...OWN_CLIENT_PROFILES,
+] as const satisfies ReadonlyArray<FellowshipLogsConnectionProfile>;
+
 const makeFellowshipLogsConnectionManager = E.gen(function* () {
   const authorization = yield* FellowshipLogsAuthorization;
   const connection = yield* FellowshipLogsConnection;
@@ -136,10 +146,16 @@ const makeFellowshipLogsConnectionManager = E.gen(function* () {
   )(function* () {
     const summary = yield* connection.getSummary();
     const authorizationStatus = yield* authorization.getStatus();
+    const offersSharedClient =
+      authorization.offersSharedClient &&
+      !Option.exists(summary, (value) => value.status === "CLIENT_REVOKED");
 
     return {
       authorization:
         createFellowshipLogsAuthorizationStatusApiResponse(authorizationStatus),
+      availableProfiles: offersSharedClient
+        ? ALL_PROFILES
+        : OWN_CLIENT_PROFILES,
       connection: createFellowshipLogsConnectionApiResponse(summary),
     };
   });

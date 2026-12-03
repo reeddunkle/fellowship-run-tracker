@@ -30,6 +30,7 @@ import {
   type ProtectedValueStorageError,
 } from "@frt/api/errors/protected-value-storage-error.ts";
 import { type SystemBrowserError } from "@frt/api/errors/system-browser-error.ts";
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import {
   buildAuthorizationUrl,
   deriveCodeChallenge,
@@ -157,6 +158,7 @@ export type FellowshipLogsAuthorizationShape = {
     options: CompleteAuthorizationOptions,
   ) => E.Effect<CompletedAuthorization, CompleteAuthorizationError>;
   readonly getStatus: () => E.Effect<FellowshipLogsAuthorizationStatus>;
+  readonly offersSharedClient: boolean;
   readonly start: (
     options: StartAuthorizationOptions,
   ) => E.Effect<StartedAuthorization, StartAuthorizationError>;
@@ -257,8 +259,12 @@ const makeFellowshipLogsAuthorization = E.gen(function* () {
   const pointSystemOptIn = yield* FellowshipLogsPointSystemOptIn;
   const protectedValueStorage = yield* ProtectedValueStorage;
   const systemBrowser = yield* SystemBrowser;
-  const fellowshipRunTrackerClientId =
-    yield* appConfig.fellowshipLogsOAuthClientId;
+  const featureFlags = yield* FeatureFlags;
+  const configuredClientId = yield* appConfig.fellowshipLogsOAuthClientId;
+  const fellowshipRunTrackerClientId = Option.filter(
+    configuredClientId,
+    () => featureFlags.offerSharedClientPkce,
+  );
 
   yield* DateTime.now.pipe(
     E.flatMap(authorizationTransactionDAO.deleteExpired),
@@ -699,6 +705,7 @@ const makeFellowshipLogsAuthorization = E.gen(function* () {
     cancel,
     complete,
     getStatus: () => SubscriptionRef.get(statusRef),
+    offersSharedClient: Option.isSome(fellowshipRunTrackerClientId),
     start,
     statusChanges: SubscriptionRef.changes(statusRef),
   } satisfies FellowshipLogsAuthorizationShape;
@@ -724,6 +731,7 @@ export class FellowshipLogsAuthorization extends Context.Service<
   }) =>
     this.layerNoDeps.pipe(
       Layer.provide(FellowshipLogsAuthorizationTransactionDAO.layer),
+      Layer.provide(FeatureFlags.layer),
       Layer.provide(FellowshipLogsOAuthClient.layer),
       Layer.provide(protectedValueStorageLayer),
       Layer.provide(systemBrowserLayer),

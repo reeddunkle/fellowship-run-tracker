@@ -74,6 +74,13 @@ function mapAccessError(
   | HttpApiError.InternalServerError
 > {
   return Match.value(error.reason).pipe(
+    Match.whenOr("ClientRevoked", "ProfileUnavailable", () =>
+      E.fail(
+        new FellowshipLogsApiConnectionRequiredError({
+          reason: "SHARED_CLIENT_UNAVAILABLE",
+        }),
+      ),
+    ),
     Match.when("ConnectionChanged", () => logGatewayFailure(error)),
     Match.when("LocalProtectionAcknowledgementRequired", () =>
       E.fail(

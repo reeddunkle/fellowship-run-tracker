@@ -11,6 +11,7 @@ import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 
 import { FellowshipLogsOAuthProviderError } from "@frt/api/errors/fellowship-logs-oauth-provider-error.ts";
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import { FellowshipLogsAuthorization } from "@frt/api/services/fellowship-logs-authorization/fellowship-logs-authorization-service.ts";
 import {
   FellowshipLogsConnection,
@@ -30,6 +31,7 @@ import { makeMainDatabaseLayer } from "@frt/db/databases/main-database.ts";
 import { ProtectedValueSchema } from "@frt/db/validation/encryption/protected-value-schema.ts";
 import { FellowshipLogsClientIdSchema } from "@frt/shared/fellowship-logs/fellowship-logs-client-credentials-schema.ts";
 import {
+  type FellowshipLogsAuthorizedProfile,
   FellowshipLogsConnectedUserIdSchema,
   FellowshipLogsConnectedUserNameSchema,
 } from "@frt/shared/fellowship-logs/fellowship-logs-connection-schema.ts";
@@ -83,6 +85,7 @@ function makeTestLayer(
   const ConnectionLayer = FellowshipLogsConnection.layerNoDeps.pipe(
     Layer.provide(
       Layer.mergeAll(
+        FeatureFlags.layer,
         DAOLayer,
         NodeCrypto.layer,
         Layer.succeed(ProtectedValueStorage, OsBackedProtectedValueStorage),
@@ -113,6 +116,7 @@ function makeTestLayer(
     cancel: () => E.die("Unexpected authorization cancel."),
     complete: () => E.die("Unexpected authorization completion."),
     getStatus: () => E.succeed({ _tag: "Idle" }),
+    offersSharedClient: true,
     start: () => E.die("Unexpected authorization start."),
     statusChanges: Stream.empty,
   });
@@ -156,7 +160,10 @@ const saveOwnClientDirectly = (connection: FellowshipLogsConnectionShape) =>
     }),
   );
 
-const authorizeElsewhere = (connection: FellowshipLogsConnectionShape) =>
+const saveSession = (
+  connection: FellowshipLogsConnectionShape,
+  profile: FellowshipLogsAuthorizedProfile,
+) =>
   getGeneration(connection).pipe(
     E.flatMap((expectedGeneration) => {
       return connection.saveAuthorizedSession({
@@ -167,11 +174,14 @@ const authorizeElsewhere = (connection: FellowshipLogsConnectionShape) =>
         connectedUserId: CONNECTED_USER_ID,
         connectedUserName: CONNECTED_USER_NAME,
         expectedGeneration,
-        profile: "OWN_CLIENT_USER",
+        profile,
         refreshToken: Redacted.make("newer-refresh-token"),
       });
     }),
   );
+
+const authorizeElsewhere = (connection: FellowshipLogsConnectionShape) =>
+  saveSession(connection, "OWN_CLIENT_USER");
 
 const saveOwnClientThroughManager = E.gen(function* () {
   const connection = yield* FellowshipLogsConnection;
@@ -297,5 +307,30 @@ describe("FellowshipLogsConnectionManager", () => {
 
     expect(result.error._tag).toBe("FellowshipLogsConnectionChangedError");
     expect(Option.isNone(result.connection)).toBe(true);
+  });
+
+  test("stops offering the shared client once it is revoked, until another connection is saved", async () => {
+    const result = await E.gen(function* () {
+      const connection = yield* FellowshipLogsConnection;
+      const manager = yield* FellowshipLogsConnectionManager;
+      const getAvailableProfiles = manager
+        .getStatus()
+        .pipe(E.map((status) => status.availableProfiles));
+
+      yield* saveSession(connection, "FELLOWSHIP_RUN_TRACKER_USER");
+      const beforeRevocation = yield* getAvailableProfiles;
+      yield* connection.markClientRevoked({
+        expectedAccessToken: Redacted.make("newer-access-token"),
+      });
+      const afterRevocation = yield* getAvailableProfiles;
+      yield* authorizeElsewhere(connection);
+      const afterReplacement = yield* getAvailableProfiles;
+
+      return { afterReplacement, afterRevocation, beforeRevocation };
+    }).pipe(E.provide(makeTestLayer(() => E.void)), runTest);
+
+    expect(result.beforeRevocation).toContain("FELLOWSHIP_RUN_TRACKER_USER");
+    expect(result.afterRevocation).toEqual(["OWN_CLIENT", "OWN_CLIENT_USER"]);
+    expect(result.afterReplacement).toContain("FELLOWSHIP_RUN_TRACKER_USER");
   });
 });

@@ -20,6 +20,14 @@ export class FellowshipLogsNoSignedInSessionError extends Data.TaggedError(
   }
 }
 
+export class FellowshipLogsClientRevokedError extends Data.TaggedError(
+  "FellowshipLogsClientRevokedError",
+) {
+  override get message() {
+    return "Fellowship Logs no longer accepts Fellowship Run Tracker's shared sign-in.";
+  }
+}
+
 const FELLOWSHIP_LOGS_REAUTHORIZATION_REASON_DESCRIPTIONS = {
   AccessTokenRejected: "Fellowship Logs rejected the current access token",
   NoRefreshToken: "the session has no refresh token",

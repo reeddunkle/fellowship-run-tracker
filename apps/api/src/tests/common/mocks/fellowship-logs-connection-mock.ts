@@ -44,6 +44,7 @@ export function makeFellowshipLogsConnectionMock(
     disconnect: unexpectedCall("disconnect"),
     getCredentials: unexpectedCall("getCredentials"),
     getSummary: () => E.succeed(summary),
+    markClientRevoked: unexpectedCall("markClientRevoked"),
     replaceTokens: unexpectedCall("replaceTokens"),
     requireReauthorization: unexpectedCall("requireReauthorization"),
     saveAuthorizedSession: unexpectedCall("saveAuthorizedSession"),

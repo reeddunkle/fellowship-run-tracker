@@ -20,10 +20,12 @@ export type FellowshipLogsGatewayWait = {
 };
 
 const ACCESS_WAITING_REASONS = {
+  ClientRevoked: "SHARED_CLIENT_UNAVAILABLE",
   ConnectionChanged: "PROFILE_CHANGE_CONFIRMATION_REQUIRED",
   LocalProtectionAcknowledgementRequired:
     "LOCAL_PROTECTION_ACKNOWLEDGEMENT_REQUIRED",
   NotConnected: "CONNECTION_REQUIRED",
+  ProfileUnavailable: "SHARED_CLIENT_UNAVAILABLE",
   ReauthorizationRequired: "REAUTHORIZATION_REQUIRED",
 } as const satisfies Record<
   FellowshipLogsGatewayAccessError["reason"],

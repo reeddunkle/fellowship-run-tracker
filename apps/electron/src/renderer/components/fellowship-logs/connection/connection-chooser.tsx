@@ -5,6 +5,7 @@ import { useState } from "react";
 import {
   type FellowshipLogsApiAuthorizationStatus,
   type FellowshipLogsApiConnection,
+  type FellowshipLogsApiConnectionStatus,
   type FellowshipLogsApiSaveOwnClientOptions,
   type FellowshipLogsApiStartAuthorizationOptions,
 } from "@frt/shared/fellowship-logs/fellowship-logs-connection-api-schema.ts";
@@ -34,6 +35,7 @@ import { useConnectionCommand } from "./use-connection-command.ts";
 
 type ConnectionChooserProps = {
   readonly authorization: FellowshipLogsApiAuthorizationStatus;
+  readonly availableProfiles: FellowshipLogsApiConnectionStatus["availableProfiles"];
   readonly currentConnection: FellowshipLogsApiConnection | null;
   readonly onCancel: (() => void) | null;
   readonly showOutcome: boolean;
@@ -69,15 +71,20 @@ function ProfileDetails({
 
 export function ConnectionChooser({
   authorization,
+  availableProfiles,
   currentConnection,
   onCancel,
   showOutcome,
 }: ConnectionChooserProps) {
   const startMutation = useStartFellowshipLogsAuthorization();
   const saveMutation = useSaveFellowshipLogsOwnClient();
+  const offersSharedClient = availableProfiles.includes(
+    "FELLOWSHIP_RUN_TRACKER_USER",
+  );
   const [activeTab, setActiveTab] = useState<ConnectionTab>(
-    currentConnection === null ||
-      currentConnection.profile === "FELLOWSHIP_RUN_TRACKER_USER"
+    offersSharedClient &&
+      (currentConnection === null ||
+        currentConnection.profile === "FELLOWSHIP_RUN_TRACKER_USER")
       ? "basic"
       : "advanced",
   );
@@ -132,50 +139,57 @@ export function ConnectionChooser({
         value={activeTab}
       >
         <TabsList>
-          <TabsTrigger value="basic">
-            Basic
-            <Badge variant="secondary">Recommended</Badge>
-          </TabsTrigger>
+          {offersSharedClient ? (
+            <TabsTrigger value="basic">
+              Basic
+              <Badge variant="secondary">Recommended</Badge>
+            </TabsTrigger>
+          ) : null}
           <TabsTrigger value="advanced">Advanced</TabsTrigger>
         </TabsList>
-        <TabsContent value="basic">
-          <section
-            aria-labelledby="fellowship-logs-basic-profile"
-            className="flex flex-col gap-3 rounded-md border p-4"
-          >
-            <div className="flex flex-col gap-1">
-              <h3
-                className="text-sm font-medium"
-                id="fellowship-logs-basic-profile"
-              >
-                {FELLOWSHIP_LOGS_PROFILE_COPY.FELLOWSHIP_RUN_TRACKER_USER.title}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                Sign in with Fellowship Logs in your browser. This is the
-                easiest option and can import public reports and private reports
-                your account can view.
-              </p>
-            </div>
-            <ProfileDetails profile="FELLOWSHIP_RUN_TRACKER_USER" />
-            <div>
-              <Button
-                disabled={isPending}
-                onClick={() => {
-                  startCommand.run({
-                    allowLocalFallback: false,
-                    expectedGeneration,
-                    profile: "FELLOWSHIP_RUN_TRACKER_USER",
-                    replaceConnection: false,
-                  });
-                }}
-                type="button"
-              >
-                <LogInIcon />
-                Sign in with Fellowship Logs
-              </Button>
-            </div>
-          </section>
-        </TabsContent>
+        {offersSharedClient ? (
+          <TabsContent value="basic">
+            <section
+              aria-labelledby="fellowship-logs-basic-profile"
+              className="flex flex-col gap-3 rounded-md border p-4"
+            >
+              <div className="flex flex-col gap-1">
+                <h3
+                  className="text-sm font-medium"
+                  id="fellowship-logs-basic-profile"
+                >
+                  {
+                    FELLOWSHIP_LOGS_PROFILE_COPY.FELLOWSHIP_RUN_TRACKER_USER
+                      .title
+                  }
+                </h3>
+                <p className="text-sm text-muted-foreground">
+                  Sign in with Fellowship Logs in your browser. This is the
+                  easiest option and can import public reports and private
+                  reports your account can view.
+                </p>
+              </div>
+              <ProfileDetails profile="FELLOWSHIP_RUN_TRACKER_USER" />
+              <div>
+                <Button
+                  disabled={isPending}
+                  onClick={() => {
+                    startCommand.run({
+                      allowLocalFallback: false,
+                      expectedGeneration,
+                      profile: "FELLOWSHIP_RUN_TRACKER_USER",
+                      replaceConnection: false,
+                    });
+                  }}
+                  type="button"
+                >
+                  <LogInIcon />
+                  Sign in with Fellowship Logs
+                </Button>
+              </div>
+            </section>
+          </TabsContent>
+        ) : null}
         <TabsContent value="advanced">
           <div className="flex flex-col gap-4">
             <p className="text-sm text-muted-foreground">

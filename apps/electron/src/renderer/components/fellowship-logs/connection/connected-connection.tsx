@@ -34,10 +34,18 @@ import { getConnectionErrorMessage } from "./get-connection-error-message.ts";
 import { useConnectionCommand } from "./use-connection-command.ts";
 
 const STATUS_BADGES = {
+  CLIENT_REVOKED: { label: "Unavailable", variant: "warning" },
   CONNECTED: { label: "Connected", variant: "success" },
   POINT_SYSTEM_OPT_IN_REQUIRED: { label: "Opt-in needed", variant: "warning" },
+  PROFILE_UNAVAILABLE: { label: "Unavailable", variant: "warning" },
   REAUTHORIZATION_REQUIRED: { label: "Sign in again", variant: "warning" },
-} as const;
+} as const satisfies Record<FellowshipLogsApiConnection["status"], unknown>;
+
+function isSharedClientUnavailable(
+  status: FellowshipLogsApiConnection["status"],
+) {
+  return status === "CLIENT_REVOKED" || status === "PROFILE_UNAVAILABLE";
+}
 
 type ConnectedConnectionProps = {
   readonly connection: FellowshipLogsApiConnection;
@@ -170,6 +178,13 @@ export function ConnectedConnection({
         <StatusText role="status" variant="warning">
           <TriangleAlertIcon />
           Your Fellowship Logs sign-in ended. Sign in again to keep importing.
+        </StatusText>
+      ) : null}
+      {isSharedClientUnavailable(connection.status) ? (
+        <StatusText role="status" variant="warning">
+          <TriangleAlertIcon />
+          Fellowship Run Tracker's shared sign-in is no longer available. Choose
+          another way to connect to keep importing.
         </StatusText>
       ) : null}
       <ConnectionCommandFeedback

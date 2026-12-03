@@ -62,6 +62,7 @@ describe("FellowshipLogsConnectionDAO", () => {
         accessToken: null,
         accessTokenExpiresAt: null,
         clientId: CLIENT_ID,
+        clientRevokedAt: null,
         clientSecret: PROTECTED_VALUE,
         connectedUserId: null,
         connectedUserName: null,
@@ -80,6 +81,7 @@ describe("FellowshipLogsConnectionDAO", () => {
         accessToken: PROTECTED_VALUE,
         accessTokenExpiresAt: DateTime.makeUnsafe("2026-10-24T13:00:00Z"),
         clientId: OTHER_CLIENT_ID,
+        clientRevokedAt: null,
         clientSecret: null,
         connectedUserId: null,
         connectedUserName: null,
@@ -105,6 +107,7 @@ describe("FellowshipLogsConnectionDAO", () => {
 
     expect(result.first).toMatchObject({
       clientId: "client-id",
+      clientRevokedAt: null,
       clientSecret: PROTECTED_VALUE,
       generation: GENERATION,
       profile: "OWN_CLIENT",
@@ -113,6 +116,7 @@ describe("FellowshipLogsConnectionDAO", () => {
     expect(result.second).toMatchObject({
       accessToken: PROTECTED_VALUE,
       clientId: "other-client-id",
+      clientRevokedAt: null,
       clientSecret: null,
       generation: OTHER_GENERATION,
       profile: "OWN_CLIENT_USER",
@@ -126,6 +130,7 @@ describe("FellowshipLogsConnectionDAO", () => {
       accessToken: PROTECTED_VALUE,
       accessTokenExpiresAt: DateTime.makeUnsafe("2026-10-24T13:00:00Z"),
       clientId: CLIENT_ID,
+      clientRevokedAt: null,
       clientSecret: null,
       connectedUserId: null,
       connectedUserName: null,
@@ -156,6 +161,52 @@ describe("FellowshipLogsConnectionDAO", () => {
     }).pipe(E.provide(PersistenceTestLayer), runTest);
 
     expect(result.stored.pointSystemOptInRequiredAt).toEqual(requiredAt);
+    expect(result.ownClientUserError._tag).toBe("SqlError");
+  });
+
+  test("stores a client revocation only for a recommended-profile connection without tokens", async () => {
+    const revokedAt = DateTime.makeUnsafe("2026-10-24T12:30:00Z");
+    const connection = {
+      accessToken: null,
+      accessTokenExpiresAt: null,
+      clientId: CLIENT_ID,
+      clientRevokedAt: revokedAt,
+      clientSecret: null,
+      connectedUserId: null,
+      connectedUserName: null,
+      generation: GENERATION,
+      localProtectionAcknowledgedAt: DateTime.makeUnsafe(
+        "2026-10-24T12:00:00Z",
+      ),
+      pointPolicyVersion: FELLOWSHIP_LOGS_POINT_POLICY_VERSION,
+      pointSystemOptInRequiredAt: null,
+      profile: "FELLOWSHIP_RUN_TRACKER_USER",
+      refreshToken: null,
+      storageProtection: "LOCAL_KEY",
+    } as const;
+
+    const result = await E.gen(function* () {
+      const connectionDAO = yield* FellowshipLogsConnectionDAO;
+
+      yield* connectionDAO.save(connection);
+
+      const stored = Option.getOrThrow(yield* connectionDAO.get());
+      const withTokenError = yield* connectionDAO
+        .save({
+          ...connection,
+          accessToken: PROTECTED_VALUE,
+          accessTokenExpiresAt: DateTime.makeUnsafe("2026-10-24T13:00:00Z"),
+        })
+        .pipe(E.flip);
+      const ownClientUserError = yield* connectionDAO
+        .save({ ...connection, profile: "OWN_CLIENT_USER" })
+        .pipe(E.flip);
+
+      return { ownClientUserError, stored, withTokenError };
+    }).pipe(E.provide(PersistenceTestLayer), runTest);
+
+    expect(result.stored.clientRevokedAt).toEqual(revokedAt);
+    expect(result.withTokenError._tag).toBe("SqlError");
     expect(result.ownClientUserError._tag).toBe("SqlError");
   });
 });

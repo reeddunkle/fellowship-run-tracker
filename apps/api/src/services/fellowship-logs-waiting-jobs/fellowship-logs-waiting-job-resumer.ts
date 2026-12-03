@@ -17,8 +17,10 @@ import {
 } from "@frt/shared/background-job/background-job-waiting-reason-schema.ts";
 
 const CURRENT_CONDITIONS = {
+  CLIENT_REVOKED: "SHARED_CLIENT_UNAVAILABLE",
   CONNECTED: null,
   POINT_SYSTEM_OPT_IN_REQUIRED: "POINT_SYSTEM_OPT_IN_REQUIRED",
+  PROFILE_UNAVAILABLE: "SHARED_CLIENT_UNAVAILABLE",
   REAUTHORIZATION_REQUIRED: "REAUTHORIZATION_REQUIRED",
 } as const satisfies Record<
   FellowshipLogsConnectionSummary["status"],

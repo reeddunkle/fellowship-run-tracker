@@ -9,6 +9,7 @@ import * as TestClock from "effect/testing/TestClock";
 import { describe, expect, test } from "vitest";
 
 import { FellowshipLogsGatewayRequestError } from "@frt/api/errors/fellowship-logs-gateway-error.ts";
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import { FellowshipLogsAuthorization } from "@frt/api/services/fellowship-logs-authorization/fellowship-logs-authorization-service.ts";
 import { FellowshipLogsOAuthClient } from "@frt/api/services/fellowship-logs-oauth-client/fellowship-logs-oauth-client-service.ts";
 import { FellowshipLogsPointSystemOptIn } from "@frt/api/services/fellowship-logs-point-system-opt-in/fellowship-logs-point-system-opt-in-service.ts";
@@ -272,6 +273,7 @@ describe("FellowshipLogsAuthorization completion and recovery", () => {
         Layer.fresh,
         Layer.provide(
           Layer.mergeAll(
+            FeatureFlags.layer,
             Layer.succeed(ProtectedValueStorage, OsBackedProtectedValueStorage),
             Layer.succeed(FellowshipLogsOAuthClient, makeOAuthClient().client),
             Layer.succeed(

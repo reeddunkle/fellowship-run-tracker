@@ -25,6 +25,7 @@ type FellowshipLogsConnectionDAOValue = {
   readonly accessToken: ProtectedValue | null;
   readonly accessTokenExpiresAt: DateTime.Utc | null;
   readonly clientId: FellowshipLogsClientId;
+  readonly clientRevokedAt: DateTime.Utc | null;
   readonly clientSecret: ProtectedValue | null;
   readonly connectedUserId: FellowshipLogsConnectedUserId | null;
   readonly connectedUserName: FellowshipLogsConnectedUserName | null;

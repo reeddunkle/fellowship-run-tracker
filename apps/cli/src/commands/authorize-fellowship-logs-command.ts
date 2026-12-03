@@ -16,6 +16,7 @@ import * as Stream from "effect/Stream";
 import { type FellowshipLogsOAuthProviderError } from "@frt/api/errors/fellowship-logs-oauth-provider-error.ts";
 import { NodeHttpClientLayer } from "@frt/api/layers/node-platform-layer.ts";
 import { EncryptionKeyDirectory } from "@frt/api/services/encryption/encryption-key-directory.ts";
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import { FellowshipLogsAccessToken } from "@frt/api/services/fellowship-logs-access-token/fellowship-logs-access-token-service.ts";
 import {
   FellowshipLogsAuthorization,
@@ -72,6 +73,7 @@ function makeThrowawayAuthorizationLayer(directory: string, path: Path.Path) {
   const ConnectionLayer = FellowshipLogsConnection.layerNoDeps.pipe(
     Layer.provide(
       Layer.mergeAll(
+        FeatureFlags.layer,
         DAOLayer,
         ProtectedValueStorageLayer,
         NodeCrypto.layerSecureRandom,
@@ -93,6 +95,7 @@ function makeThrowawayAuthorizationLayer(directory: string, path: Path.Path) {
   const AuthorizationLayer = FellowshipLogsAuthorization.layerNoDeps.pipe(
     Layer.provide(
       Layer.mergeAll(
+        FeatureFlags.layer,
         DAOLayer,
         ConnectionLayer,
         PointSystemOptInLayer,
@@ -270,6 +273,57 @@ const checkRevocation = E.gen(function* () {
   };
 });
 
+const checkClientDeletion = E.gen(function* () {
+  const accessToken = yield* FellowshipLogsAccessToken;
+  const connection = yield* FellowshipLogsConnection;
+  const oauthClient = yield* FellowshipLogsOAuthClient;
+  const before = yield* readSessionTokens;
+  const summary = yield* connection.getSummary();
+
+  if (
+    Option.isNone(before) ||
+    before.value.refreshToken === null ||
+    Option.isNone(summary)
+  ) {
+    return { skipped: "No signed-in session with a refresh token." };
+  }
+
+  const deleted = yield* Prompt.run(
+    Prompt.Confirm({
+      initial: false,
+      message:
+        "Delete this client in your Fellowship Logs API clients, then confirm. Choose no to skip the client-deletion check.",
+    }),
+  );
+
+  if (!deleted) {
+    return { skipped: "The client was not deleted." };
+  }
+
+  const refreshAfterDeletion = yield* oauthClient
+    .refreshTokens({
+      clientId: summary.value.clientId,
+      refreshToken: before.value.refreshToken,
+    })
+    .pipe(E.result);
+
+  yield* expireStoredAccessToken;
+
+  const appRefreshAfterDeletion = yield* accessToken.get().pipe(E.result);
+
+  return {
+    appRefreshAfterDeletion: Result.match(appRefreshAfterDeletion, {
+      onFailure: (error) => ({ accepted: false, errorTag: error._tag }),
+      onSuccess: () => ({ accepted: true }),
+    }),
+    refreshAfterDeletion: describeOutcome(refreshAfterDeletion),
+    statusAfterRefresh: Option.map(
+      yield* connection.getSummary(),
+      (value) => value.status,
+    ).pipe(Option.getOrNull),
+  };
+});
+
 const verifyStoredSession = E.gen(function* () {
   const connection = yield* FellowshipLogsConnection;
   const oauthClient = yield* FellowshipLogsOAuthClient;
@@ -304,6 +358,7 @@ const verifyStoredSession = E.gen(function* () {
 });
 
 type AuthorizeFellowshipLogsInput = {
+  readonly checkClientDeletion: boolean;
   readonly checkPointPolicy: boolean;
   readonly checkRefresh: boolean;
   readonly checkRevocation: boolean;
@@ -311,6 +366,7 @@ type AuthorizeFellowshipLogsInput = {
 };
 
 const authorizeFellowshipLogs = E.fn("authorizeFellowshipLogs")(function* ({
+  checkClientDeletion: shouldCheckClientDeletion,
   checkPointPolicy: shouldCheckPointPolicy,
   checkRefresh: shouldCheckRefresh,
   checkRevocation: shouldCheckRevocation,
@@ -396,6 +452,12 @@ const authorizeFellowshipLogs = E.fn("authorizeFellowshipLogs")(function* ({
   if (shouldCheckRevocation) {
     yield* Console.log(stringifyJson({ revocation: yield* checkRevocation }));
   }
+
+  if (shouldCheckClientDeletion) {
+    yield* Console.log(
+      stringifyJson({ clientDeletion: yield* checkClientDeletion }),
+    );
+  }
 });
 
 const runAuthorizeFellowshipLogsCommand = E.fn(
@@ -420,6 +482,12 @@ const runAuthorizeFellowshipLogsCommand = E.fn(
 export const authorizeFellowshipLogsCommand = Command.make(
   "authorize-fellowship-logs",
   {
+    checkClientDeletion: Flag.Boolean("check-client-deletion").pipe(
+      Flag.withDefault(false),
+      Flag.withDescription(
+        "After connecting, wait while you delete the client in Fellowship Logs, then refresh the stored token directly and through the app's services and report the provider error and connection status. Use a throwaway public client.",
+      ),
+    ),
     checkPointPolicy: Flag.Boolean("check-point-policy").pipe(
       Flag.withDefault(false),
       Flag.withDescription(

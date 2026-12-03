@@ -12,6 +12,7 @@ import * as Schema from "effect/Schema";
 import { describe, expect, test } from "vitest";
 
 import { FellowshipLogsOAuthProviderError } from "@frt/api/errors/fellowship-logs-oauth-provider-error.ts";
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import { FellowshipLogsAccessToken } from "@frt/api/services/fellowship-logs-access-token/fellowship-logs-access-token-service.ts";
 import { FellowshipLogsConnection } from "@frt/api/services/fellowship-logs-connection/fellowship-logs-connection-service.ts";
 import {
@@ -29,6 +30,7 @@ import { makeMainDatabaseLayer } from "@frt/db/databases/main-database.ts";
 import { ProtectedValueSchema } from "@frt/db/validation/encryption/protected-value-schema.ts";
 import { FellowshipLogsClientIdSchema } from "@frt/shared/fellowship-logs/fellowship-logs-client-credentials-schema.ts";
 import {
+  type FellowshipLogsAuthorizedProfile,
   FellowshipLogsConnectedUserIdSchema,
   FellowshipLogsConnectedUserNameSchema,
 } from "@frt/shared/fellowship-logs/fellowship-logs-connection-schema.ts";
@@ -129,7 +131,12 @@ function makeTestLayer(
   );
   const ConnectionLayer = FellowshipLogsConnection.layerNoDeps.pipe(
     Layer.provide(
-      Layer.mergeAll(DAOsLayer, NodeCrypto.layer, ProtectedValueStorageLayer),
+      Layer.mergeAll(
+        FeatureFlags.layer,
+        DAOsLayer,
+        NodeCrypto.layer,
+        ProtectedValueStorageLayer,
+      ),
     ),
   );
   const AccessTokenLayer = FellowshipLogsAccessToken.layerNoDeps.pipe(
@@ -148,10 +155,12 @@ function makeTestLayer(
 const saveSession = E.fnUntraced(function* ({
   accessToken = "access-token",
   expiresIn,
+  profile = "FELLOWSHIP_RUN_TRACKER_USER",
   refreshToken = "refresh-token",
 }: {
   readonly accessToken?: string;
   readonly expiresIn: { readonly minutes: number };
+  readonly profile?: FellowshipLogsAuthorizedProfile;
   readonly refreshToken?: string | null;
 }) {
   const connection = yield* FellowshipLogsConnection;
@@ -169,7 +178,7 @@ const saveSession = E.fnUntraced(function* ({
       onNone: () => null,
       onSome: (value) => value.generation,
     }),
-    profile: "FELLOWSHIP_RUN_TRACKER_USER",
+    profile,
     refreshToken: refreshToken === null ? null : Redacted.make(refreshToken),
   });
 });
@@ -208,6 +217,13 @@ const invalidGrant = new FellowshipLogsOAuthProviderError({
   providerError: "invalid_grant",
   reason: "Rejected",
   status: 400,
+});
+
+const invalidClient = new FellowshipLogsOAuthProviderError({
+  operation: "RefreshTokens",
+  providerError: "invalid_client",
+  reason: "Rejected",
+  status: 401,
 });
 
 describe("FellowshipLogsAccessToken", () => {
@@ -427,6 +443,46 @@ describe("FellowshipLogsAccessToken", () => {
     expect(result.error).toMatchObject({ reason: "NoRefreshToken" });
     expect(result.stored.summary.status).toBe("REAUTHORIZATION_REQUIRED");
     expect(refreshCalls).toEqual([]);
+  });
+
+  test("marks the shared client revoked when its refresh is refused as an invalid client", async () => {
+    const { client, refreshCalls } = makeOAuthClient(() =>
+      E.fail(invalidClient),
+    );
+
+    const result = await E.gen(function* () {
+      yield* saveSession({ expiresIn: { minutes: 1 } });
+      const error = yield* E.flip(getAccessToken);
+      const laterError = yield* E.flip(getAccessToken);
+      const stored = yield* readStoredSession;
+
+      return { error, laterError, stored };
+    }).pipe(E.provide(makeTestLayer(client)), runTest);
+
+    expect(result.error._tag).toBe("FellowshipLogsClientRevokedError");
+    expect(result.laterError._tag).toBe("FellowshipLogsClientRevokedError");
+    expect(result.stored.summary.status).toBe("CLIENT_REVOKED");
+    expect(result.stored.tokens).toBeNull();
+    expect(refreshCalls).toHaveLength(1);
+  });
+
+  test("leaves an invalid-client refusal on the user's own client unclassified", async () => {
+    const { client } = makeOAuthClient(() => E.fail(invalidClient));
+
+    const result = await E.gen(function* () {
+      yield* saveSession({
+        expiresIn: { minutes: 1 },
+        profile: "OWN_CLIENT_USER",
+      });
+      const error = yield* E.flip(getAccessToken);
+      const stored = yield* readStoredSession;
+
+      return { error, stored };
+    }).pipe(E.provide(makeTestLayer(client)), runTest);
+
+    expect(result.error).toBe(invalidClient);
+    expect(result.stored.summary.status).toBe("CONNECTED");
+    expect(result.stored.tokens?.accessToken).toBe("access-token");
   });
 
   test("does not refresh when rotated tokens would need unacknowledged local protection", async () => {

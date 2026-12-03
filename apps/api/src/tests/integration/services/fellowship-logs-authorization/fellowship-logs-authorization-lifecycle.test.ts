@@ -276,6 +276,32 @@ describe("FellowshipLogsAuthorization lifecycle", () => {
     });
   });
 
+  test("refuses the shared client when this build does not offer it", async () => {
+    const result = await E.gen(function* () {
+      const authorization = yield* FellowshipLogsAuthorization;
+      const error = yield* authorization
+        .start({
+          allowLocalFallback: false,
+          expectedGeneration: null,
+          profile: "FELLOWSHIP_RUN_TRACKER_USER",
+        })
+        .pipe(E.flip);
+
+      return { error, offersSharedClient: authorization.offersSharedClient };
+    }).pipe(
+      E.provide(
+        makeTestLayer({ featureFlags: { offerSharedClientPkce: false } }),
+      ),
+      runTest,
+    );
+
+    expect(result.offersSharedClient).toBe(false);
+    expect(result.error).toMatchObject({
+      _tag: "FellowshipLogsAuthorizationNotConfiguredError",
+      setting: "ClientId",
+    });
+  });
+
   test("completes an approval from the browser and closes the listener", async () => {
     const { client, exchangeCodeCalls } = makeOAuthClient();
 

@@ -22,8 +22,10 @@ export type FellowshipLogsAuthorizedProfile =
   typeof FellowshipLogsAuthorizedProfileSchema.Type;
 
 export const FellowshipLogsConnectionStatusSchema = Schema.Literals([
+  "CLIENT_REVOKED",
   "CONNECTED",
   "POINT_SYSTEM_OPT_IN_REQUIRED",
+  "PROFILE_UNAVAILABLE",
   "REAUTHORIZATION_REQUIRED",
 ]);
 

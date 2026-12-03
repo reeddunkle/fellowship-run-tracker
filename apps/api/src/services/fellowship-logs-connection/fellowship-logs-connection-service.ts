@@ -19,6 +19,7 @@ import {
   type LocalProtectionAcknowledgementRequiredError,
   type ProtectedValueStorageError,
 } from "@frt/api/errors/protected-value-storage-error.ts";
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import {
   ProtectedValueStorage,
   type ProtectedValueStorageShape,
@@ -31,6 +32,7 @@ import {
   type ProtectedValue,
   ProtectedValueSchema,
 } from "@frt/db/validation/encryption/protected-value-schema.ts";
+import { type FeatureFlagValues } from "@frt/shared/feature-flags/feature-flags.ts";
 import { type FellowshipLogsClientId } from "@frt/shared/fellowship-logs/fellowship-logs-client-credentials-schema.ts";
 import {
   FELLOWSHIP_LOGS_POINT_POLICY_VERSION,
@@ -60,6 +62,10 @@ export type FellowshipLogsSessionTokens = {
   readonly refreshToken: Redacted.Redacted<string> | null;
 };
 
+type FellowshipLogsSessionUnavailableReason =
+  | "ClientRevoked"
+  | "ProfileUnavailable";
+
 export type FellowshipLogsCredentials =
   | {
       readonly clientId: FellowshipLogsClientId;
@@ -72,6 +78,7 @@ export type FellowshipLogsCredentials =
       readonly pointSystemOptInRequired: boolean;
       readonly profile: FellowshipLogsAuthorizedProfile;
       readonly tokens: FellowshipLogsSessionTokens | null;
+      readonly unavailableReason: FellowshipLogsSessionUnavailableReason | null;
     };
 
 type SaveOwnClientOptions = {
@@ -104,6 +111,10 @@ type RequireReauthorizationOptions = {
   readonly expectedAccessToken: Redacted.Redacted<string>;
 };
 
+type MarkClientRevokedOptions = {
+  readonly expectedAccessToken: Redacted.Redacted<string>;
+};
+
 type SetPointSystemOptInRequiredOptions = {
   readonly connectedUserId: FellowshipLogsConnectedUserId;
   readonly required: boolean;
@@ -133,6 +144,9 @@ export type FellowshipLogsConnectionShape = {
     Option.Option<FellowshipLogsConnectionSummary>,
     FellowshipLogsConnectionError
   >;
+  readonly markClientRevoked: (
+    options: MarkClientRevokedOptions,
+  ) => E.Effect<FellowshipLogsSessionUpdate, FellowshipLogsConnectionError>;
   readonly replaceTokens: (
     options: ReplaceTokensOptions,
   ) => E.Effect<FellowshipLogsSessionUpdate, ConnectionOperationError>;
@@ -201,9 +215,45 @@ const getLocalProtectionAcknowledgedAt = E.fnUntraced(function* (
   return protection === "LOCAL_KEY" ? yield* DateTime.now : null;
 });
 
+function isProfileUnavailable(
+  profile: FellowshipLogsConnectionModel["profile"],
+  featureFlags: FeatureFlagValues,
+) {
+  return (
+    profile === "FELLOWSHIP_RUN_TRACKER_USER" &&
+    !featureFlags.offerSharedClientPkce
+  );
+}
+
+function getUnavailableReason(
+  connection: FellowshipLogsConnectionModel,
+  featureFlags: FeatureFlagValues,
+): FellowshipLogsSessionUnavailableReason | null {
+  if (isProfileUnavailable(connection.profile, featureFlags)) {
+    return "ProfileUnavailable";
+  }
+
+  return connection.clientRevokedAt === null ? null : "ClientRevoked";
+}
+
+const UNAVAILABLE_STATUSES = {
+  ClientRevoked: "CLIENT_REVOKED",
+  ProfileUnavailable: "PROFILE_UNAVAILABLE",
+} as const satisfies Record<
+  FellowshipLogsSessionUnavailableReason,
+  FellowshipLogsConnectionStatus
+>;
+
 function getStatus(
   connection: FellowshipLogsConnectionModel,
+  featureFlags: FeatureFlagValues,
 ): FellowshipLogsConnectionStatus {
+  const unavailableReason = getUnavailableReason(connection, featureFlags);
+
+  if (unavailableReason !== null) {
+    return UNAVAILABLE_STATUSES[unavailableReason];
+  }
+
   if (connection.profile !== "OWN_CLIENT" && connection.accessToken === null) {
     return "REAUTHORIZATION_REQUIRED";
   }
@@ -216,18 +266,21 @@ function getStatus(
 function getSessionDetails(
   connection: FellowshipLogsConnectionModel,
   profile: FellowshipLogsAuthorizedProfile,
+  featureFlags: FeatureFlagValues,
 ) {
   return {
     clientId: connection.clientId,
     connectedUserId: connection.connectedUserId,
     pointSystemOptInRequired: connection.pointSystemOptInRequiredAt !== null,
     profile,
+    unavailableReason: getUnavailableReason(connection, featureFlags),
   };
 }
 
 const unprotectCredentials = E.fnUntraced(function* (
   connection: FellowshipLogsConnectionModel,
   protectedValueStorage: ProtectedValueStorageShape,
+  featureFlags: FeatureFlagValues,
 ) {
   if (connection.profile === "OWN_CLIENT") {
     if (connection.clientSecret === null) {
@@ -250,7 +303,7 @@ const unprotectCredentials = E.fnUntraced(function* (
 
   if (connection.accessToken === null) {
     return {
-      ...getSessionDetails(connection, connection.profile),
+      ...getSessionDetails(connection, connection.profile, featureFlags),
       tokens: null,
     } satisfies FellowshipLogsCredentials;
   }
@@ -273,7 +326,7 @@ const unprotectCredentials = E.fnUntraced(function* (
           .pipe(E.mapError(mapConnectionError("Unprotect")));
 
   return {
-    ...getSessionDetails(connection, connection.profile),
+    ...getSessionDetails(connection, connection.profile, featureFlags),
     tokens: {
       accessToken,
       accessTokenExpiresAt: connection.accessTokenExpiresAt,
@@ -289,6 +342,7 @@ const makeFellowshipLogsConnection = E.gen(function* () {
   const secureRandom = yield* SecureRandom.SecureRandom;
   const mainDatabase = yield* MainDatabase;
   const protectedValueStorage = yield* ProtectedValueStorage;
+  const featureFlags = yield* FeatureFlags;
   const revisionRef = yield* SubscriptionRef.make(0);
   const leaseGate = yield* Semaphore.make(1);
   const requestLeases = yield* Semaphore.make(MAX_CONCURRENT_REQUEST_LEASES);
@@ -415,7 +469,7 @@ const makeFellowshipLogsConnection = E.gen(function* () {
         generation: value.generation,
         pointPolicyVersion: value.pointPolicyVersion,
         profile: value.profile,
-        status: getStatus(value),
+        status: getStatus(value, featureFlags),
         storageProtection: value.storageProtection,
       };
     });
@@ -431,7 +485,9 @@ const makeFellowshipLogsConnection = E.gen(function* () {
     return yield* Option.match(connection, {
       onNone: () => E.succeed(Option.none<FellowshipLogsCredentials>()),
       onSome: (value) =>
-        unprotectCredentials(value, protectedValueStorage).pipe(E.asSome),
+        unprotectCredentials(value, protectedValueStorage, featureFlags).pipe(
+          E.asSome,
+        ),
     });
   });
 
@@ -454,6 +510,7 @@ const makeFellowshipLogsConnection = E.gen(function* () {
       accessToken: null,
       accessTokenExpiresAt: null,
       clientId,
+      clientRevokedAt: null,
       clientSecret: protectedClientSecret,
       connectedUserId: null,
       connectedUserName: null,
@@ -501,6 +558,7 @@ const makeFellowshipLogsConnection = E.gen(function* () {
         accessToken: protectedAccessToken,
         accessTokenExpiresAt,
         clientId,
+        clientRevokedAt: null,
         clientSecret: null,
         connectedUserId,
         connectedUserName,
@@ -596,6 +654,37 @@ const makeFellowshipLogsConnection = E.gen(function* () {
         .pipe(E.mapError(mapConnectionError("Save")), notifyChange);
     });
 
+  const markClientRevoked: FellowshipLogsConnectionShape["markClientRevoked"] =
+    E.fn("FellowshipLogsConnection.markClientRevoked")(function* ({
+      expectedAccessToken,
+    }) {
+      return yield* mainDatabase
+        .withTransaction(
+          E.gen(function* () {
+            const session =
+              yield* readSessionWithAccessToken(expectedAccessToken);
+
+            if (
+              Option.isNone(session) ||
+              session.value.profile !== "FELLOWSHIP_RUN_TRACKER_USER"
+            ) {
+              return "SESSION_CHANGED" as const;
+            }
+
+            yield* connectionDAO.save({
+              ...session.value,
+              accessToken: null,
+              accessTokenExpiresAt: null,
+              clientRevokedAt: yield* DateTime.now,
+              refreshToken: null,
+            });
+
+            return "UPDATED" as const;
+          }),
+        )
+        .pipe(E.mapError(mapConnectionError("Save")), notifyChange);
+    });
+
   const setPointSystemOptInRequired: FellowshipLogsConnectionShape["setPointSystemOptInRequired"] =
     E.fn("FellowshipLogsConnection.setPointSystemOptInRequired")(function* ({
       connectedUserId,
@@ -632,11 +721,42 @@ const makeFellowshipLogsConnection = E.gen(function* () {
         .pipe(E.mapError(mapConnectionError("Save")), notifyChange);
     });
 
+  yield* mainDatabase
+    .withTransaction(
+      E.gen(function* () {
+        const current = yield* connectionDAO.get();
+
+        if (
+          Option.isNone(current) ||
+          current.value.accessToken === null ||
+          !isProfileUnavailable(current.value.profile, featureFlags)
+        ) {
+          return;
+        }
+
+        yield* connectionDAO.save({
+          ...current.value,
+          accessToken: null,
+          accessTokenExpiresAt: null,
+          refreshToken: null,
+        });
+      }),
+    )
+    .pipe(
+      E.catch((error) => {
+        return E.logWarning(
+          "Failed to clear the unavailable Fellowship Logs session.",
+          { errorTag: error._tag },
+        );
+      }),
+    );
+
   return {
     changes: SubscriptionRef.changes(revisionRef),
     disconnect,
     getCredentials,
     getSummary,
+    markClientRevoked,
     replaceTokens,
     requireReauthorization,
     saveAuthorizedSession,
@@ -663,6 +783,7 @@ export class FellowshipLogsConnection extends Context.Service<
     this.layerNoDeps.pipe(
       Layer.provide(FellowshipLogsAuthorizationTransactionDAO.layer),
       Layer.provide(FellowshipLogsConnectionDAO.layer),
+      Layer.provide(FeatureFlags.layer),
       Layer.provide(NodeCrypto.layerSecureRandom),
       Layer.provide(protectedValueStorageLayer),
     );

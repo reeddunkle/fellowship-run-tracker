@@ -27,6 +27,7 @@ export const makeFellowshipLogsConnectionDAO = E.gen(function* () {
         generation,
         point_policy_version,
         point_system_opt_in_required_at,
+        client_revoked_at,
         storage_protection,
         local_protection_acknowledged_at,
         created_at,
@@ -60,6 +61,10 @@ export const makeFellowshipLogsConnectionDAO = E.gen(function* () {
       connection.pointSystemOptInRequiredAt === null
         ? null
         : DateTime.toEpochMillis(connection.pointSystemOptInRequiredAt);
+    const clientRevokedAt =
+      connection.clientRevokedAt === null
+        ? null
+        : DateTime.toEpochMillis(connection.clientRevokedAt);
 
     yield* sql`
       INSERT INTO
@@ -76,6 +81,7 @@ export const makeFellowshipLogsConnectionDAO = E.gen(function* () {
           generation,
           point_policy_version,
           point_system_opt_in_required_at,
+          client_revoked_at,
           storage_protection,
           local_protection_acknowledged_at,
           created_at,
@@ -95,6 +101,7 @@ export const makeFellowshipLogsConnectionDAO = E.gen(function* () {
           ${connection.generation},
           ${connection.pointPolicyVersion},
           ${pointSystemOptInRequiredAt},
+          ${clientRevokedAt},
           ${connection.storageProtection},
           ${localProtectionAcknowledgedAt},
           ${timestamp},
@@ -113,6 +120,7 @@ export const makeFellowshipLogsConnectionDAO = E.gen(function* () {
         generation = excluded.generation,
         point_policy_version = excluded.point_policy_version,
         point_system_opt_in_required_at = excluded.point_system_opt_in_required_at,
+        client_revoked_at = excluded.client_revoked_at,
         storage_protection = excluded.storage_protection,
         local_protection_acknowledged_at = excluded.local_protection_acknowledged_at,
         updated_at = excluded.updated_at

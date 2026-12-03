@@ -12,6 +12,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import {
   FellowshipLogsConnection,
   type FellowshipLogsCredentials,
@@ -83,6 +84,7 @@ const DAOsLayer = Layer.mergeAll(
 const ConnectionLayer = FellowshipLogsConnection.layerNoDeps.pipe(
   Layer.provide(
     Layer.mergeAll(
+      FeatureFlags.layer,
       DAOsLayer,
       NodeCrypto.layer,
       Layer.succeed(ProtectedValueStorage, OsBackedProtectedValueStorage),
@@ -90,6 +92,38 @@ const ConnectionLayer = FellowshipLogsConnection.layerNoDeps.pipe(
   ),
 );
 const TestLayer = Layer.merge(DAOsLayer, ConnectionLayer);
+
+function makeConnectionLayer(featureFlags: {
+  readonly offerSharedClientPkce: boolean;
+}) {
+  return FellowshipLogsConnection.layerNoDeps.pipe(
+    Layer.provide(
+      Layer.mergeAll(
+        FeatureFlags.layerWith(featureFlags),
+        NodeCrypto.layer,
+        Layer.succeed(ProtectedValueStorage, OsBackedProtectedValueStorage),
+      ),
+    ),
+  );
+}
+
+const SHARED_CLIENT_SESSION = {
+  accessToken: Redacted.make("access-token"),
+  accessTokenExpiresAt: DateTime.makeUnsafe("2026-10-24T13:00:00Z"),
+  allowLocalFallback: false,
+  clientId: CLIENT_ID,
+  connectedUserId: CONNECTED_USER_ID,
+  connectedUserName: CONNECTED_USER_NAME,
+  expectedGeneration: null,
+  profile: "FELLOWSHIP_RUN_TRACKER_USER",
+  refreshToken: Redacted.make("refresh-token"),
+} as const;
+
+const saveSharedClientSession = E.gen(function* () {
+  const connection = yield* FellowshipLogsConnection;
+
+  yield* connection.saveAuthorizedSession(SHARED_CLIENT_SESSION);
+});
 
 function revealCredentials(credentials: FellowshipLogsCredentials) {
   return credentials.profile === "OWN_CLIENT"
@@ -389,6 +423,7 @@ describe("FellowshipLogsConnection", () => {
         accessTokenExpiresAt: expiresAt,
         refreshToken: "refresh-token",
       },
+      unavailableReason: null,
     });
     expect(Option.isNone(result.pendingAuthorization)).toBe(true);
   });
@@ -710,5 +745,143 @@ describe("FellowshipLogsConnection", () => {
     }).pipe(E.provide(TestLayer), runTest);
 
     expect(update).toBe("SESSION_CHANGED");
+  });
+
+  test("clears a shared-client session at startup and reports it unavailable when the shared client is turned off", async () => {
+    const result = await E.gen(function* () {
+      yield* saveSharedClientSession.pipe(
+        E.provide(makeConnectionLayer({ offerSharedClientPkce: true })),
+      );
+
+      return yield* E.gen(function* () {
+        const connection = yield* FellowshipLogsConnection;
+        const connectionDAO = yield* FellowshipLogsConnectionDAO;
+        const stored = Option.getOrThrow(yield* connectionDAO.get());
+
+        return {
+          credentials: Option.getOrThrow(yield* connection.getCredentials()),
+          stored,
+          summary: Option.getOrThrow(yield* connection.getSummary()),
+        };
+      }).pipe(E.provide(makeConnectionLayer({ offerSharedClientPkce: false })));
+    }).pipe(E.provide(DAOsLayer), runTest);
+
+    expect(result.summary).toMatchObject({
+      connectedUserId: CONNECTED_USER_ID,
+      profile: "FELLOWSHIP_RUN_TRACKER_USER",
+      status: "PROFILE_UNAVAILABLE",
+    });
+    expect(result.credentials).toMatchObject({
+      tokens: null,
+      unavailableReason: "ProfileUnavailable",
+    });
+    expect(result.stored).toMatchObject({
+      accessToken: null,
+      accessTokenExpiresAt: null,
+      clientRevokedAt: null,
+      refreshToken: null,
+    });
+  });
+
+  test("replaces an unavailable shared-client session with another option", async () => {
+    const summary = await E.gen(function* () {
+      yield* saveSharedClientSession.pipe(
+        E.provide(makeConnectionLayer({ offerSharedClientPkce: true })),
+      );
+
+      return yield* E.gen(function* () {
+        const connection = yield* FellowshipLogsConnection;
+        const unavailable = Option.getOrThrow(yield* connection.getSummary());
+
+        yield* connection.saveAuthorizedSession({
+          ...SHARED_CLIENT_SESSION,
+          expectedGeneration: unavailable.generation,
+          profile: "OWN_CLIENT_USER",
+        });
+
+        return Option.getOrThrow(yield* connection.getSummary());
+      }).pipe(E.provide(makeConnectionLayer({ offerSharedClientPkce: false })));
+    }).pipe(E.provide(DAOsLayer), runTest);
+
+    expect(summary).toMatchObject({
+      profile: "OWN_CLIENT_USER",
+      status: "CONNECTED",
+    });
+  });
+
+  test("keeps other profiles when the shared client is turned off", async () => {
+    const result = await E.gen(function* () {
+      yield* E.gen(function* () {
+        const connection = yield* FellowshipLogsConnection;
+
+        yield* connection.saveAuthorizedSession({
+          ...SHARED_CLIENT_SESSION,
+          profile: "OWN_CLIENT_USER",
+        });
+      }).pipe(E.provide(makeConnectionLayer({ offerSharedClientPkce: true })));
+
+      return yield* E.gen(function* () {
+        const connection = yield* FellowshipLogsConnection;
+
+        return {
+          credentials: Option.getOrThrow(yield* connection.getCredentials()),
+          summary: Option.getOrThrow(yield* connection.getSummary()),
+        };
+      }).pipe(E.provide(makeConnectionLayer({ offerSharedClientPkce: false })));
+    }).pipe(E.provide(DAOsLayer), runTest);
+
+    expect(result.summary.status).toBe("CONNECTED");
+    expect(revealCredentials(result.credentials)).toMatchObject({
+      tokens: { accessToken: "access-token", refreshToken: "refresh-token" },
+      unavailableReason: null,
+    });
+  });
+
+  test("marks the shared client revoked only for the session that was refused", async () => {
+    const result = await E.gen(function* () {
+      const connection = yield* FellowshipLogsConnection;
+
+      yield* saveSharedClientSession;
+
+      const stale = yield* connection.markClientRevoked({
+        expectedAccessToken: Redacted.make("stale-access-token"),
+      });
+      const current = yield* connection.markClientRevoked({
+        expectedAccessToken: SHARED_CLIENT_SESSION.accessToken,
+      });
+      const revoked = {
+        credentials: Option.getOrThrow(yield* connection.getCredentials()),
+        summary: Option.getOrThrow(yield* connection.getSummary()),
+      };
+
+      yield* connection.saveAuthorizedSession({
+        ...SHARED_CLIENT_SESSION,
+        expectedGeneration: revoked.summary.generation,
+        profile: "OWN_CLIENT_USER",
+      });
+
+      return {
+        current,
+        replaced: Option.getOrThrow(yield* connection.getSummary()),
+        revoked,
+        stale,
+      };
+    }).pipe(
+      E.provide(
+        makeConnectionLayer({ offerSharedClientPkce: true }).pipe(
+          Layer.provideMerge(DAOsLayer),
+        ),
+      ),
+      runTest,
+    );
+
+    expect(result.stale).toBe("SESSION_CHANGED");
+    expect(result.current).toBe("UPDATED");
+    expect(result.revoked.summary.status).toBe("CLIENT_REVOKED");
+    expect(result.revoked.credentials).toMatchObject({
+      tokens: null,
+      unavailableReason: "ClientRevoked",
+    });
+    expect(result.replaced.status).toBe("CONNECTED");
   });
 });

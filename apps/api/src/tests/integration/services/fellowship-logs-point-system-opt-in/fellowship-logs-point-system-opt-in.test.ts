@@ -14,6 +14,7 @@ import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
 import { describe, expect, test } from "vitest";
 
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import { FellowshipLogsAccessToken } from "@frt/api/services/fellowship-logs-access-token/fellowship-logs-access-token-service.ts";
 import {
   FellowshipLogsConnection,
@@ -113,8 +114,10 @@ function makeTestLayer({
         pointSystemOptInRequired: true,
         profile,
         tokens: null,
+        unavailableReason: null,
       }),
     getSummary: () => E.die("Unexpected summary read."),
+    markClientRevoked: () => E.die("Unexpected client revocation."),
     replaceTokens: () => E.die("Unexpected token replacement."),
     requireReauthorization: () => E.die("Unexpected reauthorization."),
     saveAuthorizedSession: () => E.die("Unexpected session save."),
@@ -194,6 +197,7 @@ function makeLeasedTestLayer(
   const ConnectionLayer = FellowshipLogsConnection.layerNoDeps.pipe(
     Layer.provide(
       Layer.mergeAll(
+        FeatureFlags.layer,
         DAOsLayer,
         NodeCrypto.layer,
         Layer.succeed(ProtectedValueStorage, OsBackedProtectedValueStorage),

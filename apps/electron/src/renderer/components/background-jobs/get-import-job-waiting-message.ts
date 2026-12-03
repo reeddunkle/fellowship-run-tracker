@@ -12,6 +12,8 @@ const CONDITION_MESSAGES = {
     "Queued under a different Fellowship Logs connection. Continue it with the current connection or cancel it.",
   REAUTHORIZATION_REQUIRED:
     "Paused until you sign in to Fellowship Logs again above.",
+  SHARED_CLIENT_UNAVAILABLE:
+    "Paused until you choose another way to connect to Fellowship Logs above.",
 } as const satisfies Partial<Record<BackgroundJobWaitingReason, string>>;
 
 const RESET_SUMMARIES = {

@@ -13,6 +13,7 @@ import * as TestClock from "effect/testing/TestClock";
 
 import { NodeHttpClientLayer } from "@frt/api/layers/node-platform-layer.ts";
 import { type EncryptionShape } from "@frt/api/services/encryption/encryption-service.ts";
+import { FeatureFlags } from "@frt/api/services/feature-flags/feature-flags-service.ts";
 import {
   FellowshipLogsAuthorization,
   type FellowshipLogsAuthorizationStatus,
@@ -47,6 +48,7 @@ import {
   EncryptedValueSchema,
 } from "@frt/db/validation/encryption/encrypted-value-schema.ts";
 import { ProtectedValueSchema } from "@frt/db/validation/encryption/protected-value-schema.ts";
+import { type FeatureFlagValues } from "@frt/shared/feature-flags/feature-flags.ts";
 import { FellowshipLogsClientIdSchema } from "@frt/shared/fellowship-logs/fellowship-logs-client-credentials-schema.ts";
 import {
   FellowshipLogsConnectedUserIdSchema,
@@ -197,12 +199,14 @@ export function makePointSystemOptIn(
 
 export function makeTestLayer({
   config = DEFAULT_CONFIG,
+  featureFlags = {},
   oauthClient = makeOAuthClient().client,
   pointSystemOptIn = makePointSystemOptIn().service,
   protectedValueStorage = OsBackedProtectedValueStorage,
   systemBrowser = makeSystemBrowser().browser,
 }: {
   readonly config?: Record<string, string>;
+  readonly featureFlags?: Partial<FeatureFlagValues>;
   readonly oauthClient?: FellowshipLogsOAuthClientShape;
   readonly pointSystemOptIn?: FellowshipLogsPointSystemOptInShape;
   readonly protectedValueStorage?: ProtectedValueStorageShape;
@@ -216,14 +220,21 @@ export function makeTestLayer({
     ProtectedValueStorage,
     protectedValueStorage,
   );
+  const FeatureFlagsLayer = FeatureFlags.layerWith(featureFlags);
   const ConnectionLayer = FellowshipLogsConnection.layerNoDeps.pipe(
     Layer.provide(
-      Layer.mergeAll(DAOLayer, NodeCrypto.layer, ProtectedValueStorageLayer),
+      Layer.mergeAll(
+        FeatureFlagsLayer,
+        DAOLayer,
+        NodeCrypto.layer,
+        ProtectedValueStorageLayer,
+      ),
     ),
   );
   const AuthorizationLayer = FellowshipLogsAuthorization.layerNoDeps.pipe(
     Layer.provide(
       Layer.mergeAll(
+        FeatureFlagsLayer,
         DAOLayer,
         ConnectionLayer,
         ProtectedValueStorageLayer,

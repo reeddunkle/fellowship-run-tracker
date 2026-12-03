@@ -48,8 +48,18 @@ vi.mock(
   () => connectionClient,
 );
 
+const ALL_PROFILES: FellowshipLogsApiConnectionStatus["availableProfiles"] = [
+  "FELLOWSHIP_RUN_TRACKER_USER",
+  "OWN_CLIENT",
+  "OWN_CLIENT_USER",
+];
+
+const OWN_CLIENT_PROFILES: FellowshipLogsApiConnectionStatus["availableProfiles"] =
+  ["OWN_CLIENT", "OWN_CLIENT_USER"];
+
 const IDLE_STATUS: FellowshipLogsApiConnectionStatus = {
   authorization: { state: "IDLE" },
+  availableProfiles: ALL_PROFILES,
   connection: null,
 };
 
@@ -137,6 +147,7 @@ function makePendingStatus(
       profile: "FELLOWSHIP_RUN_TRACKER_USER",
       state: "PENDING",
     },
+    availableProfiles: ALL_PROFILES,
     connection: null,
   };
 }
@@ -196,6 +207,7 @@ describe("FellowshipLogsConnectionSection", () => {
   test("keeps healthy connection actions compact", async () => {
     const screen = await renderSection({
       authorization: { state: "IDLE" },
+      availableProfiles: ALL_PROFILES,
       connection: CONNECTED_BASIC_CONNECTION,
     });
 
@@ -218,6 +230,7 @@ describe("FellowshipLogsConnectionSection", () => {
   test("keeps reauthentication directly available", async () => {
     const screen = await renderSection({
       authorization: { state: "IDLE" },
+      availableProfiles: ALL_PROFILES,
       connection: REAUTHORIZATION_REQUIRED_CONNECTION,
     });
 
@@ -230,9 +243,60 @@ describe("FellowshipLogsConnectionSection", () => {
     await screen.unmount();
   });
 
+  test("opens on Advanced without a Basic option when the shared sign-in is not offered", async () => {
+    const screen = await renderSection({
+      ...IDLE_STATUS,
+      availableProfiles: OWN_CLIENT_PROFILES,
+    });
+
+    await expect
+      .element(screen.getByRole("tab", { name: /Basic/iu }))
+      .not.toBeInTheDocument();
+    await expect
+      .element(screen.getByRole("tab", { name: "Advanced" }))
+      .toHaveAttribute("aria-selected", "true");
+    await expect
+      .element(screen.getByRole("textbox", { name: "Public client ID" }))
+      .toBeVisible();
+    await screen.unmount();
+  });
+
+  test.each(["CLIENT_REVOKED", "PROFILE_UNAVAILABLE"] as const)(
+    "asks to choose another connection when the status is %s",
+    async (status) => {
+      const screen = await renderSection({
+        authorization: { state: "IDLE" },
+        availableProfiles: OWN_CLIENT_PROFILES,
+        connection: { ...CONNECTED_BASIC_CONNECTION, status },
+      });
+
+      await expect
+        .element(
+          screen.getByText(
+            /shared sign-in is no longer available\. Choose another way to connect/iu,
+          ),
+        )
+        .toBeVisible();
+      await expect
+        .element(screen.getByRole("button", { name: "Sign in again" }))
+        .not.toBeInTheDocument();
+
+      await screen.getByRole("button", { name: "Change connection" }).click();
+
+      await expect
+        .element(screen.getByRole("tab", { name: /Basic/iu }))
+        .not.toBeInTheDocument();
+      await expect
+        .element(screen.getByRole("tab", { name: "Advanced" }))
+        .toHaveAttribute("aria-selected", "true");
+      await screen.unmount();
+    },
+  );
+
   test("prefills the saved public client ID while changing connections", async () => {
     const screen = await renderSection({
       authorization: { state: "IDLE" },
+      availableProfiles: ALL_PROFILES,
       connection: OWN_CLIENT_USER_CONNECTION,
     });
 
@@ -314,6 +378,7 @@ describe("FellowshipLogsConnectionSection", () => {
 
     const screen = await renderSection({
       authorization: { state: "IDLE" },
+      availableProfiles: ALL_PROFILES,
       connection: OWN_CLIENT_CONNECTION,
     });
 
@@ -407,6 +472,7 @@ describe("FellowshipLogsConnectionSection", () => {
           profile: "FELLOWSHIP_RUN_TRACKER_USER",
           state: "FAILED",
         },
+        availableProfiles: ALL_PROFILES,
         connection: OWN_CLIENT_CONNECTION,
       } satisfies FellowshipLogsApiConnectionStatus),
     );
@@ -443,6 +509,7 @@ describe("FellowshipLogsConnectionSection", () => {
         profile: "FELLOWSHIP_RUN_TRACKER_USER",
         state: "PENDING",
       },
+      availableProfiles: ALL_PROFILES,
       connection: null,
     });
 
@@ -487,6 +554,7 @@ describe("FellowshipLogsConnectionSection", () => {
 
     const screen = await renderSection({
       authorization: { state: "IDLE" },
+      availableProfiles: ALL_PROFILES,
       connection: OPT_IN_REQUIRED_CONNECTION,
     });
 
@@ -515,6 +583,7 @@ describe("FellowshipLogsConnectionSection", () => {
 
     const screen = await renderSection({
       authorization: { state: "IDLE" },
+      availableProfiles: ALL_PROFILES,
       connection: OWN_CLIENT_CONNECTION,
     });
 
@@ -550,6 +619,7 @@ describe("FellowshipLogsConnectionSection", () => {
         profile: "OWN_CLIENT_USER",
         state: "FAILED",
       },
+      availableProfiles: ALL_PROFILES,
       connection: OWN_CLIENT_CONNECTION,
     });
 
@@ -569,6 +639,7 @@ describe("FellowshipLogsConnectionSection", () => {
         profile: "OWN_CLIENT_USER",
         state: "FAILED",
       },
+      availableProfiles: ALL_PROFILES,
       connection: OWN_CLIENT_CONNECTION,
     });
 
@@ -658,6 +729,7 @@ describe("FellowshipLogsConnectionSection", () => {
           profile: "FELLOWSHIP_RUN_TRACKER_USER",
           state: "CONNECTED",
         },
+        availableProfiles: ALL_PROFILES,
         connection: { ...OPT_IN_REQUIRED_CONNECTION, status: "CONNECTED" },
       } satisfies FellowshipLogsApiConnectionStatus),
     );
