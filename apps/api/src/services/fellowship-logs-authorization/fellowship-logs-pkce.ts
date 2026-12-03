@@ -1,9 +1,9 @@
 import { Buffer } from "node:buffer";
 
-import * as Cause from "effect/Cause";
 import * as E from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 
+import { FellowshipLogsCodeChallengeError } from "@frt/api/errors/fellowship-logs-code-challenge-error.ts";
 import { FELLOWSHIP_LOGS_AUTHORIZATION_URL } from "@frt/api/services/fellowship-logs-oauth-client/fellowship-logs-oauth-urls.ts";
 import { type FellowshipLogsClientId } from "@frt/shared/fellowship-logs/fellowship-logs-client-credentials-schema.ts";
 import {
@@ -39,23 +39,22 @@ export const generateOAuthState = generateRandomValue.pipe(
 
 export const deriveCodeChallenge: (
   codeVerifier: Redacted.Redacted<string>,
-) => E.Effect<Redacted.Redacted<string>, Cause.UnknownError> = E.fn(
-  "deriveCodeChallenge",
-)(function* (codeVerifier) {
-  const digest = yield* E.tryPromise({
-    catch: (cause) => {
-      return new Cause.UnknownError(cause);
-    },
-    try: () => {
-      return crypto.subtle.digest(
-        "SHA-256",
-        new TextEncoder().encode(Redacted.value(codeVerifier)),
-      );
-    },
-  });
+) => E.Effect<Redacted.Redacted<string>, FellowshipLogsCodeChallengeError> =
+  E.fn("deriveCodeChallenge")(function* (codeVerifier) {
+    const digest = yield* E.tryPromise({
+      catch: (cause) => {
+        return new FellowshipLogsCodeChallengeError({ cause });
+      },
+      try: () => {
+        return crypto.subtle.digest(
+          "SHA-256",
+          new TextEncoder().encode(Redacted.value(codeVerifier)),
+        );
+      },
+    });
 
-  return Redacted.make(Buffer.from(digest).toString("base64url"));
-});
+    return Redacted.make(Buffer.from(digest).toString("base64url"));
+  });
 
 export function buildAuthorizationUrl({
   clientId,
