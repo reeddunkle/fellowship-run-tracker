@@ -19,10 +19,14 @@ Not started.
 - Provide app Layers at the root component with `Component.provide`: `BrowserAppStateLayer`, `AppApiClient`, and `FellowshipCatalogData`. Give each fallible Layer an `onFailure` view.
 - Delete `browserRuntime` and the manual `runFork` and `.start()` calls in `main.tsx`. Step 4 replaces the event stores they start.
 - Add the `AppRoute` union with Dashboard, History, Fellowship Logs, Settings, and NotFound. Each page renders a placeholder until step 5.
+- Add each `effect/ui*` module to `allowedUnstableApis` in `tsconfig.effect.base.json` when the renderer first imports it. Add only modules the renderer imports.
+- Add `@effect/vitest` 4.2.0 to the `effect` catalog at an exact version, together with the first Effect UI test.
 
 ## 2.2 DevTools
 
 Add `@effect/ui-devtools` 4.2.0 to the `effect` catalog at an exact version, and register `DevToolsVite.plugin` in the renderer Vite config for development only. The inspector, time travel, workbench, and MCP server must not ship in production builds.
+
+`@effect/vitest` 4.2.0 and `@effect/ui-devtools` 4.2.0 were published December 2, 2026. If either is installed before December 9, 2026, add its exact version to `minimumReleaseAgeExclude`. After that date, neither needs an entry.
 
 ## 2.3 Child-window experiment
 
@@ -34,6 +38,8 @@ Some kit code reads the global `document` instead of the node's owner document, 
 
 ## Relevant code
 
+- `pnpm-workspace.yaml`
+- `tsconfig.effect.base.json`
 - `apps/electron/vite.config.ts`
 - `apps/electron/src/renderer/main.tsx`
 - `apps/electron/src/renderer/index.html`

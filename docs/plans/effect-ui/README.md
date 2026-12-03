@@ -44,8 +44,8 @@ The work is a big-bang rewrite on the `effect-ui` branch. The React renderer is 
 
 | Step | Status | Next action |
 | --- | --- | --- |
-| 1. Effect upgrade | Complete | `effect` 4.2.0 and `@effect/tsgo` 0.74.4 are installed. `pnpm check` and `pnpm test:browser` pass with no source changes. |
-| 2. Scaffolding | Not started | Start with slice 2.1. |
+| 1. Effect upgrade | In progress | `effect` 4.2.0 and `@effect/tsgo` 0.74.4 are installed. Next is slice 1.2: configure the new tsgo rules and fix their violations. |
+| 2. Scaffolding | Not started | Waits for step 1. Start with slice 2.1. |
 | 3. UI components | Not started | Waits for step 2. |
 | 4. Data layer | Not started | Waits for step 2. |
 | 5. Routes | Not started | Waits for steps 3 and 4. |
@@ -69,7 +69,7 @@ Each of these tasks becomes acceptance criteria for a step. Delete the task file
 ## Delivery boundaries
 
 - `effect` and its `@effect/*` packages are pinned to exact versions. Effect UI modules are marked unstable and may change in minor releases, so every Effect upgrade is a deliberate step.
-- Approved new packages: `lucide` (step 3) and `@effect/ui-devtools` (step 2). Any other package needs a separate provenance review and approval.
+- Approved new packages: `lucide` (step 3), and `@effect/ui-devtools` and `@effect/vitest` (step 2). Any other package needs a separate provenance review and approval.
 - Tailwind v4, `class-variance-authority`, `clsx`, `tailwind-merge`, `tw-animate-css`, and `date-fns` stay.
 - The Node integration tests that run the renderer API clients against a real test API server stay. They change only where the clients change.
 - Each route's React UI tests are deleted and replaced by Effect UI tests in the slice that migrates the route. A slice is not complete until its tests pass.
