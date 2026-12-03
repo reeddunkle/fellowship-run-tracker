@@ -91,31 +91,34 @@ const program = E.gen(function* () {
     recursive: true,
   });
 
-  yield* E.all([
-    fileSystem.writeFileString(LAYER_GRAPH_OUTPUTS.appGraph, appGraph),
-    fileSystem
-      .writeFileString(
-        LAYER_GRAPH_OUTPUTS.analysis.serviceBundleJson,
-        serviceBundleJson,
-      )
-      .pipe(
-        E.andThen(
-          fixWithBiome([LAYER_GRAPH_OUTPUTS.analysis.serviceBundleJson]),
+  yield* E.all(
+    [
+      fileSystem.writeFileString(LAYER_GRAPH_OUTPUTS.appGraph, appGraph),
+      fileSystem
+        .writeFileString(
+          LAYER_GRAPH_OUTPUTS.analysis.serviceBundleJson,
+          serviceBundleJson,
+        )
+        .pipe(
+          E.andThen(
+            fixWithBiome([LAYER_GRAPH_OUTPUTS.analysis.serviceBundleJson]),
+          ),
         ),
+      fileSystem.writeFileString(
+        LAYER_GRAPH_OUTPUTS.analysis.serviceBundleMemberships.mermaid,
+        serviceBundleMembershipsMermaid,
       ),
-    fileSystem.writeFileString(
-      LAYER_GRAPH_OUTPUTS.analysis.serviceBundleMemberships.mermaid,
-      serviceBundleMembershipsMermaid,
-    ),
-    fileSystem.writeFileString(
-      LAYER_GRAPH_OUTPUTS.analysis.serviceBundleRelationships.mermaid,
-      serviceBundleRelationshipsMermaid,
-    ),
-    fileSystem.writeFileString(
-      LAYER_GRAPH_OUTPUTS.analysis.serviceBundleRequirementReductions.mermaid,
-      serviceBundleRequirementReductionsMermaid,
-    ),
-  ]);
+      fileSystem.writeFileString(
+        LAYER_GRAPH_OUTPUTS.analysis.serviceBundleRelationships.mermaid,
+        serviceBundleRelationshipsMermaid,
+      ),
+      fileSystem.writeFileString(
+        LAYER_GRAPH_OUTPUTS.analysis.serviceBundleRequirementReductions.mermaid,
+        serviceBundleRequirementReductionsMermaid,
+      ),
+    ],
+    { concurrency: 1 },
+  );
 
   yield* E.logInfo("Layer graph generated.", {
     outputFile: LAYER_GRAPH_OUTPUTS.appGraph,

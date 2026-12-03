@@ -4,7 +4,6 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpServer from "effect/http/HttpServer";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
-import * as Layer from "effect/Layer";
 import { describe, expect, test } from "vitest";
 
 import { type FellowshipTrackerStartError } from "@frt/api/application/fellowship-tracker/fellowship-tracker-service.ts";
@@ -50,12 +49,10 @@ function startTrackingWith(startError: FellowshipTrackerStartError) {
     return { decodedError, status: response.status };
   }).pipe(
     E.scoped,
-    E.provide(
-      Layer.mergeAll(
-        makeApiServerTestLayerWith(fellowshipTrackerTest),
-        FetchHttpClient.layer,
-      ),
-    ),
+    E.provide([
+      makeApiServerTestLayerWith(fellowshipTrackerTest),
+      FetchHttpClient.layer,
+    ]),
     runTest,
   );
 }

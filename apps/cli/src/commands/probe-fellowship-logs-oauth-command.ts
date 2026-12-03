@@ -375,21 +375,25 @@ const probeRateLimitData = E.fnUntraced(function* (
   const objectFields = rateLimitFields.filter((field) => {
     return !field.hasArguments && field.namedType?.kind === "OBJECT";
   });
-  const objectTypes = yield* E.forEach(objectFields, (field) => {
-    const typeName = field.namedType?.name ?? "";
+  const objectTypes = yield* E.forEach(
+    objectFields,
+    (field) => {
+      const typeName = field.namedType?.name ?? "";
 
-    return postGraphQL(
-      accessToken,
-      `query ProbeType { type: __type(name: "${typeName}") { ${FIELD_SELECTION} } }`,
-    ).pipe(
-      E.map((result) => ({
-        errors: getGraphQLErrors(result.body),
-        fieldName: field.name,
-        fields: getIntrospectedFields(result.body, "type"),
-        typeName,
-      })),
-    );
-  });
+      return postGraphQL(
+        accessToken,
+        `query ProbeType { type: __type(name: "${typeName}") { ${FIELD_SELECTION} } }`,
+      ).pipe(
+        E.map((result) => ({
+          errors: getGraphQLErrors(result.body),
+          fieldName: field.name,
+          fields: getIntrospectedFields(result.body, "type"),
+          typeName,
+        })),
+      );
+    },
+    { concurrency: 1 },
+  );
   const objectSelections = objectTypes
     .map((objectType) => {
       const leafFields = selectLeafFields(objectType.fields ?? []);
@@ -617,7 +621,7 @@ const probeFellowshipLogsOAuth = E.fn("probeFellowshipLogsOAuth")(function* ({
     callback: callbackSummary,
     clientId,
     exchange: exchange === null ? null : describeTokenResponse(exchange),
-    probedAt: DateTime.formatIso(yield* DateTime.now),
+    probedAt: yield* DateTime.now.pipe(E.map(DateTime.formatIso)),
     redirectUri,
     tokenLifecycle,
     userApi,

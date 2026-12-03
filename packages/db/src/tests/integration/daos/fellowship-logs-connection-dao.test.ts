@@ -75,7 +75,7 @@ describe("FellowshipLogsConnectionDAO", () => {
         storageProtection: "LOCAL_KEY",
       });
 
-      const first = Option.getOrThrow(yield* connectionDAO.get());
+      const first = yield* connectionDAO.get().pipe(E.map(Option.getOrThrow));
 
       yield* connectionDAO.save({
         accessToken: PROTECTED_VALUE,
@@ -94,12 +94,12 @@ describe("FellowshipLogsConnectionDAO", () => {
         storageProtection: "LOCAL_KEY",
       });
 
-      const second = Option.getOrThrow(yield* connectionDAO.get());
+      const second = yield* connectionDAO.get().pipe(E.map(Option.getOrThrow));
 
       yield* connectionDAO.delete();
 
       return {
-        deleted: Option.isNone(yield* connectionDAO.get()),
+        deleted: yield* connectionDAO.get().pipe(E.map(Option.isNone)),
         first,
         second,
       };
@@ -152,7 +152,7 @@ describe("FellowshipLogsConnectionDAO", () => {
         profile: "FELLOWSHIP_RUN_TRACKER_USER",
       });
 
-      const stored = Option.getOrThrow(yield* connectionDAO.get());
+      const stored = yield* connectionDAO.get().pipe(E.map(Option.getOrThrow));
       const ownClientUserError = yield* connectionDAO
         .save({ ...connection, profile: "OWN_CLIENT_USER" })
         .pipe(E.flip);
@@ -190,7 +190,7 @@ describe("FellowshipLogsConnectionDAO", () => {
 
       yield* connectionDAO.save(connection);
 
-      const stored = Option.getOrThrow(yield* connectionDAO.get());
+      const stored = yield* connectionDAO.get().pipe(E.map(Option.getOrThrow));
       const withTokenError = yield* connectionDAO
         .save({
           ...connection,
@@ -240,13 +240,15 @@ describe("FellowshipLogsAuthorizationTransactionDAO", () => {
         state: OAUTH_STATE,
       });
 
-      const current = Option.getOrThrow(yield* transactionDAO.get());
+      const current = yield* transactionDAO
+        .get()
+        .pipe(E.map(Option.getOrThrow));
 
       yield* transactionDAO.delete();
 
       return {
         current,
-        deleted: Option.isNone(yield* transactionDAO.get()),
+        deleted: yield* transactionDAO.get().pipe(E.map(Option.isNone)),
       };
     }).pipe(E.provide(PersistenceTestLayer), runTest);
 

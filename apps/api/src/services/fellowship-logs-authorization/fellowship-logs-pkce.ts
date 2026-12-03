@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
 
-import type * as Cause from "effect/Cause";
+import * as Cause from "effect/Cause";
 import * as E from "effect/Effect";
 import * as Redacted from "effect/Redacted";
 
@@ -42,11 +42,16 @@ export const deriveCodeChallenge: (
 ) => E.Effect<Redacted.Redacted<string>, Cause.UnknownError> = E.fn(
   "deriveCodeChallenge",
 )(function* (codeVerifier) {
-  const digest = yield* E.tryPromise(() => {
-    return crypto.subtle.digest(
-      "SHA-256",
-      new TextEncoder().encode(Redacted.value(codeVerifier)),
-    );
+  const digest = yield* E.tryPromise({
+    catch: (cause) => {
+      return new Cause.UnknownError(cause);
+    },
+    try: () => {
+      return crypto.subtle.digest(
+        "SHA-256",
+        new TextEncoder().encode(Redacted.value(codeVerifier)),
+      );
+    },
   });
 
   return Redacted.make(Buffer.from(digest).toString("base64url"));

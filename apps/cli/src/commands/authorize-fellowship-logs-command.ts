@@ -151,7 +151,7 @@ const readSessionTokens = E.gen(function* () {
 
 const expireStoredAccessToken = E.gen(function* () {
   const connectionDAO = yield* FellowshipLogsConnectionDAO;
-  const connection = Option.getOrThrow(yield* connectionDAO.get());
+  const connection = yield* connectionDAO.get().pipe(E.map(Option.getOrThrow));
 
   yield* connectionDAO.save({
     ...connection,
@@ -176,7 +176,7 @@ const checkRefresh = E.gen(function* () {
     return { refreshError: refreshed.failure._tag, refreshed: false };
   }
 
-  const after = Option.getOrThrow(yield* readSessionTokens);
+  const after = yield* readSessionTokens.pipe(E.map(Option.getOrThrow));
   const newAccessToken = refreshed.success.accessToken;
   const newAccessTokenUser = yield* oauthClient
     .getCurrentUser(newAccessToken)
@@ -193,7 +193,7 @@ const checkRefresh = E.gen(function* () {
   const currentAccessTokenAfterReplay = yield* oauthClient
     .getCurrentUser(newAccessToken)
     .pipe(E.result);
-  const finalTokens = Option.getOrThrow(yield* readSessionTokens);
+  const finalTokens = yield* readSessionTokens.pipe(E.map(Option.getOrThrow));
 
   return {
     currentAccessTokenAfterReplay: describeOutcome(
@@ -263,11 +263,13 @@ const checkRevocation = E.gen(function* () {
     yield* accessToken.reportRejected(before.value.accessToken).pipe(E.ignore);
   }
 
+  const summaryAfterReport = yield* connection.getSummary();
+
   return {
     accessTokenAfterRevocation: describeOutcome(accessTokenAfterRevocation),
     refreshAfterRevocation: describeOutcome(refreshAfterRevocation),
     statusAfterReport: Option.map(
-      yield* connection.getSummary(),
+      summaryAfterReport,
       (value) => value.status,
     ).pipe(Option.getOrNull),
   };
@@ -310,6 +312,7 @@ const checkClientDeletion = E.gen(function* () {
   yield* expireStoredAccessToken;
 
   const appRefreshAfterDeletion = yield* accessToken.get().pipe(E.result);
+  const summaryAfterRefresh = yield* connection.getSummary();
 
   return {
     appRefreshAfterDeletion: Result.match(appRefreshAfterDeletion, {
@@ -318,7 +321,7 @@ const checkClientDeletion = E.gen(function* () {
     }),
     refreshAfterDeletion: describeOutcome(refreshAfterDeletion),
     statusAfterRefresh: Option.map(
-      yield* connection.getSummary(),
+      summaryAfterRefresh,
       (value) => value.status,
     ).pipe(Option.getOrNull),
   };
@@ -374,10 +377,14 @@ const authorizeFellowshipLogs = E.fn("authorizeFellowshipLogs")(function* ({
 }: AuthorizeFellowshipLogsInput) {
   const authorization = yield* FellowshipLogsAuthorization;
   const connection = yield* FellowshipLogsConnection;
-  const expectedGeneration = Option.match(yield* connection.getSummary(), {
-    onNone: () => null,
-    onSome: (summary) => summary.generation,
-  });
+  const expectedGeneration = yield* connection.getSummary().pipe(
+    E.map(
+      Option.match({
+        onNone: () => null,
+        onSome: (summary) => summary.generation,
+      }),
+    ),
+  );
 
   const started = yield* authorization.start(
     Option.match(clientId, {

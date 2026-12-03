@@ -318,31 +318,27 @@ const makeFellowshipLogsImportCost = E.gen(function* () {
           options.jobId,
           profileAtStart,
         );
-        const claimedLookup = yield* E.gen(function* () {
-          if (
-            options.lookupWorkflowId === undefined ||
-            Option.isNone(connectionAtStart)
-          ) {
-            return Option.none<{
-              readonly cost: FellowshipLogsLookupWorkflowCost;
-              readonly workflowId: FellowshipLogsLookupWorkflowId;
-            }>();
-          }
-
-          const workflowId = options.lookupWorkflowId;
-          const cost = yield* claimLookupWorkflow({
-            connectionGeneration: connectionAtStart.value.generation,
-            fightId: options.fightId,
-            jobId: options.jobId,
-            reportCode: options.reportCode,
-            workflowId,
-          });
-
-          return Option.map(cost, (value) => ({
-            cost: value,
-            workflowId,
-          }));
-        });
+        const lookupWorkflowId = options.lookupWorkflowId;
+        const claimedLookup =
+          lookupWorkflowId === undefined || Option.isNone(connectionAtStart)
+            ? Option.none<{
+                readonly cost: FellowshipLogsLookupWorkflowCost;
+                readonly workflowId: FellowshipLogsLookupWorkflowId;
+              }>()
+            : yield* claimLookupWorkflow({
+                connectionGeneration: connectionAtStart.value.generation,
+                fightId: options.fightId,
+                jobId: options.jobId,
+                reportCode: options.reportCode,
+                workflowId: lookupWorkflowId,
+              }).pipe(
+                E.map(
+                  Option.map((value) => ({
+                    cost: value,
+                    workflowId: lookupWorkflowId,
+                  })),
+                ),
+              );
         const workflowCost = yield* Ref.make(
           Option.match(claimedLookup, {
             onNone: () => {

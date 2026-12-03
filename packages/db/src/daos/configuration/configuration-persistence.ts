@@ -282,6 +282,7 @@ export const createConfigurationPersistenceRecords: (
         }),
       );
     },
+    { concurrency: 1 },
   );
 
   const requirementsByIdentity = new Map(requirementEntries);
@@ -330,6 +331,7 @@ export const createConfigurationPersistenceRecords: (
               })
               .pipe(E.mapError(mapConfigurationDAOError));
           },
+          { concurrency: 1 },
         );
 
         return {
@@ -338,6 +340,7 @@ export const createConfigurationPersistenceRecords: (
         };
       });
     },
+    { concurrency: 1 },
   );
 
   const milestones = A.map(
@@ -374,36 +377,40 @@ export const createPersistedConfiguration: (
   milestones,
   requirements,
 }) {
-  const configurationMilestones = yield* E.forEach(milestones, (milestone) => {
-    const requirementIds = A.map(
-      A.filter(milestoneRequirements, (milestoneRequirement) => {
-        return milestoneRequirement.milestoneId === milestone.id;
-      }),
-      (milestoneRequirement) => {
-        return milestoneRequirement.requirementId;
-      },
-    );
-
-    const requirementModels = A.filter(requirements, (requirement) => {
-      return requirementIds.includes(requirement.id);
-    });
-
-    if (!isNonEmptyArray(requirementModels)) {
-      return E.fail(
-        new ConfigurationDAOError({
-          reason: new ConfigurationPersistedMilestoneHasNoRequirementsError({
-            milestoneId: milestone.id,
-          }),
+  const configurationMilestones = yield* E.forEach(
+    milestones,
+    (milestone) => {
+      const requirementIds = A.map(
+        A.filter(milestoneRequirements, (milestoneRequirement) => {
+          return milestoneRequirement.milestoneId === milestone.id;
         }),
+        (milestoneRequirement) => {
+          return milestoneRequirement.requirementId;
+        },
       );
-    }
 
-    return E.succeed({
-      comparisonTime: milestone.comparisonTime,
-      label: milestone.label,
-      requirements: A.map(requirementModels, createRequirement),
-    });
-  });
+      const requirementModels = A.filter(requirements, (requirement) => {
+        return requirementIds.includes(requirement.id);
+      });
+
+      if (!isNonEmptyArray(requirementModels)) {
+        return E.fail(
+          new ConfigurationDAOError({
+            reason: new ConfigurationPersistedMilestoneHasNoRequirementsError({
+              milestoneId: milestone.id,
+            }),
+          }),
+        );
+      }
+
+      return E.succeed({
+        comparisonTime: milestone.comparisonTime,
+        label: milestone.label,
+        requirements: A.map(requirementModels, createRequirement),
+      });
+    },
+    { concurrency: 1 },
+  );
 
   const canonicalConfiguration = yield* parseJson({
     contents: configuration.canonicalJson,

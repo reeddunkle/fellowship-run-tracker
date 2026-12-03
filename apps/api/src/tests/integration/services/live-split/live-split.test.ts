@@ -96,6 +96,7 @@ function handleRunEvents(
     const liveSplit = yield* LiveSplit;
 
     yield* E.forEach(processingEvents, liveSplit.handleRunEvent, {
+      concurrency: 1,
       discard: true,
     });
 

@@ -2,7 +2,6 @@ import * as E from "effect/Effect";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpServer from "effect/http/HttpServer";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
-import * as Layer from "effect/Layer";
 import { describe, expect, test } from "vitest";
 
 import { getBaseUrl } from "@frt/api/tests/common/get-base-url.ts";
@@ -26,7 +25,7 @@ describe("meta routes", () => {
       return yield* client.meta.getMeta();
     }).pipe(
       E.scoped,
-      E.provide(Layer.mergeAll(ApiServerTest, FetchHttpClient.layer)),
+      E.provide([ApiServerTest, FetchHttpClient.layer]),
       runTest,
     );
 

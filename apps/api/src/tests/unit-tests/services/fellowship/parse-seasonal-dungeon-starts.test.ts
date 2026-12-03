@@ -19,7 +19,9 @@ const NEW_SEASON_START_LINES = [
 describe("seasonal dungeon start parsing", () => {
   test("decodes the observed Adventure difficulty pools", async () => {
     const events = await runTest(
-      E.forEach(NEW_SEASON_START_LINES, parseFellowshipLogLine),
+      E.forEach(NEW_SEASON_START_LINES, parseFellowshipLogLine, {
+        concurrency: 1,
+      }),
     );
 
     expect(events).toHaveLength(9);

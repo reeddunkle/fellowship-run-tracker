@@ -82,7 +82,9 @@ export const configureDetachedWindowPlacement = E.fn(
   "configureDetachedWindowPlacement",
 )(function* () {
   const windowState = yield* WindowState;
-  const runPromise = E.runPromiseWith(yield* E.context<WindowState>());
+  const runPromise = yield* E.context<WindowState>().pipe(
+    E.map(E.runPromiseWith),
+  );
 
   let savedState = yield* windowState.getDetachedWindowState;
 

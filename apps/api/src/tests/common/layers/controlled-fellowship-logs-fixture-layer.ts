@@ -176,14 +176,18 @@ const makeRecordedFightQuery = E.fnUntraced(function* (
       );
     });
 
-    const nextPageTimestamps = yield* E.forEach(chunks.slice(1), (chunk) => {
-      return Schema.decodeUnknownEffect(EventTimestampSchema)(chunk[0]).pipe(
-        E.map(({ timestamp }) => {
-          return timestamp;
-        }),
-        E.orDie,
-      );
-    });
+    const nextPageTimestamps = yield* E.forEach(
+      chunks.slice(1),
+      (chunk) => {
+        return Schema.decodeUnknownEffect(EventTimestampSchema)(chunk[0]).pipe(
+          E.map(({ timestamp }) => {
+            return timestamp;
+          }),
+          E.orDie,
+        );
+      },
+      { concurrency: 1 },
+    );
 
     const startTimes = [fight.startTime, ...nextPageTimestamps];
 

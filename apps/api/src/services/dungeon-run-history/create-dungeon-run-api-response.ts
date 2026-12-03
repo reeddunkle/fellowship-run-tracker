@@ -60,25 +60,30 @@ export const createDungeonRunApiResponse = E.fn("createDungeonRunApiResponse")(
       Array<DungeonRunObservationHistory>
     >();
 
-    yield* E.forEach(observations, (observation) => {
-      return E.gen(function* () {
-        const identity = yield* encodeRequirementObservationOccurrenceIdentity([
-          observation.type,
-          observation.targetId,
-          observation.occurrence,
-        ]);
+    yield* E.forEach(
+      observations,
+      (observation) => {
+        return E.gen(function* () {
+          const identity =
+            yield* encodeRequirementObservationOccurrenceIdentity([
+              observation.type,
+              observation.targetId,
+              observation.occurrence,
+            ]);
 
-        const existingObservations = observationsByIdentity.get(identity);
+          const existingObservations = observationsByIdentity.get(identity);
 
-        if (existingObservations === undefined) {
-          observationsByIdentity.set(identity, [observation]);
+          if (existingObservations === undefined) {
+            observationsByIdentity.set(identity, [observation]);
 
-          return;
-        }
+            return;
+          }
 
-        existingObservations.push(observation);
-      });
-    });
+          existingObservations.push(observation);
+        });
+      },
+      { concurrency: 1 },
+    );
 
     const createGroupStatistics = (
       groupedObservations: ReadonlyArray<DungeonRunObservationHistory>,

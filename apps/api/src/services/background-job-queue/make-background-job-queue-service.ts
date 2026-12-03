@@ -455,7 +455,7 @@ export const makeBackgroundJobQueue = E.gen(function* () {
         queue,
       });
     },
-    { discard: true },
+    { concurrency: 1, discard: true },
   ).pipe(
     E.catch((error) => {
       return E.logError("Failed to recover interrupted background jobs.", {
@@ -469,7 +469,7 @@ export const makeBackgroundJobQueue = E.gen(function* () {
     (queue) => {
       return runWorker(queue).pipe(E.forkScoped);
     },
-    { discard: true },
+    { concurrency: 1, discard: true },
   );
 
   const offer: BackgroundJobQueueShape["offer"] = E.fn(

@@ -146,10 +146,10 @@ describe("makeSimulatedFellowshipLogsDungeonRunImporter", () => {
     const reportCode = simulatedReportCode("rate-limited");
 
     const [first, second] = await runTest(
-      E.all([
-        runImport(importer, reportCode),
-        runImport(importer, reportCode),
-      ]).pipe(E.provide(TestClock.layer())),
+      E.all(
+        [runImport(importer, reportCode), runImport(importer, reportCode)],
+        { concurrency: 1 },
+      ).pipe(E.provide(TestClock.layer())),
     );
 
     expect(first.result).toMatchObject({

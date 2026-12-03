@@ -34,7 +34,7 @@ export const makeAppSettingDAO = E.gen(function* () {
 
   const insert: AppSettingDAOShape["insert"] = E.fn("AppSettingDAO.insert")(
     function* ({ fellowshipLogDirectory }) {
-      const timestamp = DateTime.toEpochMillis(yield* DateTime.now);
+      const timestamp = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
       yield* sql`
         INSERT INTO
@@ -57,7 +57,7 @@ export const makeAppSettingDAO = E.gen(function* () {
 
   const update: AppSettingDAOShape["update"] = E.fn("AppSettingDAO.update")(
     function* ({ fellowshipLogDirectory }) {
-      const timestamp = DateTime.toEpochMillis(yield* DateTime.now);
+      const timestamp = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
       yield* sql`
         UPDATE app_setting

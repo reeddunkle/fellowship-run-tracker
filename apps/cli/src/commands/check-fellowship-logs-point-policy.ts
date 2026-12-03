@@ -1,6 +1,11 @@
 import * as Console from "effect/Console";
 import * as E from "effect/Effect";
-import { HttpClient, HttpClientRequest } from "effect/http";
+import {
+  type HttpBody,
+  HttpClient,
+  type HttpClientError,
+  HttpClientRequest,
+} from "effect/http";
 import * as Predicate from "effect/Predicate";
 import type * as Redacted from "effect/Redacted";
 
@@ -248,31 +253,33 @@ const checkFieldLabels = E.fnUntraced(function* (
     tree: SelectionTree,
     typeName: string,
     path: string,
-  ) => E.Effect<void, unknown, HttpClient.HttpClient> = E.fnUntraced(
-    function* (tree, typeName, path) {
-      const fields = yield* getFields(typeName);
+  ) => E.Effect<
+    void,
+    HttpBody.HttpBodyError | HttpClientError.HttpClientError,
+    HttpClient.HttpClient
+  > = E.fnUntraced(function* (tree, typeName, path) {
+    const fields = yield* getFields(typeName);
 
-      for (const [name, subtree] of Object.entries(tree)) {
-        const field = fields.find((candidate) => candidate.name === name);
-        const fieldPath = path === "" ? name : `${path}.${name}`;
+    for (const [name, subtree] of Object.entries(tree)) {
+      const field = fields.find((candidate) => candidate.name === name);
+      const fieldPath = path === "" ? name : `${path}.${name}`;
 
-        labels.push({
-          description: field?.description ?? null,
-          path: `${typeName}.${name} (${fieldPath})`,
-          pointLabel: getPointLabel(field?.description ?? null),
-        });
+      labels.push({
+        description: field?.description ?? null,
+        path: `${typeName}.${name} (${fieldPath})`,
+        pointLabel: getPointLabel(field?.description ?? null),
+      });
 
-        if (
-          field?.namedType !== null &&
-          field?.namedType !== undefined &&
-          Object.keys(subtree).length > 0
-        ) {
-          typeByPath.set(fieldPath, field.namedType);
-          yield* walk(subtree, field.namedType, fieldPath);
-        }
+      if (
+        field?.namedType !== null &&
+        field?.namedType !== undefined &&
+        Object.keys(subtree).length > 0
+      ) {
+        typeByPath.set(fieldPath, field.namedType);
+        yield* walk(subtree, field.namedType, fieldPath);
       }
-    },
-  );
+    }
+  });
 
   if (!Predicate.isString(rootType)) {
     return {

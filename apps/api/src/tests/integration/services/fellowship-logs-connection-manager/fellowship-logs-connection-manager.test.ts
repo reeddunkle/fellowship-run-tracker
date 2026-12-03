@@ -70,12 +70,12 @@ const OsBackedProtectedValueStorage: ProtectedValueStorageShape = {
     ),
 };
 
-type DuringValidation = (
+type DuringValidation<Error> = (
   connection: FellowshipLogsConnectionShape,
-) => E.Effect<void, unknown>;
+) => E.Effect<void, Error>;
 
-function makeTestLayer(
-  duringValidation: DuringValidation,
+function makeTestLayer<DuringValidationError>(
+  duringValidation: DuringValidation<DuringValidationError>,
   validationError: FellowshipLogsOAuthProviderError | null = null,
 ) {
   const DAOLayer = Layer.mergeAll(
@@ -215,14 +215,16 @@ describe("FellowshipLogsConnectionManager", () => {
         const connection = yield* FellowshipLogsConnection;
 
         yield* saveOwnClientDirectly(connection);
-        const before = Option.getOrThrow(yield* connection.getSummary());
+        const before = yield* connection
+          .getSummary()
+          .pipe(E.map(Option.getOrThrow));
         const error = yield* saveOwnClientThroughManager;
-        const credentials = Option.getOrThrow(
-          yield* connection.getCredentials(),
-        );
+        const credentials = yield* connection
+          .getCredentials()
+          .pipe(E.map(Option.getOrThrow));
 
         return {
-          after: Option.getOrThrow(yield* connection.getSummary()),
+          after: yield* connection.getSummary().pipe(E.map(Option.getOrThrow)),
           before,
           error,
           storedSecret:
@@ -251,7 +253,7 @@ describe("FellowshipLogsConnectionManager", () => {
 
       return {
         error,
-        summary: Option.getOrThrow(yield* connection.getSummary()),
+        summary: yield* connection.getSummary().pipe(E.map(Option.getOrThrow)),
       };
     }).pipe(
       E.provide(
@@ -276,7 +278,7 @@ describe("FellowshipLogsConnectionManager", () => {
 
       return {
         error,
-        summary: Option.getOrThrow(yield* connection.getSummary()),
+        summary: yield* connection.getSummary().pipe(E.map(Option.getOrThrow)),
       };
     }).pipe(E.provide(makeTestLayer(authorizeElsewhere)), runTest);
 

@@ -44,8 +44,8 @@ The work is a big-bang rewrite on the `effect-ui` branch. The React renderer is 
 
 | Step | Status | Next action |
 | --- | --- | --- |
-| 1. Effect upgrade | In progress | `effect` 4.2.0 and `@effect/tsgo` 0.74.4 are installed. Next is slice 1.2: configure the new tsgo rules and fix their violations. |
-| 2. Scaffolding | Not started | Waits for step 1. Start with slice 2.1. |
+| 1. Effect upgrade | Complete | `effect` 4.2.0 and `@effect/tsgo` 0.74.4 are installed, every tsgo rule is configured, and `pnpm check` passes. |
+| 2. Scaffolding | Not started | Start with slice 2.1. |
 | 3. UI components | Not started | Waits for step 2. |
 | 4. Data layer | Not started | Waits for step 2. |
 | 5. Routes | Not started | Waits for steps 3 and 4. |

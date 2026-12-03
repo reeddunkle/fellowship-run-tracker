@@ -1,5 +1,6 @@
 import * as E from "effect/Effect";
 import * as Schema from "effect/Schema";
+import * as SqlSchema from "effect/sql/SqlSchema";
 import { describe, expect, test } from "vitest";
 
 import { FellowshipLogsDungeonRunImporter } from "@frt/api/application/fellowship-logs-dungeon-run-importer/fellowship-logs-dungeon-run-importer-service.ts";
@@ -68,24 +69,30 @@ describe("FellowshipLogsDungeonRunImporter", () => {
           reportCode: REPORT_CODE,
         });
 
-        const dungeonRunRows = yield* sql<{
-          readonly endedAt: number | null;
-          readonly id: string;
-          readonly isOwnRun: number;
-          readonly source: string;
-          readonly startedAt: number;
-        }>`
-          SELECT
-            id,
-            started_at,
-            ended_at,
-            source,
-            is_own_run
-          FROM
-            dungeon_run
-          WHERE
-            id = ${result.dungeonRunId}
-        `;
+        const dungeonRunRows = yield* SqlSchema.findAll({
+          execute: () => {
+            return sql`
+              SELECT
+                id,
+                started_at,
+                ended_at,
+                source,
+                is_own_run
+              FROM
+                dungeon_run
+              WHERE
+                id = ${result.dungeonRunId}
+            `;
+          },
+          Request: Schema.Void,
+          Result: Schema.Struct({
+            endedAt: Schema.NullOr(Schema.Finite),
+            id: Schema.String,
+            isOwnRun: Schema.Finite,
+            source: Schema.String,
+            startedAt: Schema.Finite,
+          }),
+        })(undefined);
 
         expect(dungeonRunRows).toEqual([
           {
@@ -97,20 +104,26 @@ describe("FellowshipLogsDungeonRunImporter", () => {
           },
         ]);
 
-        const fellowshipLogsDungeonRunRows = yield* sql<{
-          readonly dungeonRunId: string;
-          readonly fightId: number;
-          readonly reportCode: string;
-        }>`
-          SELECT
-            dungeon_run_id,
-            report_code,
-            fight_id
-          FROM
-            fellowship_logs_dungeon_run
-          WHERE
-            dungeon_run_id = ${result.dungeonRunId}
-        `;
+        const fellowshipLogsDungeonRunRows = yield* SqlSchema.findAll({
+          execute: () => {
+            return sql`
+              SELECT
+                dungeon_run_id,
+                report_code,
+                fight_id
+              FROM
+                fellowship_logs_dungeon_run
+              WHERE
+                dungeon_run_id = ${result.dungeonRunId}
+            `;
+          },
+          Request: Schema.Void,
+          Result: Schema.Struct({
+            dungeonRunId: Schema.String,
+            fightId: Schema.Finite,
+            reportCode: Schema.String,
+          }),
+        })(undefined);
 
         expect(fellowshipLogsDungeonRunRows).toEqual([
           expect.objectContaining({
@@ -120,16 +133,20 @@ describe("FellowshipLogsDungeonRunImporter", () => {
           }),
         ]);
 
-        const observationRows = yield* sql<{
-          readonly dungeonRunId: string;
-        }>`
-          SELECT
-            dungeon_run_id
-          FROM
-            dungeon_run_observation
-          WHERE
-            dungeon_run_id = ${result.dungeonRunId}
-        `;
+        const observationRows = yield* SqlSchema.findAll({
+          execute: () => {
+            return sql`
+              SELECT
+                dungeon_run_id
+              FROM
+                dungeon_run_observation
+              WHERE
+                dungeon_run_id = ${result.dungeonRunId}
+            `;
+          },
+          Request: Schema.Void,
+          Result: Schema.Struct({ dungeonRunId: Schema.String }),
+        })(undefined);
 
         expect(observationRows.length).toBeGreaterThan(0);
       }).pipe(E.provide(harness.layer));

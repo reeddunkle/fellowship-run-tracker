@@ -58,7 +58,7 @@ function getDungeonRunMetadataMutationOptions(queryClient: QueryClient) {
             invalidateFellowshipLogsPointData(queryClient),
             invalidateFellowshipLogsConnectionStatus(queryClient),
           ],
-          { discard: true },
+          { concurrency: 1, discard: true },
         ),
       );
     },

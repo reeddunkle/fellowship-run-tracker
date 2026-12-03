@@ -26,10 +26,13 @@ import { ROUTES } from "@frt/api-contract/constants/routes.ts";
 import { AppHttpApi } from "@frt/api-contract/http/http-api.ts";
 
 const CorsLayer = Layer.unwrap(
-  E.all({
-    host: appConfig.electronRendererHost,
-    port: appConfig.electronRendererPort,
-  }).pipe(
+  E.all(
+    {
+      host: appConfig.electronRendererHost,
+      port: appConfig.electronRendererPort,
+    },
+    { concurrency: 1 },
+  ).pipe(
     E.map(({ host, port }) => {
       return HttpRouter.cors({
         allowedOrigins: [`http://${host}:${port}`],

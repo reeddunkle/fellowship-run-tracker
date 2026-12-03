@@ -305,9 +305,13 @@ describe("FileMonitorSource", () => {
             const firstUpdate = yield* firstLatestFiles.take;
             const secondUpdate = yield* secondLatestFiles.take;
 
+            const openedWatchCount = yield* Ref.get(
+              watchCounting.openedWatchCount,
+            );
+
             expect(Option.isSome(firstUpdate)).toBe(true);
             expect(Option.isSome(secondUpdate)).toBe(true);
-            expect(yield* Ref.get(watchCounting.openedWatchCount)).toBe(1);
+            expect(openedWatchCount).toBe(1);
           }),
         ).pipe(E.provide(watchCounting.layer));
       });
@@ -339,7 +343,11 @@ describe("FileMonitorSource", () => {
               }),
             );
 
-            expect(yield* Ref.get(watchCounting.closedWatchCount)).toBe(1);
+            const closedWatchCount = yield* Ref.get(
+              watchCounting.closedWatchCount,
+            );
+
+            expect(closedWatchCount).toBe(1);
 
             const latestFiles = yield* makeStreamTestHarness(
               harness.fileMonitorSource.streamLatestFile(options),
@@ -347,7 +355,11 @@ describe("FileMonitorSource", () => {
 
             yield* latestFiles.take;
 
-            expect(yield* Ref.get(watchCounting.openedWatchCount)).toBe(2);
+            const openedWatchCount = yield* Ref.get(
+              watchCounting.openedWatchCount,
+            );
+
+            expect(openedWatchCount).toBe(2);
           }),
         ).pipe(E.provide(watchCounting.layer));
       });
@@ -511,8 +523,12 @@ describe("FileMonitorSource", () => {
               E.timeoutOption(NO_FURTHER_SCAN_WINDOW),
             );
 
+            const readDirectoryCount = yield* Ref.get(
+              watchCounting.readDirectoryCount,
+            );
+
             expect(Option.isNone(extraScan)).toBe(true);
-            expect(yield* Ref.get(watchCounting.readDirectoryCount)).toBe(3);
+            expect(readDirectoryCount).toBe(3);
           }),
         ).pipe(E.provide(watchCounting.layer));
       });

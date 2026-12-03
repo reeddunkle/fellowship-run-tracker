@@ -249,12 +249,17 @@ export const makeAppStateStore = E.gen(function* () {
       }),
     );
 
-    yield* E.forEach(requests, ({ deferred }) => {
-      return Result.match(result, {
-        onFailure: (failure) => Deferred.fail(deferred, failure).pipe(E.asVoid),
-        onSuccess: () => Deferred.succeed(deferred, undefined).pipe(E.asVoid),
-      });
-    });
+    yield* E.forEach(
+      requests,
+      ({ deferred }) => {
+        return Result.match(result, {
+          onFailure: (failure) =>
+            Deferred.fail(deferred, failure).pipe(E.asVoid),
+          onSuccess: () => Deferred.succeed(deferred, undefined).pipe(E.asVoid),
+        });
+      },
+      { concurrency: 1 },
+    );
   });
 
   const processBatch = E.uninterruptibleMask((restore) => {

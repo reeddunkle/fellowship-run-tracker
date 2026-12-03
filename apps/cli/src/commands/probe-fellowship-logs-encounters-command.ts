@@ -5,10 +5,14 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import type * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 
 import { appConfig } from "@frt/api/app-config.ts";
-import { FellowshipLogsGatewayRequestError } from "@frt/api/errors/fellowship-logs-gateway-error.ts";
+import {
+  type FellowshipLogsGatewayGraphQLResponseError,
+  FellowshipLogsGatewayRequestError,
+} from "@frt/api/errors/fellowship-logs-gateway-error.ts";
 import { NodeHttpClientLayer } from "@frt/api/layers/node-platform-layer.ts";
 import {
   type FellowshipLogsGatewayCredentials,
@@ -31,6 +35,7 @@ import {
   RATE_LIMIT_DATA_SELECTION,
 } from "@frt/api/services/fellowship-logs-gateway/query/rate-limit-data-query.ts";
 import { FellowshipLogsGatewayDungeonRunMetadataResponseDataSchema } from "@frt/api/services/fellowship-logs-gateway/validation/fellowship-logs-gateway-dungeon-run-metadata-schema.ts";
+import { type FellowshipLogsGatewayQueryError } from "@frt/api/services/fellowship-logs-gateway/validation/fellowship-logs-gateway-graphql-schema.ts";
 import { FellowshipLogsGatewayReportEventsSchema } from "@frt/api/services/fellowship-logs-gateway/validation/fellowship-logs-gateway-report-schema.ts";
 import { FellowshipLogsFightIdSchema } from "@frt/shared/fellowship-logs/fellowship-logs-fight-id-schema.ts";
 import {
@@ -237,7 +242,13 @@ const probeFellowshipLogsEncounters = E.fn("probeFellowshipLogsEncounters")(
       startTime: number,
       pageNumber: number,
       state: ProbeState,
-    ): E.fn.Return<ProbeState, unknown, never> {
+    ): E.fn.Return<
+      ProbeState,
+      | FellowshipLogsGatewayGraphQLResponseError
+      | FellowshipLogsGatewayQueryError
+      | PlatformError.PlatformError,
+      never
+    > {
       const response = yield* query(
         {
           query: makeQuery({

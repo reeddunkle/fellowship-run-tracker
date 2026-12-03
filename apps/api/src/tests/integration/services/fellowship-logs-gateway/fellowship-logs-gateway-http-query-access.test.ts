@@ -161,9 +161,7 @@ function runQuery(
 
     return yield* httpQuery({ query }, OkResponseSchema).pipe(E.result);
   }).pipe(
-    E.provide(
-      Layer.mergeAll(httpClientLayer, FellowshipLogsGatewayRequestPacer.layer),
-    ),
+    E.provide([httpClientLayer, FellowshipLogsGatewayRequestPacer.layer]),
     runTest,
   );
 }

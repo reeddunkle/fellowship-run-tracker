@@ -102,25 +102,29 @@ const makeFileMonitorSource = E.gen(function* () {
     function* ({ directoryPath, matches }) {
       const entries = yield* fileSystem.readDirectory(directoryPath);
 
-      const candidates = yield* E.forEach(entries, (entry) => {
-        return E.gen(function* () {
-          if (!matches(entry)) {
-            return undefined;
-          }
+      const candidates = yield* E.forEach(
+        entries,
+        (entry) => {
+          return E.gen(function* () {
+            if (!matches(entry)) {
+              return undefined;
+            }
 
-          const filePath = path.join(directoryPath, entry);
-          const info = yield* fileSystem.stat(filePath);
+            const filePath = path.join(directoryPath, entry);
+            const info = yield* fileSystem.stat(filePath);
 
-          if (info.type !== "File") {
-            return undefined;
-          }
+            if (info.type !== "File") {
+              return undefined;
+            }
 
-          return createFileData({
-            filePath,
-            info,
+            return createFileData({
+              filePath,
+              info,
+            });
           });
-        });
-      });
+        },
+        { concurrency: 1 },
+      );
 
       const latestFile = candidates
         .filter((candidate): candidate is FileData => {

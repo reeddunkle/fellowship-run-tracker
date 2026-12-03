@@ -58,16 +58,16 @@ const getLocalRun = E.fnUntraced(function* (dungeonRunId: DungeonRunId) {
   return Option.getOrThrow(localRun);
 });
 
-function runJobAfterRestart({
+function runJobAfterRestart<SeedError, NextSessionError = never>({
   duringNextSession = E.succeed([]),
   seed,
 }: {
   readonly duringNextSession?: E.Effect<
     ReadonlyArray<DungeonRunId>,
-    unknown,
+    NextSessionError,
     Persistence
   >;
-  readonly seed: E.Effect<ReadonlyArray<DungeonRunId>, unknown, Persistence>;
+  readonly seed: E.Effect<ReadonlyArray<DungeonRunId>, SeedError, Persistence>;
 }) {
   return E.gen(function* () {
     const fileSystem = yield* FileSystem.FileSystem;
@@ -91,7 +91,11 @@ function runJobAfterRestart({
           createdBefore,
         });
 
-        return yield* E.forEach([...seededIds, ...nextSessionIds], getLocalRun);
+        return yield* E.forEach(
+          [...seededIds, ...nextSessionIds],
+          getLocalRun,
+          { concurrency: 1 },
+        );
       }),
     );
   }).pipe(

@@ -263,7 +263,7 @@ export const makeConfigurationDAO = E.gen(function* () {
       return Option.none<PersistedConfiguration>();
     }
 
-    return Option.some(yield* hydrateConfiguration(configuration));
+    return yield* hydrateConfiguration(configuration).pipe(E.asSome);
   }, E.mapError(mapConfigurationDAOError));
 
   const getAll: ConfigurationDAOShape["getAll"] = E.fn(
@@ -285,13 +285,10 @@ export const makeConfigurationDAO = E.gen(function* () {
       `;
 
     const configurations = yield* decodeConfigurationRows(rows);
-    const persistedConfigurations: Array<PersistedConfiguration> = [];
 
-    for (const configuration of configurations) {
-      persistedConfigurations.push(yield* hydrateConfiguration(configuration));
-    }
-
-    return persistedConfigurations;
+    return yield* E.forEach(configurations, hydrateConfiguration, {
+      concurrency: 1,
+    });
   }, E.mapError(mapConfigurationDAOError));
 
   const getPersistedConfiguration: (
@@ -353,6 +350,7 @@ export const makeConfigurationDAO = E.gen(function* () {
             }),
           );
         },
+        { concurrency: 1 },
       ).pipe(E.mapError(mapConfigurationDAOError));
 
       const milestoneRecords = yield* E.forEach(
@@ -367,6 +365,7 @@ export const makeConfigurationDAO = E.gen(function* () {
             }),
           );
         },
+        { concurrency: 1 },
       ).pipe(E.mapError(mapConfigurationDAOError));
 
       const milestoneRequirementRecords = yield* E.forEach(
@@ -383,6 +382,7 @@ export const makeConfigurationDAO = E.gen(function* () {
             }),
           );
         },
+        { concurrency: 1 },
       ).pipe(E.mapError(mapConfigurationDAOError));
 
       const requirementsById = R.fromIterableBy(
@@ -507,6 +507,7 @@ export const makeConfigurationDAO = E.gen(function* () {
                   `;
                 },
                 {
+                  concurrency: 1,
                   discard: true,
                 },
               );
@@ -654,6 +655,7 @@ export const makeConfigurationDAO = E.gen(function* () {
                   `.pipe(E.mapError(mapConfigurationDAOError));
                 },
                 {
+                  concurrency: 1,
                   discard: true,
                 },
               );
@@ -774,12 +776,14 @@ export const makeConfigurationDAO = E.gen(function* () {
                       `.pipe(E.mapError(mapConfigurationDAOError));
                     },
                     {
+                      concurrency: 1,
                       discard: true,
                     },
                   );
                 });
               },
               {
+                concurrency: 1,
                 discard: true,
               },
             );

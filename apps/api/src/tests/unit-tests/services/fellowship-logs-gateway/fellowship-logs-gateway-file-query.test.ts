@@ -117,12 +117,16 @@ const makeFixtureQuery = E.gen(function* () {
     JSON.stringify(makeMetadataFile()),
   );
 
-  yield* E.forEach(PAGES, (page, index) => {
-    return fileSystem.writeFileString(
-      path.join(fightDirectory, `page-${index + 1}.json`),
-      JSON.stringify(makePageFile(page)),
-    );
-  });
+  yield* E.forEach(
+    PAGES,
+    (page, index) => {
+      return fileSystem.writeFileString(
+        path.join(fightDirectory, `page-${index + 1}.json`),
+        JSON.stringify(makePageFile(page)),
+      );
+    },
+    { concurrency: 1 },
+  );
 
   return yield* makeFellowshipLogsGatewayFileQuery({ fixtureDirectory });
 });
@@ -138,23 +142,29 @@ describe("makeFellowshipLogsGatewayFileQuery", () => {
     const eventTimestamps = await E.gen(function* () {
       const query = yield* makeFixtureQuery;
 
-      return yield* E.forEach([FIGHT_START_TIME, 1300, 1600], (startTime) => {
-        return query(
-          {
-            query: REPORT_PAGE_QUERY,
-            variables: { endTime: 2000, reportCode: REPORT_CODE, startTime },
-          },
-          FellowshipLogsGatewayReportResponseDataSchema,
-        ).pipe(
-          E.map((response) => {
-            const report = response.data?.reportData.report;
+      return yield* E.forEach(
+        [FIGHT_START_TIME, 1300, 1600],
+        (startTime) => {
+          return query(
+            {
+              query: REPORT_PAGE_QUERY,
+              variables: { endTime: 2000, reportCode: REPORT_CODE, startTime },
+            },
+            FellowshipLogsGatewayReportResponseDataSchema,
+          ).pipe(
+            E.map((response) => {
+              const report = response.data?.reportData.report;
 
-            return report !== null && report !== undefined && "events" in report
-              ? report.events.data
-              : [];
-          }),
-        );
-      });
+              return report !== null &&
+                report !== undefined &&
+                "events" in report
+                ? report.events.data
+                : [];
+            }),
+          );
+        },
+        { concurrency: 1 },
+      );
     }).pipe(runFixtureTest);
 
     expect(eventTimestamps).toEqual([

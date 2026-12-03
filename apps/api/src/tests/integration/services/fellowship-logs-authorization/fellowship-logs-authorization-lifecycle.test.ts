@@ -46,7 +46,9 @@ describe("FellowshipLogsAuthorization lifecycle", () => {
       );
 
       return {
-        expectedChallenge: Redacted.value(yield* deriveCodeChallenge(verifier)),
+        expectedChallenge: yield* deriveCodeChallenge(verifier).pipe(
+          E.map(Redacted.value),
+        ),
         listening: yield* isListening(transaction.redirectUri),
         started,
         status: yield* authorization.getStatus(),
@@ -110,10 +112,10 @@ describe("FellowshipLogsAuthorization lifecycle", () => {
         profile: "OWN_CLIENT_USER",
       });
 
+      const transactionDAO = yield* FellowshipLogsAuthorizationTransactionDAO;
+
       return {
-        pending: Option.getOrThrow(
-          yield* (yield* FellowshipLogsAuthorizationTransactionDAO).get(),
-        ),
+        pending: yield* transactionDAO.get().pipe(E.map(Option.getOrThrow)),
         started,
       };
     }).pipe(E.provide(makeTestLayer()), runTest);
@@ -234,7 +236,9 @@ describe("FellowshipLogsAuthorization lifecycle", () => {
       const starting = yield* startAuthorization.pipe(E.forkChild);
 
       yield* waitForStatus("Pending");
-      const transaction = Option.getOrThrow(yield* transactionDAO.get());
+      const transaction = yield* transactionDAO
+        .get()
+        .pipe(E.map(Option.getOrThrow));
 
       yield* Fiber.interrupt(starting);
 

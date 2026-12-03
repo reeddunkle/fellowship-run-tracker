@@ -85,10 +85,10 @@ function getWebSocketUrl(address: NetAddress.SocketAddress): string {
   return `${NetAddress.formatUrlUnsafe(hostAddress, "ws")}${ROUTES.dungeonRunEvents}`;
 }
 
-function collectClientEvents(
+function collectClientEvents<StreamError>(
   stream: Stream.Stream<
     DungeonRunEventStreamEvent,
-    unknown,
+    StreamError,
     Socket.WebSocketConstructor
   >,
   count: number,

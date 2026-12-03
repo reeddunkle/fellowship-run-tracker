@@ -49,7 +49,8 @@ export const pruneLogFiles = E.fn("pruneLogFiles")(function* ({
 }: PruneLogFilesOptions) {
   const fileSystem = yield* FileSystem.FileSystem;
   const path = yield* Path.Path;
-  const nowEpochMilliseconds = DateTime.toEpochMillis(yield* DateTime.now);
+  const now = yield* DateTime.now;
+  const nowEpochMilliseconds = DateTime.toEpochMillis(now);
 
   const directoryExists = yield* fileSystem.exists(directory);
 

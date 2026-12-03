@@ -376,7 +376,7 @@ describe("BackgroundJobQueue waiting jobs", () => {
             yield* giveWorkerAChanceToResumeEarly();
 
             return {
-              afterRestart: Option.getOrThrow(yield* getJob(jobId)),
+              afterRestart: yield* getJob(jobId).pipe(E.map(Option.getOrThrow)),
               finished: yield* advanceClockUntilJob(
                 jobId,
                 hasStatus("SUCCEEDED"),
@@ -439,7 +439,9 @@ function makeFailingOnceImporter(error: FellowshipLogsGatewayWaitCause) {
     calls.push(fightId);
 
     return E.gen(function* () {
-      expectedIdentities.push(yield* ExpectedFellowshipLogsConnectionIdentity);
+      const expectedIdentity = yield* ExpectedFellowshipLogsConnectionIdentity;
+
+      expectedIdentities.push(expectedIdentity);
 
       return calls.length === 1
         ? yield* error
@@ -476,8 +478,8 @@ describe("BackgroundJobQueue condition waits", () => {
         yield* giveWorkerAChanceToResumeEarly();
 
         const callsWhileWaiting = [...calls];
-        const secondWhileWaiting = Option.getOrThrow(
-          yield* getJob(offeredSecond.job.id),
+        const secondWhileWaiting = yield* getJob(offeredSecond.job.id).pipe(
+          E.map(Option.getOrThrow),
         );
         const ignoredCount = yield* backgroundJobQueue.resumeWaiting({
           queue: "fellowship-logs-import",
@@ -656,7 +658,7 @@ describe("BackgroundJobQueue condition waits", () => {
           toWaitingReason: "PROFILE_CHANGE_CONFIRMATION_REQUIRED",
           unlessBindingKey: "new",
         });
-        const held = Option.getOrThrow(yield* getJob(job.id));
+        const held = yield* getJob(job.id).pipe(E.map(Option.getOrThrow));
 
         yield* backgroundJobQueue.resumeWaitingJob({
           bindingKey: "new",

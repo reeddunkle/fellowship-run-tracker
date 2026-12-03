@@ -17,13 +17,15 @@ describe("WindowState", () => {
     const program = E.gen(function* () {
       const windowState = yield* makeWindowState;
 
-      expect(yield* windowState.getMainWindowState).toEqual(Option.none());
+      const initialMainWindowState = yield* windowState.getMainWindowState;
+
+      expect(initialMainWindowState).toEqual(Option.none());
 
       yield* windowState.setMainWindowState(savedState);
 
-      expect(yield* windowState.getMainWindowState).toEqual(
-        Option.some(savedState),
-      );
+      const mainWindowState = yield* windowState.getMainWindowState;
+
+      expect(mainWindowState).toEqual(Option.some(savedState));
     }).pipe(E.provide(KeyValueStore.layerMemory));
 
     await runTest(program);
@@ -38,10 +40,11 @@ describe("WindowState", () => {
 
       yield* windowState.setDetachedWindowState(detachedState);
 
-      expect(yield* windowState.getDetachedWindowState).toEqual(
-        Option.some(detachedState),
-      );
-      expect(yield* windowState.getMainWindowState).toEqual(Option.none());
+      const detachedWindowState = yield* windowState.getDetachedWindowState;
+      const mainWindowState = yield* windowState.getMainWindowState;
+
+      expect(detachedWindowState).toEqual(Option.some(detachedState));
+      expect(mainWindowState).toEqual(Option.none());
     }).pipe(E.provide(KeyValueStore.layerMemory));
 
     await runTest(program);
@@ -55,8 +58,11 @@ describe("WindowState", () => {
 
       const windowState = yield* makeWindowState;
 
-      expect(yield* windowState.getMainWindowState).toEqual(Option.none());
-      expect(yield* windowState.getDetachedWindowState).toEqual(Option.none());
+      const mainWindowState = yield* windowState.getMainWindowState;
+      const detachedWindowState = yield* windowState.getDetachedWindowState;
+
+      expect(mainWindowState).toEqual(Option.none());
+      expect(detachedWindowState).toEqual(Option.none());
     }).pipe(E.provide(KeyValueStore.layerMemory));
 
     await runTest(program);

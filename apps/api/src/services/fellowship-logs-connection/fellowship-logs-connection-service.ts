@@ -185,8 +185,10 @@ const mapProtectionError = (
 const getProtection = E.fnUntraced(function* (
   values: ReadonlyArray<ProtectedValue>,
 ) {
-  const envelopes = yield* E.forEach(values, (value) =>
-    decodeProtectedValue(value),
+  const envelopes = yield* E.forEach(
+    values,
+    (value) => decodeProtectedValue(value),
+    { concurrency: 1 },
   ).pipe(E.mapError(mapConnectionError("Save")));
   const protections = new Set(envelopes.map((envelope) => envelope.protection));
 

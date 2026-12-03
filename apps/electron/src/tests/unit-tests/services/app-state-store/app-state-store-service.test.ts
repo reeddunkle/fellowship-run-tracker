@@ -23,8 +23,11 @@ describe("AppStateStore", () => {
           concurrency: "unbounded",
         });
 
-        expect(yield* store.getSidebarOpen).toBe(false);
-        expect(yield* store.getTheme).toBe("light");
+        const sidebarOpen = yield* store.getSidebarOpen;
+        const theme = yield* store.getTheme;
+
+        expect(sidebarOpen).toBe(false);
+        expect(theme).toBe("light");
       }),
     ).pipe(E.provide(KeyValueStore.layerMemory));
 
@@ -40,7 +43,9 @@ describe("AppStateStore", () => {
           concurrency: "unbounded",
         });
 
-        expect(yield* store.getTheme).toBe("system");
+        const theme = yield* store.getTheme;
+
+        expect(theme).toBe("system");
       }),
     ).pipe(E.provide(KeyValueStore.layerMemory));
 
@@ -56,13 +61,13 @@ describe("AppStateStore", () => {
 
         const store = yield* makeAppStateStore;
 
-        expect(yield* store.getTheme).toBe("dark");
-        expect(yield* keyValueStore.get("app-state-corrupt-backup")).toBe(
-          invalidPersistedState,
-        );
-        expect(yield* keyValueStore.get("app-state")).not.toBe(
-          invalidPersistedState,
-        );
+        const theme = yield* store.getTheme;
+        const backup = yield* keyValueStore.get("app-state-corrupt-backup");
+        const persistedState = yield* keyValueStore.get("app-state");
+
+        expect(theme).toBe("dark");
+        expect(backup).toBe(invalidPersistedState);
+        expect(persistedState).not.toBe(invalidPersistedState);
       }),
     ).pipe(E.provide(KeyValueStore.layerMemory));
 
@@ -97,13 +102,12 @@ describe("AppStateStore", () => {
         );
         const result = yield* E.result(store.getTheme);
 
+        const persistedState = yield* keyValueStore.get("app-state");
+        const backup = yield* keyValueStore.get("app-state-corrupt-backup");
+
         expect(Result.isFailure(result)).toBe(true);
-        expect(yield* keyValueStore.get("app-state")).toBe(
-          invalidPersistedState,
-        );
-        expect(
-          yield* keyValueStore.get("app-state-corrupt-backup"),
-        ).toBeUndefined();
+        expect(persistedState).toBe(invalidPersistedState);
+        expect(backup).toBeUndefined();
       }),
     ).pipe(E.provide(KeyValueStore.layerMemory));
 

@@ -66,10 +66,10 @@ describe("FellowshipLogsAuthorization concurrency", () => {
       }),
     );
 
-  function makeTestLayerChangingDuringExchange(
+  function makeTestLayerChangingDuringExchange<ChangeConnectionError>(
     changeConnection: (
       connection: FellowshipLogsConnectionShape,
-    ) => E.Effect<void, unknown>,
+    ) => E.Effect<void, ChangeConnectionError>,
   ) {
     const changes: { connection: FellowshipLogsConnectionShape | null } = {
       connection: null,
@@ -138,7 +138,10 @@ describe("FellowshipLogsAuthorization concurrency", () => {
 
       const second = yield* startAuthorization.pipe(E.forkChild);
 
-      yield* E.forEach(A.range(1, 50), () => E.yieldNow, { discard: true });
+      yield* E.forEach(A.range(1, 50), () => E.yieldNow, {
+        concurrency: 1,
+        discard: true,
+      });
 
       const duringFirst = {
         protectCount: protectCalls.count,
@@ -154,7 +157,7 @@ describe("FellowshipLogsAuthorization concurrency", () => {
         firstClosed: yield* waitUntilClosed(firstTransaction.redirectUri),
         secondListening: yield* isListening(secondTransaction.redirectUri),
         secondTransaction,
-        stored: Option.getOrThrow(yield* transactionDAO.get()),
+        stored: yield* transactionDAO.get().pipe(E.map(Option.getOrThrow)),
       };
     }).pipe(E.provide(makeTestLayer({ protectedValueStorage })), runTest);
 

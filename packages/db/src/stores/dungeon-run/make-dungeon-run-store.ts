@@ -39,6 +39,7 @@ export const makeDungeonRunStore = E.gen(function* () {
         });
       },
       {
+        concurrency: 1,
         discard: true,
       },
     );
@@ -167,7 +168,7 @@ export const makeDungeonRunStore = E.gen(function* () {
             status: "INTERRUPTED",
           });
         },
-        { discard: true },
+        { concurrency: 1, discard: true },
       );
 
       return interruptions.map(({ dungeonRunId }) => {

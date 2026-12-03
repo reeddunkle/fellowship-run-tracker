@@ -171,9 +171,7 @@ export const makeLocalLogDungeonRunPersistence = E.fnUntraced(function* ({
             processingEvent,
           });
         },
-        {
-          discard: true,
-        },
+        { concurrency: 1, discard: true },
       );
     },
   );

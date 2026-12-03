@@ -45,7 +45,9 @@ export const createWindow = E.fn("createWindow")(function* ({
   const path = yield* Path.Path;
   const windowState = yield* WindowState;
   const savedWindowState = yield* windowState.getMainWindowState;
-  const runPromise = E.runPromiseWith(yield* E.context<WindowState>());
+  const runPromise = yield* E.context<WindowState>().pipe(
+    E.map(E.runPromiseWith),
+  );
 
   const preloadPath = path.join(currentDirectoryPath, "preload.cjs");
 

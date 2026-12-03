@@ -64,9 +64,9 @@ export const seedDungeonRunWithObservations = E.fnUntraced(function* ({
 
   if (!isOwnRun) {
     const secureRandom = yield* SecureRandom.SecureRandom;
-    const reportCode = yield* Schema.decodeEffect(
-      FellowshipLogsReportCodeSchema,
-    )(yield* secureRandom.uuidV4());
+    const reportCode = yield* secureRandom
+      .uuidV4()
+      .pipe(E.flatMap(Schema.decodeEffect(FellowshipLogsReportCodeSchema)));
 
     return yield* dungeonRunStore.importFellowshipLogs({
       dungeonId,

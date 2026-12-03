@@ -1,6 +1,8 @@
 import * as E from "effect/Effect";
 import * as Layer from "effect/Layer";
+import * as Schema from "effect/Schema";
 import * as Stream from "effect/Stream";
+import * as SqlSchema from "effect/sql/SqlSchema";
 import { describe, expect, test } from "vitest";
 
 import { FellowshipLogsDungeonRunImporter } from "@frt/api/application/fellowship-logs-dungeon-run-importer/fellowship-logs-dungeon-run-importer-service.ts";
@@ -41,29 +43,32 @@ const deleteRun = E.fnUntraced(function* (dungeonRunId: DungeonRunId) {
   const sql = yield* MainDatabase;
 
   yield* sql`
-      DELETE FROM dungeon_run
-      WHERE
-        id = ${dungeonRunId}
-    `;
+    DELETE FROM dungeon_run
+    WHERE
+      id = ${dungeonRunId}
+  `;
 });
 
 const countCachedResponses = E.gen(function* () {
   const sql = yield* FellowshipLogsCacheDatabase;
 
-  const rows = yield* sql<{
-    readonly count: number;
-    readonly operation: string;
-  }>`
-    SELECT
-      operation,
-      COUNT(*) AS count
-    FROM
-      fellowship_logs_response
-    GROUP BY
-      operation
-    ORDER BY
-      operation
-  `;
+  const rows = yield* SqlSchema.findAll({
+    execute: () => {
+      return sql`
+        SELECT
+          operation,
+          COUNT(*) AS count
+        FROM
+          fellowship_logs_response
+        GROUP BY
+          operation
+        ORDER BY
+          operation
+      `;
+    },
+    Request: Schema.Void,
+    Result: Schema.Struct({ count: Schema.Finite, operation: Schema.String }),
+  })(undefined);
 
   return Object.fromEntries(
     rows.map((row) => {
@@ -77,31 +82,31 @@ const getImportedRun = E.fnUntraced(function* (dungeonRunId: DungeonRunId) {
   const sql = yield* MainDatabase;
 
   const runs = yield* sql`
-      SELECT
-        dungeon_id,
-        dungeon_level,
-        started_at,
-        ended_at
-      FROM
-        dungeon_run
-      WHERE
-        id = ${dungeonRunId}
-    `;
+    SELECT
+      dungeon_id,
+      dungeon_level,
+      started_at,
+      ended_at
+    FROM
+      dungeon_run
+    WHERE
+      id = ${dungeonRunId}
+  `;
 
   const observations = yield* sql`
-      SELECT
-        type,
-        target_id,
-        observed_at
-      FROM
-        dungeon_run_observation
-      WHERE
-        dungeon_run_id = ${dungeonRunId}
-      ORDER BY
-        observed_at,
-        type,
-        target_id
-    `;
+    SELECT
+      type,
+      target_id,
+      observed_at
+    FROM
+      dungeon_run_observation
+    WHERE
+      dungeon_run_id = ${dungeonRunId}
+    ORDER BY
+      observed_at,
+      type,
+      target_id
+  `;
 
   return { observations, run: runs[0] };
 });

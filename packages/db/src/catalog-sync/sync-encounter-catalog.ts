@@ -27,7 +27,7 @@ export const syncEncounterCatalog = E.fn("syncEncounterCatalog")(function* () {
 
   yield* sql.withTransaction(
     E.gen(function* () {
-      const now = DateTime.toEpochMillis(yield* DateTime.now);
+      const now = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
       for (const encounter of catalogs.encounters) {
         yield* sql`

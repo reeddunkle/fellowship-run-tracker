@@ -15,29 +15,30 @@ describe("catalog synchronization", () => {
       const encounterDAO = yield* EncounterDAO;
       const unitDAO = yield* UnitDAO;
 
-      expect(getSome(yield* dungeonDAO.getById({ id: "36" }))).toMatchObject({
+      const dungeon = yield* dungeonDAO.getById({ id: "36" });
+      const encounter = yield* encounterDAO.getById({
+        dungeonId: "36",
+        id: "40",
+      });
+      const spearCenturion = yield* unitDAO.getById({ id: "346" });
+      const elderGlacialBear = yield* unitDAO.getById({ id: "313" });
+
+      expect(getSome(dungeon)).toMatchObject({
         id: "36",
         mapId: "41",
         name: "Crown of the Wild",
       });
-      expect(
-        getSome(
-          yield* encounterDAO.getById({
-            dungeonId: "36",
-            id: "40",
-          }),
-        ),
-      ).toMatchObject({
+      expect(getSome(encounter)).toMatchObject({
         dungeonId: "36",
         id: "40",
         name: "Scrofa, Wild Incarnate",
       });
-      expect(getSome(yield* unitDAO.getById({ id: "346" }))).toMatchObject({
+      expect(getSome(spearCenturion)).toMatchObject({
         dungeonIds: ["36"],
         id: "346",
         name: "Spear Centurion",
       });
-      expect(getSome(yield* unitDAO.getById({ id: "313" }))).toMatchObject({
+      expect(getSome(elderGlacialBear)).toMatchObject({
         id: "313",
         name: "Elder Glacial Bear",
       });

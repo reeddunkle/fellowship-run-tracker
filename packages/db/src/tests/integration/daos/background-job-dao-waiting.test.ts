@@ -64,12 +64,12 @@ const claimAndParkOnCondition = E.fnUntraced(function* (
 ) {
   const backgroundJobDAO = yield* BackgroundJobDAO;
 
-  const job = getSome(
-    yield* backgroundJobDAO.claimNext({
+  const job = yield* backgroundJobDAO
+    .claimNext({
       holdWhileWaiting: false,
       queue: QUEUE,
-    }),
-  );
+    })
+    .pipe(E.map(getSome));
 
   yield* backgroundJobDAO.markWaiting({
     availableAt: null,
@@ -100,7 +100,9 @@ describe("BackgroundJobDAO waiting jobs", () => {
       const availableAt = fromNow(10);
       const claimed = yield* claimAndPark(availableAt);
 
-      const job = getSome(yield* backgroundJobDAO.getById({ id: claimed.id }));
+      const job = yield* backgroundJobDAO
+        .getById({ id: claimed.id })
+        .pipe(E.map(getSome));
 
       expect(claimed.attempts).toBe(1);
       expect(job.status).toBe("WAITING");
@@ -183,12 +185,12 @@ describe("BackgroundJobDAO waiting jobs", () => {
 
       const parked = yield* claimAndPark(fromNow(-1));
 
-      const claimed = getSome(
-        yield* backgroundJobDAO.claimNext({
+      const claimed = yield* backgroundJobDAO
+        .claimNext({
           holdWhileWaiting: true,
           queue: QUEUE,
-        }),
-      );
+        })
+        .pipe(E.map(getSome));
 
       expect(claimed.id).toBe(parked.id);
       expect(claimed.status).toBe("RUNNING");
@@ -264,7 +266,9 @@ describe("BackgroundJobDAO waiting jobs", () => {
         queue: QUEUE,
       });
 
-      const job = getSome(yield* backgroundJobDAO.getById({ id: parked.id }));
+      const job = yield* backgroundJobDAO
+        .getById({ id: parked.id })
+        .pipe(E.map(getSome));
 
       expect(job.status).toBe("WAITING");
     }).pipe(E.provide(makeDatabasePersistenceTestLayer()));
@@ -300,7 +304,9 @@ describe("BackgroundJobDAO waiting jobs", () => {
       yield* insertJob();
 
       const parked = yield* claimAndParkOnCondition("CONNECTION_REQUIRED");
-      const job = getSome(yield* backgroundJobDAO.getById({ id: parked.id }));
+      const job = yield* backgroundJobDAO
+        .getById({ id: parked.id })
+        .pipe(E.map(getSome));
 
       expect(job.status).toBe("WAITING");
       expect(job.waitingReason).toBe("CONNECTION_REQUIRED");
@@ -318,18 +324,18 @@ describe("BackgroundJobDAO waiting jobs", () => {
       yield* insertJob();
       yield* insertJob();
 
-      const first = getSome(
-        yield* backgroundJobDAO.claimNext({
+      const first = yield* backgroundJobDAO
+        .claimNext({
           holdWhileWaiting: false,
           queue: QUEUE,
-        }),
-      );
-      const second = getSome(
-        yield* backgroundJobDAO.claimNext({
+        })
+        .pipe(E.map(getSome));
+      const second = yield* backgroundJobDAO
+        .claimNext({
           holdWhileWaiting: false,
           queue: QUEUE,
-        }),
-      );
+        })
+        .pipe(E.map(getSome));
 
       const conditionWithReset = yield* backgroundJobDAO
         .markWaiting({
@@ -432,15 +438,15 @@ describe("BackgroundJobDAO waiting jobs", () => {
         waitingReasons: ["CONNECTION_REQUIRED", "USER_QUOTA_RESET"],
       });
 
-      const resumed = getSome(
-        yield* backgroundJobDAO.getById({ id: connection.id }),
-      );
-      const stillOptIn = getSome(
-        yield* backgroundJobDAO.getById({ id: optIn.id }),
-      );
-      const stillQuota = getSome(
-        yield* backgroundJobDAO.getById({ id: quota.id }),
-      );
+      const resumed = yield* backgroundJobDAO
+        .getById({ id: connection.id })
+        .pipe(E.map(getSome));
+      const stillOptIn = yield* backgroundJobDAO
+        .getById({ id: optIn.id })
+        .pipe(E.map(getSome));
+      const stillQuota = yield* backgroundJobDAO
+        .getById({ id: quota.id })
+        .pipe(E.map(getSome));
 
       expect(resumedCount).toBe(1);
       expect(resumed.status).toBe("QUEUED");
@@ -471,13 +477,15 @@ describe("BackgroundJobDAO waiting jobs", () => {
         toWaitingReason: "PROFILE_CHANGE_CONFIRMATION_REQUIRED",
         unlessBindingKey: "new",
       });
-      const held = getSome(yield* backgroundJobDAO.getById({ id: quota.id }));
-      const stillQuota = getSome(
-        yield* backgroundJobDAO.getById({ id: sameConnection.id }),
-      );
-      const untouched = getSome(
-        yield* backgroundJobDAO.getById({ id: connection.id }),
-      );
+      const held = yield* backgroundJobDAO
+        .getById({ id: quota.id })
+        .pipe(E.map(getSome));
+      const stillQuota = yield* backgroundJobDAO
+        .getById({ id: sameConnection.id })
+        .pipe(E.map(getSome));
+      const untouched = yield* backgroundJobDAO
+        .getById({ id: connection.id })
+        .pipe(E.map(getSome));
 
       const wrongReason = yield* backgroundJobDAO
         .resumeWaitingJob({
@@ -526,7 +534,9 @@ describe("BackgroundJobDAO waiting jobs", () => {
         toWaitingReason: "PROFILE_CHANGE_CONFIRMATION_REQUIRED",
         unlessBindingKey: null,
       });
-      const job = getSome(yield* backgroundJobDAO.getById({ id: unbound.id }));
+      const job = yield* backgroundJobDAO
+        .getById({ id: unbound.id })
+        .pipe(E.map(getSome));
 
       expect(heldWhileConnected).toBe(0);
       expect(heldWhileDisconnected).toBe(0);
@@ -553,7 +563,9 @@ describe("BackgroundJobDAO waiting jobs", () => {
         unlessBindingKey: "new",
       });
 
-      const heldJob = getSome(yield* backgroundJobDAO.getById({ id: held.id }));
+      const heldJob = yield* backgroundJobDAO
+        .getById({ id: held.id })
+        .pipe(E.map(getSome));
       const claimed = yield* backgroundJobDAO.claimNext({
         holdWhileWaiting: true,
         queue: QUEUE,
@@ -610,14 +622,16 @@ describe("BackgroundJobDAO waiting jobs", () => {
         waitingReasons: ["CONNECTION_REQUIRED"],
       });
 
-      expect(
-        getSome(yield* backgroundJobDAO.getById({ id: reset.id })).waitingKind,
-      ).toBe("RESET");
+      const resetJob = yield* backgroundJobDAO
+        .getById({ id: reset.id })
+        .pipe(E.map(getSome));
+      const conditionJob = yield* backgroundJobDAO
+        .getById({ id: condition.id })
+        .pipe(E.map(getSome));
+
+      expect(resetJob.waitingKind).toBe("RESET");
       expect(resumed).toBe(1);
-      expect(
-        getSome(yield* backgroundJobDAO.getById({ id: condition.id }))
-          .waitingKind,
-      ).toBeNull();
+      expect(conditionJob.waitingKind).toBeNull();
     }).pipe(E.provide(makeDatabasePersistenceTestLayer()));
 
     await runTest(program);

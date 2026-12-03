@@ -259,7 +259,7 @@ export const replayFellowshipLogFile = E.fn("replayFellowshipLogFile")(
       });
     });
 
-    yield* E.forEach(batches, writeBatch, { discard: true });
+    yield* E.forEach(batches, writeBatch, { concurrency: 1, discard: true });
 
     yield* E.logInfo("Log replay completed.", {
       outputFilePath: resolvedOutputPath,

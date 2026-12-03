@@ -8,12 +8,15 @@ import { getEncounters } from "@/renderer/api/encounter/encounter-client.ts";
 import { getUnits } from "@/renderer/api/unit/unit-client.ts";
 import { AppApiClient } from "@/renderer/services/app-api-client/app-api-client.ts";
 
-const getFellowshipCatalogData = E.all({
-  abilities: getAbilities(),
-  dungeons: getDungeons(),
-  encounters: getEncounters(),
-  units: getUnits(),
-});
+const getFellowshipCatalogData = E.all(
+  {
+    abilities: getAbilities(),
+    dungeons: getDungeons(),
+    encounters: getEncounters(),
+    units: getUnits(),
+  },
+  { concurrency: 1 },
+);
 
 type FellowshipCatalogDataValue = E.Success<typeof getFellowshipCatalogData>;
 

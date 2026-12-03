@@ -5,7 +5,6 @@ import * as HttpClient from "effect/http/HttpClient";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import * as HttpServer from "effect/http/HttpServer";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
-import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import { describe, expect, test } from "vitest";
 
@@ -81,12 +80,10 @@ function runWithFellowshipLogs<A, Error>(
     return yield* program(getBaseUrl(httpServer.address));
   }).pipe(
     E.scoped,
-    E.provide(
-      Layer.mergeAll(
-        makeApiServerTestLayerWith(makeFellowshipLogsMock(serviceOptions)),
-        FetchHttpClient.layer,
-      ),
-    ),
+    E.provide([
+      makeApiServerTestLayerWith(makeFellowshipLogsMock(serviceOptions)),
+      FetchHttpClient.layer,
+    ]),
     runTest,
   );
 }

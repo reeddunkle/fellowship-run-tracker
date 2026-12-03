@@ -55,7 +55,7 @@ export function getFellowshipLogsConnectionStatusQueryOptions() {
                     invalidateFellowshipLogsPointData(client),
                     invalidateFellowshipLogsImportCostEstimate(client),
                   ],
-                  { discard: true },
+                  { concurrency: 1, discard: true },
                 ).pipe(E.ignore, E.forkDetach);
           }),
         ),

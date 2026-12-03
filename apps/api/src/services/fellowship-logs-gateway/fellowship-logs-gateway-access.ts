@@ -229,17 +229,19 @@ export const makeConnectionGatewayAccessSource = E.fnUntraced(function* ({
   const getRequestContext: FellowshipLogsGatewayAccessSource["getRequestContext"] =
     () => {
       return connection.getSummary().pipe(
-        E.map((summary): FellowshipLogsGatewayRequestContext => {
-          return Option.match(summary, {
-            onNone: () => DEFAULT_FELLOWSHIP_LOGS_GATEWAY_REQUEST_CONTEXT,
-            onSome: (value) => ({
-              connectionIdentity: getFellowshipLogsConnectionIdentity(value),
-              spending: getFellowshipLogsGatewayRequestPolicy(value.profile)
-                .spending,
-            }),
-          });
+        E.mapBoth({
+          onFailure: mapConnectionAccessError,
+          onSuccess: (summary): FellowshipLogsGatewayRequestContext => {
+            return Option.match(summary, {
+              onNone: () => DEFAULT_FELLOWSHIP_LOGS_GATEWAY_REQUEST_CONTEXT,
+              onSome: (value) => ({
+                connectionIdentity: getFellowshipLogsConnectionIdentity(value),
+                spending: getFellowshipLogsGatewayRequestPolicy(value.profile)
+                  .spending,
+              }),
+            });
+          },
         }),
-        E.mapError(mapConnectionAccessError),
       );
     };
 

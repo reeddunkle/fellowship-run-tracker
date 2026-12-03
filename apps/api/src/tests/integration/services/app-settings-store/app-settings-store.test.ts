@@ -1,6 +1,7 @@
 import * as E from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
+import * as SqlSchema from "effect/sql/SqlSchema";
 import { describe, expect, test } from "vitest";
 
 import { NodePlatformLayer } from "@frt/api/layers/node-platform-layer.ts";
@@ -47,24 +48,30 @@ function withAppSettingsStore<A, Error>(
 const countSettingRows = E.gen(function* () {
   const sql = yield* MainDatabase;
 
-  const [row] = yield* sql<{
-    readonly appSetting: number;
-    readonly liveSplitSetting: number;
-  }>`
-    SELECT
-      (
+  const [row] = yield* SqlSchema.findAll({
+    execute: () => {
+      return sql`
         SELECT
-          COUNT(*)
-        FROM
-          app_setting
-      ) AS app_setting,
-      (
-        SELECT
-          COUNT(*)
-        FROM
-          live_split_setting
-      ) AS live_split_setting
-  `;
+          (
+            SELECT
+              COUNT(*)
+            FROM
+              app_setting
+          ) AS app_setting,
+          (
+            SELECT
+              COUNT(*)
+            FROM
+              live_split_setting
+          ) AS live_split_setting
+      `;
+    },
+    Request: Schema.Void,
+    Result: Schema.Struct({
+      appSetting: Schema.Finite,
+      liveSplitSetting: Schema.Finite,
+    }),
+  })(undefined);
 
   return row;
 });
@@ -115,12 +122,18 @@ describe("AppSettingsStore", () => {
           .set(UPDATED_SETTINGS)
           .pipe(E.flip);
 
-        const [row] = yield* sql<{ readonly fellowshipLogDirectory: string }>`
-          SELECT
-            fellowship_log_directory
-          FROM
-            app_setting
-        `;
+        const [row] = yield* SqlSchema.findAll({
+          execute: () => {
+            return sql`
+              SELECT
+                fellowship_log_directory
+              FROM
+                app_setting
+            `;
+          },
+          Request: Schema.Void,
+          Result: Schema.Struct({ fellowshipLogDirectory: Schema.String }),
+        })(undefined);
 
         return {
           current: { after: yield* appSettingsStore.get(), before },

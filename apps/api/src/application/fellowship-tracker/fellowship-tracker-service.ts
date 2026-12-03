@@ -2,9 +2,12 @@ import * as Context from "effect/Context";
 import type * as E from "effect/Effect";
 import type * as Fiber from "effect/Fiber";
 import * as Layer from "effect/Layer";
+import type * as PlatformError from "effect/PlatformError";
+import type * as Schema from "effect/Schema";
 import type * as Stream from "effect/Stream";
 
 import { DungeonRunWebSocketBroadcaster } from "@frt/api/api/websocket/dungeon-run/dungeon-run-websocket-broadcaster-service.ts";
+import { type DuplicateMilestoneRequirementsError } from "@frt/api/errors/duplicate-milestone-requirements-error.ts";
 import {
   type FellowshipTrackerAlreadyRunningError,
   type FellowshipTrackerConfigurationNotFoundError,
@@ -79,22 +82,33 @@ export type FellowshipTrackerStartError =
   | FellowshipTrackerAlreadyRunningError
   | FellowshipTrackerConfigurationNotFoundError;
 
+type FellowshipTrackingError =
+  | DuplicateMilestoneRequirementsError
+  | PlatformError.PlatformError
+  | Schema.SchemaError;
+
 export type ActiveTracker = {
   readonly dungeonId: DungeonId;
-  readonly fiber: Fiber.Fiber<void, unknown>;
+  readonly fiber: Fiber.Fiber<void, FellowshipTrackingError>;
   readonly source: FellowshipTrackerConfigurationSource;
 };
 
 export type StartTrackingOptions = {
   readonly configuration: FellowshipMilestoneConfiguration;
-  readonly liveLog: Stream.Stream<FellowshipLiveLogItem, unknown>;
+  readonly liveLog: Stream.Stream<
+    FellowshipLiveLogItem,
+    PlatformError.PlatformError
+  >;
   readonly source: FellowshipTrackerConfigurationSource;
 };
 
 export type FellowshipTrackerShape = {
   readonly replayLog: (
     options: ReplayFellowshipTrackerLogOptions,
-  ) => E.Effect<void, unknown>;
+  ) => E.Effect<
+    void,
+    FellowshipTrackerAlreadyRunningError | FellowshipTrackingError
+  >;
 
   readonly start: (
     options: StartFellowshipTrackerOptions,

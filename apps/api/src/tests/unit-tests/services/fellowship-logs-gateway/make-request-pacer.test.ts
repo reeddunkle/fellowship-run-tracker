@@ -14,9 +14,9 @@ describe("makeRequestPacer", () => {
         const pace = yield* makeRequestPacer("500 millis");
         const request = pace(Clock.currentTimeMillis);
 
-        const fiber = yield* E.all([request, request, request]).pipe(
-          E.forkChild,
-        );
+        const fiber = yield* E.all([request, request, request], {
+          concurrency: 1,
+        }).pipe(E.forkChild);
 
         yield* TestClock.adjust("1 second");
 

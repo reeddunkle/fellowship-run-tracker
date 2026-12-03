@@ -66,7 +66,7 @@ const dropFellowshipLogsCacheTables = E.fn("dropFellowshipLogsCacheTables")(
       ({ name }) => {
         return sql`DROP TABLE ${sql(name)}`;
       },
-      { discard: true },
+      { concurrency: 1, discard: true },
     );
   },
 );

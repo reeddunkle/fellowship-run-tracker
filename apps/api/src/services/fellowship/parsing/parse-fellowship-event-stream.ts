@@ -43,7 +43,7 @@ export function makeFellowshipLogLineInspector(): (
           line: error.line,
         }),
       ],
-      { discard: true },
+      { concurrency: 1, discard: true },
     );
   };
 

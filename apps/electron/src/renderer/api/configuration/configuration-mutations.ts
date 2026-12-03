@@ -76,8 +76,8 @@ function setConfiguration(
 
 const snapshotConfigurations: (
   queryClient: QueryClient,
-) => E.Effect<ConfigurationsMutationContext, unknown> = E.fnUntraced(
-  function* (queryClient) {
+) => E.Effect<ConfigurationsMutationContext, QueryClientOperationError> =
+  E.fnUntraced(function* (queryClient) {
     yield* E.tryPromise({
       catch: (cause) => {
         return new QueryClientOperationError({
@@ -98,8 +98,7 @@ const snapshotConfigurations: (
           getConfigurationsQueryKey(),
         ),
     };
-  },
-);
+  });
 
 function rollbackConfigurations(
   queryClient: QueryClient,
@@ -117,7 +116,7 @@ function rollbackConfigurations(
 
 function invalidateConfigurations(
   queryClient: QueryClient,
-): E.Effect<void, unknown> {
+): E.Effect<void, QueryClientOperationError> {
   return E.tryPromise({
     catch: (cause) => {
       return new QueryClientOperationError({

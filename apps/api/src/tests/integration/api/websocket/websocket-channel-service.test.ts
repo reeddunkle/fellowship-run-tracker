@@ -94,7 +94,9 @@ describe("WebSocketChannel", () => {
       yield* E.gen(function* () {
         const webSocketChannel = yield* WebSocketChannel;
 
-        expect(yield* Ref.get(feed.starts)).toBe(0);
+        const startsBeforeSubscribing = yield* Ref.get(feed.starts);
+
+        expect(startsBeforeSubscribing).toBe(0);
 
         const [firstMessages, secondMessages] = yield* E.all(
           [
@@ -106,9 +108,11 @@ describe("WebSocketChannel", () => {
           },
         );
 
+        const startsAfterSubscribing = yield* Ref.get(feed.starts);
+
         expect(firstMessages).toHaveLength(1);
         expect(secondMessages).toEqual(firstMessages);
-        expect(yield* Ref.get(feed.starts)).toBe(1);
+        expect(startsAfterSubscribing).toBe(1);
       }).pipe(
         E.provide(
           makeWebSocketChannelTestLayer(feed).pipe(
@@ -132,19 +136,27 @@ describe("WebSocketChannel", () => {
 
         yield* TestClock.adjust("4 seconds");
 
-        expect(yield* Ref.get(feed.stops)).toBe(0);
+        const stopsBeforeTimeToLive = yield* Ref.get(feed.stops);
+
+        expect(stopsBeforeTimeToLive).toBe(0);
 
         yield* takeFirstTrackingMessage(webSocketChannel);
 
-        expect(yield* Ref.get(feed.starts)).toBe(1);
+        const startsBeforeTimeToLive = yield* Ref.get(feed.starts);
+
+        expect(startsBeforeTimeToLive).toBe(1);
 
         yield* TestClock.adjust("5 seconds");
 
-        expect(yield* Ref.get(feed.stops)).toBe(1);
+        const stopsAfterTimeToLive = yield* Ref.get(feed.stops);
+
+        expect(stopsAfterTimeToLive).toBe(1);
 
         yield* takeFirstTrackingMessage(webSocketChannel);
 
-        expect(yield* Ref.get(feed.starts)).toBe(2);
+        const startsAfterTimeToLive = yield* Ref.get(feed.starts);
+
+        expect(startsAfterTimeToLive).toBe(2);
       }).pipe(
         E.provide(
           makeWebSocketChannelTestLayer(feed).pipe(
@@ -193,7 +205,9 @@ describe("WebSocketChannel", () => {
 
           yield* takeFirstTrackingMessage(webSocketChannel);
 
-          expect(yield* Ref.get(feed.starts)).toBe(2);
+          const starts = yield* Ref.get(feed.starts);
+
+          expect(starts).toBe(2);
         }).pipe(E.provide(makeWebSocketChannelTestLayer(feed)));
       }),
     );

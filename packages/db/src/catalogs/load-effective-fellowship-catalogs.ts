@@ -89,11 +89,15 @@ export const loadEffectiveFellowshipCatalogs = E.gen(function* () {
     }),
   ];
 
-  yield* E.forEach(referencedDungeonIds, (dungeonId) => {
-    return dungeonIds.has(dungeonId)
-      ? E.void
-      : Schema.decodeUnknownEffect(Schema.Never)(dungeonId);
-  });
+  yield* E.forEach(
+    referencedDungeonIds,
+    (dungeonId) => {
+      return dungeonIds.has(dungeonId)
+        ? E.void
+        : Schema.decodeUnknownEffect(Schema.Never)(dungeonId);
+    },
+    { concurrency: 1 },
+  );
 
   return {
     abilities: Object.values(FELLOWSHIP_ABILITY),

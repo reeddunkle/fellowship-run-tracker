@@ -99,18 +99,18 @@ describe("BackgroundJobDAO", () => {
       const first = yield* insertJob();
       const second = yield* insertJob();
 
-      const claimedFirst = getSome(
-        yield* backgroundJobDAO.claimNext({
+      const claimedFirst = yield* backgroundJobDAO
+        .claimNext({
           holdWhileWaiting: false,
           queue: QUEUE,
-        }),
-      );
-      const claimedSecond = getSome(
-        yield* backgroundJobDAO.claimNext({
+        })
+        .pipe(E.map(getSome));
+      const claimedSecond = yield* backgroundJobDAO
+        .claimNext({
           holdWhileWaiting: false,
           queue: QUEUE,
-        }),
-      );
+        })
+        .pipe(E.map(getSome));
       const claimedNone = yield* backgroundJobDAO.claimNext({
         holdWhileWaiting: false,
         queue: QUEUE,
@@ -264,12 +264,12 @@ describe("BackgroundJobDAO", () => {
         queue: QUEUE,
       });
 
-      const exhaustedJob = getSome(
-        yield* backgroundJobDAO.getById({ id: exhausted.job.id }),
-      );
-      const recoverableJob = getSome(
-        yield* backgroundJobDAO.getById({ id: recoverable.job.id }),
-      );
+      const exhaustedJob = yield* backgroundJobDAO
+        .getById({ id: exhausted.job.id })
+        .pipe(E.map(getSome));
+      const recoverableJob = yield* backgroundJobDAO
+        .getById({ id: recoverable.job.id })
+        .pipe(E.map(getSome));
 
       expect(exhaustedJob.status).toBe("FAILED");
       expect(exhaustedJob.error).toEqual(EXHAUSTED_ERROR);
@@ -304,8 +304,12 @@ describe("BackgroundJobDAO", () => {
         id: visible.job.id,
       });
 
+      const finishedBefore = yield* DateTime.now.pipe(
+        E.map(DateTime.add({ minutes: 1 })),
+      );
+
       const deletedCount = yield* backgroundJobDAO.deleteFinishedBefore({
-        finishedBefore: DateTime.add(yield* DateTime.now, { minutes: 1 }),
+        finishedBefore,
         queues: ["hidden-queue"],
         statuses: ["FAILED"],
       });
@@ -339,9 +343,9 @@ describe("BackgroundJobDAO", () => {
         result: null,
       });
 
-      const finished = getSome(
-        yield* backgroundJobDAO.getById({ id: succeeded.job.id }),
-      );
+      const finished = yield* backgroundJobDAO
+        .getById({ id: succeeded.job.id })
+        .pipe(E.map(getSome));
       const finishedAt = getSome(Option.fromNullOr(finished.finishedAt));
 
       const deletedAtCutoffCount = yield* backgroundJobDAO.deleteFinishedBefore(

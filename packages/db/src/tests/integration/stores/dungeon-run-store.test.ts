@@ -71,9 +71,9 @@ describe("DungeonRunStore", () => {
           dungeonLevel: MOCK_DUNGEON_LEVEL,
         });
 
-        const localRun = getSome(
-          yield* dungeonRunStore.getLocal({ dungeonRunId: dungeonRun.id }),
-        );
+        const localRun = yield* dungeonRunStore
+          .getLocal({ dungeonRunId: dungeonRun.id })
+          .pipe(E.map(getSome));
 
         expect(localRun.status).toBe("ACTIVE");
         expect(localRun.dungeonRun).toMatchObject({
@@ -103,9 +103,9 @@ describe("DungeonRunStore", () => {
             status,
           });
 
-          const localRun = getSome(
-            yield* dungeonRunStore.getLocal({ dungeonRunId: dungeonRun.id }),
-          );
+          const localRun = yield* dungeonRunStore
+            .getLocal({ dungeonRunId: dungeonRun.id })
+            .pipe(E.map(getSome));
 
           expect(localRun.status).toBe(status);
           expect(localRun.dungeonRun).toMatchObject({
@@ -144,9 +144,9 @@ describe("DungeonRunStore", () => {
             },
           });
 
-          const localRun = getSome(
-            yield* dungeonRunStore.getLocal({ dungeonRunId: dungeonRun.id }),
-          );
+          const localRun = yield* dungeonRunStore
+            .getLocal({ dungeonRunId: dungeonRun.id })
+            .pipe(E.map(getSome));
 
           expect(localRun.status).toBe("COMPLETED");
           expect(localRun.dungeonRun.endedAt).toEqual(
@@ -292,9 +292,9 @@ describe("DungeonRunStore", () => {
 
         expect(interruptedIds).toEqual([dungeonRun.id]);
 
-        const localRun = getSome(
-          yield* dungeonRunStore.getLocal({ dungeonRunId: dungeonRun.id }),
-        );
+        const localRun = yield* dungeonRunStore
+          .getLocal({ dungeonRunId: dungeonRun.id })
+          .pipe(E.map(getSome));
 
         expect(localRun.status).toBe("INTERRUPTED");
         expect(localRun.dungeonRun.endedAt).toEqual(SECOND_OBSERVED_AT);
@@ -312,9 +312,9 @@ describe("DungeonRunStore", () => {
           createdBefore: yield* getCreatedBeforeNow(),
         });
 
-        const localRun = getSome(
-          yield* dungeonRunStore.getLocal({ dungeonRunId: dungeonRun.id }),
-        );
+        const localRun = yield* dungeonRunStore
+          .getLocal({ dungeonRunId: dungeonRun.id })
+          .pipe(E.map(getSome));
 
         expect(localRun.status).toBe("INTERRUPTED");
         expect(localRun.dungeonRun.endedAt).toEqual(
@@ -338,9 +338,9 @@ describe("DungeonRunStore", () => {
           createdBefore: yield* getCreatedBeforeNow(),
         });
 
-        const localRun = getSome(
-          yield* dungeonRunStore.getLocal({ dungeonRunId: dungeonRun.id }),
-        );
+        const localRun = yield* dungeonRunStore
+          .getLocal({ dungeonRunId: dungeonRun.id })
+          .pipe(E.map(getSome));
 
         expect(localRun.status).toBe("INTERRUPTED");
         expect(localRun.dungeonRun.endedAt).toEqual(dungeonRun.createdAt);
@@ -367,13 +367,13 @@ describe("DungeonRunStore", () => {
 
         expect(interruptedIds).toEqual([]);
 
-        const finishedLocalRun = getSome(
-          yield* dungeonRunStore.getLocal({ dungeonRunId: finishedRun.id }),
-        );
+        const finishedLocalRun = yield* dungeonRunStore
+          .getLocal({ dungeonRunId: finishedRun.id })
+          .pipe(E.map(getSome));
 
-        const recentLocalRun = getSome(
-          yield* dungeonRunStore.getLocal({ dungeonRunId: recentRun.id }),
-        );
+        const recentLocalRun = yield* dungeonRunStore
+          .getLocal({ dungeonRunId: recentRun.id })
+          .pipe(E.map(getSome));
 
         expect(finishedLocalRun.status).toBe("COMPLETED");
         expect(recentLocalRun.status).toBe("ACTIVE");
@@ -405,12 +405,12 @@ describe("DungeonRunStore", () => {
           startedAt: MOCK_DUNGEON_RUN_STARTED_AT,
         });
 
-        const fellowshipLogsRun = getSome(
-          yield* dungeonRunStore.getFellowshipLogsRun({
+        const fellowshipLogsRun = yield* dungeonRunStore
+          .getFellowshipLogsRun({
             fightId: FIGHT_ID,
             reportCode: REPORT_CODE,
-          }),
-        );
+          })
+          .pipe(E.map(getSome));
 
         expect(fellowshipLogsRun.dungeonRunId).toBe(dungeonRun.id);
 
@@ -461,12 +461,12 @@ describe("DungeonRunStore", () => {
           dungeonRunId: ownRun.id,
         });
 
-        const otherFellowshipLogsRun = getSome(
-          yield* dungeonRunStore.getFellowshipLogsRun({
+        const otherFellowshipLogsRun = yield* dungeonRunStore
+          .getFellowshipLogsRun({
             fightId: FIGHT_ID,
             reportCode: REPORT_CODE,
-          }),
-        );
+          })
+          .pipe(E.map(getSome));
 
         expect(ownLocalRun).toEqual(Option.none());
         expect(otherFellowshipLogsRun.dungeonRunId).toBe(otherRun.id);

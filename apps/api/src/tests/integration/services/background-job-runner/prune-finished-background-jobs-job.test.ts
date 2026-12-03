@@ -55,9 +55,11 @@ describe("PruneFinishedBackgroundJobs job", () => {
         status: "FAILED",
       });
 
+      const now = yield* DateTime.now;
+
       yield* runBackgroundJob({
         _tag: "PruneFinishedBackgroundJobs",
-        finishedBefore: DateTime.add(yield* DateTime.now, { minutes: 1 }),
+        finishedBefore: DateTime.add(now, { minutes: 1 }),
       });
 
       return {

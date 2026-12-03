@@ -3,7 +3,6 @@ import * as DateTime from "effect/DateTime";
 import * as E from "effect/Effect";
 import * as Fiber from "effect/Fiber";
 import * as FileSystem from "effect/FileSystem";
-import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
 import * as PlatformError from "effect/PlatformError";
@@ -273,7 +272,9 @@ describe("FileMonitor", () => {
 
           yield* E.sleep(FILE_TIMESTAMP_SEPARATION);
 
-          const contentStartedAt = DateTime.formatIso(yield* DateTime.now);
+          const contentStartedAt = yield* DateTime.now.pipe(
+            E.map(DateTime.formatIso),
+          );
           const line = `${contentStartedAt}|DUNGEON_START|`;
 
           yield* fileSystem.writeFileString(
@@ -292,7 +293,7 @@ describe("FileMonitor", () => {
         }),
       ).pipe(
         E.timeout("5 seconds"),
-        E.provide(Layer.mergeAll(FileMonitor.layer, NodePlatformLayer)),
+        E.provide([FileMonitor.layer, NodePlatformLayer]),
       );
 
       await runTest(program);
@@ -420,9 +421,16 @@ describe("FileMonitor", () => {
           );
           yield* harness.emitFile("fellowship.txt");
 
-          expect(yield* lines.take).toBe("batch 1 line 1");
-          expect(yield* lines.take).toBe("batch 1 line 2");
-          expect(yield* lines.take).toBe("batch 1 line 3");
+          const firstBatch = yield* E.all(
+            [lines.take, lines.take, lines.take],
+            { concurrency: 1 },
+          );
+
+          expect(firstBatch).toEqual([
+            "batch 1 line 1",
+            "batch 1 line 2",
+            "batch 1 line 3",
+          ]);
 
           yield* harness.awaitSourceRequest;
 
@@ -432,10 +440,17 @@ describe("FileMonitor", () => {
           );
           yield* harness.emitFile("fellowship.txt");
 
-          expect(yield* lines.take).toBe("batch 2 line 1");
-          expect(yield* lines.take).toBe("batch 2 line 2");
-          expect(yield* lines.take).toBe("batch 2 line 3");
-          expect(yield* lines.take).toBe("batch 2 line 4");
+          const secondBatch = yield* E.all(
+            [lines.take, lines.take, lines.take, lines.take],
+            { concurrency: 1 },
+          );
+
+          expect(secondBatch).toEqual([
+            "batch 2 line 1",
+            "batch 2 line 2",
+            "batch 2 line 3",
+            "batch 2 line 4",
+          ]);
 
           yield* harness.awaitSourceRequest;
 
@@ -445,8 +460,11 @@ describe("FileMonitor", () => {
           );
           yield* harness.emitFile("fellowship.txt");
 
-          expect(yield* lines.take).toBe("batch 3 line 1");
-          expect(yield* lines.take).toBe("batch 3 line 2");
+          const thirdBatch = yield* E.all([lines.take, lines.take], {
+            concurrency: 1,
+          });
+
+          expect(thirdBatch).toEqual(["batch 3 line 1", "batch 3 line 2"]);
         }),
       ).pipe(E.provide(NodePlatformLayer));
 
@@ -765,10 +783,17 @@ describe("FileMonitor", () => {
           yield* harness.emitSourceValue(Option.some(finalSnapshot));
           yield* harness.emitSourceValue(Option.some(finalSnapshot));
 
-          expect(yield* lines.take).toBe("batch 1 line 1");
-          expect(yield* lines.take).toBe("batch 1 line 2");
-          expect(yield* lines.take).toBe("batch 2 line 1");
-          expect(yield* lines.take).toBe("batch 2 line 2");
+          const takenLines = yield* E.all(
+            [lines.take, lines.take, lines.take, lines.take],
+            { concurrency: 1 },
+          );
+
+          expect(takenLines).toEqual([
+            "batch 1 line 1",
+            "batch 1 line 2",
+            "batch 2 line 1",
+            "batch 2 line 2",
+          ]);
 
           /*
            * FileMonitor requests and processes the duplicate snapshot.

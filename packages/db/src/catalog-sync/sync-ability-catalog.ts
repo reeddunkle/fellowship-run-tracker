@@ -27,7 +27,7 @@ export const syncAbilityCatalog = E.fn("syncAbilityCatalog")(function* () {
 
   yield* sql.withTransaction(
     E.gen(function* () {
-      const now = DateTime.toEpochMillis(yield* DateTime.now);
+      const now = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
       for (const ability of catalogs.abilities) {
         yield* sql`

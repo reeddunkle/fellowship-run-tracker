@@ -191,7 +191,9 @@ describe("FellowshipLogsWaitingJobResumerLayer", () => {
         const taken: Array<ResumerEvent> = [];
 
         while (!taken.some(isConditionResume)) {
-          taken.push(yield* Queue.take(events));
+          const event = yield* Queue.take(events);
+
+          taken.push(event);
         }
 
         return taken.map((event) => {

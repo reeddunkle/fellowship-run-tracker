@@ -94,11 +94,11 @@ describe("DungeonRunDAO", () => {
         startedAt: MOCK_DUNGEON_RUN_STARTED_AT,
       });
 
-      const started = getSome(
-        yield* dungeonRunDAO.getById({
+      const started = yield* dungeonRunDAO
+        .getById({
           id: created.id,
-        }),
-      );
+        })
+        .pipe(E.map(getSome));
 
       expect(started.startedAt).toEqual(MOCK_DUNGEON_RUN_STARTED_AT);
       expect(started.endedAt).toBeNull();
@@ -108,11 +108,11 @@ describe("DungeonRunDAO", () => {
         endedAt: MOCK_DUNGEON_RUN_ENDED_AT,
       });
 
-      const ended = getSome(
-        yield* dungeonRunDAO.getById({
+      const ended = yield* dungeonRunDAO
+        .getById({
           id: created.id,
-        }),
-      );
+        })
+        .pipe(E.map(getSome));
 
       expect(ended.startedAt).toEqual(MOCK_DUNGEON_RUN_STARTED_AT);
       expect(ended.endedAt).toEqual(MOCK_DUNGEON_RUN_ENDED_AT);

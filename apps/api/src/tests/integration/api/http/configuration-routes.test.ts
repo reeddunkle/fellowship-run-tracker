@@ -7,7 +7,6 @@ import type * as HttpClientResponse from "effect/http/HttpClientResponse";
 import type * as HttpMethod from "effect/http/HttpMethod";
 import * as HttpServer from "effect/http/HttpServer";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
-import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import { describe, expect, test } from "vitest";
 
@@ -115,13 +114,14 @@ const request: (
   const httpRequest =
     options.body === undefined
       ? HttpClientRequest.make(method)(url)
-      : HttpClientRequest.make(method)(url).pipe(
-          HttpClientRequest.bodyText(
-            yield* Schema.encodeEffect(UnknownFromJsonStringSchema)(
-              options.body,
-            ),
-            "application/json",
-          ),
+      : yield* Schema.encodeEffect(UnknownFromJsonStringSchema)(
+          options.body,
+        ).pipe(
+          E.map((body) => {
+            return HttpClientRequest.make(method)(url).pipe(
+              HttpClientRequest.bodyText(body, "application/json"),
+            );
+          }),
         );
 
   return yield* httpClient.execute(httpRequest).pipe(
@@ -181,14 +181,10 @@ function runWithConfigurationLibrary<A, Error>(
     });
   }).pipe(
     E.scoped,
-    E.provide(
-      Layer.mergeAll(
-        makeApiServerTestLayerWith(
-          makeConfigurationLibraryMock(serviceOptions),
-        ),
-        FetchHttpClient.layer,
-      ),
-    ),
+    E.provide([
+      makeApiServerTestLayerWith(makeConfigurationLibraryMock(serviceOptions)),
+      FetchHttpClient.layer,
+    ]),
     runTest,
   );
 }

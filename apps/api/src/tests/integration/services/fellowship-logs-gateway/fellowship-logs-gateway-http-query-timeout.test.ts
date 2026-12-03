@@ -88,13 +88,11 @@ function runQueriesAfterFirstCallHangs(hangingEndpoint: HangingEndpoint) {
 
     return { nextResult, timeoutError };
   }).pipe(
-    E.provide(
-      Layer.mergeAll(
-        makeFirstCallHangingHttpClientLayer(hangingEndpoint),
-        FellowshipLogsGatewayRequestPacer.layer,
-        TestClock.layer(),
-      ),
-    ),
+    E.provide([
+      makeFirstCallHangingHttpClientLayer(hangingEndpoint),
+      FellowshipLogsGatewayRequestPacer.layer,
+      TestClock.layer(),
+    ]),
   );
 }
 

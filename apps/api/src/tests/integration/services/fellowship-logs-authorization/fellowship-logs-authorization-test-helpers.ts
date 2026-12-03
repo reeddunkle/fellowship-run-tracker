@@ -341,7 +341,7 @@ export const startAuthorization = E.gen(function* () {
 
   return {
     started,
-    transaction: Option.getOrThrow(yield* transactionDAO.get()),
+    transaction: yield* transactionDAO.get().pipe(E.map(Option.getOrThrow)),
   };
 });
 

@@ -32,9 +32,13 @@ const makeRecordingRequestDAO = E.gen(function* () {
 
   const awaitSavedBatches = (batchCount: number) => {
     return TestClock.withLive(
-      E.forEach(Array.from({ length: batchCount }), () => {
-        return Queue.take(savedBatches);
-      }).pipe(E.timeout(SAVE_TIMEOUT)),
+      E.forEach(
+        Array.from({ length: batchCount }),
+        () => {
+          return Queue.take(savedBatches);
+        },
+        { concurrency: 1 },
+      ).pipe(E.timeout(SAVE_TIMEOUT)),
     );
   };
 
@@ -58,7 +62,7 @@ function recordEvents(
         source: "CACHE",
       });
     },
-    { discard: true },
+    { concurrency: 1, discard: true },
   );
 }
 

@@ -46,7 +46,7 @@ function pruneFiles({
     const fileSystem = yield* FileSystem.FileSystem;
     const path = yield* Path.Path;
     const directory = yield* fileSystem.makeTempDirectoryScoped();
-    const now = DateTime.toEpochMillis(yield* DateTime.now);
+    const now = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
     yield* E.forEach(
       files,
@@ -65,7 +65,7 @@ function pruneFiles({
             ),
           );
       },
-      { discard: true },
+      { concurrency: 1, discard: true },
     );
 
     yield* pruneLogFiles({

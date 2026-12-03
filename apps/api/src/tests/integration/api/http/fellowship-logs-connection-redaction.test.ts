@@ -220,7 +220,9 @@ describe("fellowship logs connection redaction", () => {
           replaceConnection: false,
         },
       );
-      const transaction = Option.getOrThrow(yield* transactionDAO.get());
+      const transaction = yield* transactionDAO
+        .get()
+        .pipe(E.map(Option.getOrThrow));
       const callbackUrl = (state: string) => {
         const url = new URL(transaction.redirectUri);
 

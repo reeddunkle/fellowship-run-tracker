@@ -59,12 +59,7 @@ describe("Fellowship Logs gateway spans", () => {
         HttpClient.TracerHeaderFilter,
         (headerName) => headerName === "authorization",
       ),
-      E.provide(
-        Layer.mergeAll(
-          StubHttpClientLayer,
-          FellowshipLogsGatewayRequestPacer.layer,
-        ),
-      ),
+      E.provide([StubHttpClientLayer, FellowshipLogsGatewayRequestPacer.layer]),
       runTest,
     );
 

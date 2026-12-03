@@ -58,7 +58,7 @@ export const makeFellowshipLogsLookupWorkflowDAO = E.gen(function* () {
   const prune: FellowshipLogsLookupWorkflowDAOShape["prune"] = E.fn(
     "FellowshipLogsLookupWorkflowDAO.prune",
   )(function* ({ claimedRetentionBefore, now }) {
-    const rows = yield* sql<{ readonly id: string }>`
+    const rows = yield* sql`
       DELETE FROM fellowship_logs_lookup_workflow
       WHERE
         (

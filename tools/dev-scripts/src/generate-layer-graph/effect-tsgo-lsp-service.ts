@@ -293,14 +293,16 @@ const make = E.gen(function* () {
     const executablePath = yield* childProcessSpawner
       .string(executableCommand.command)
       .pipe(
-        E.map((output) => {
-          return output.trim();
-        }),
-        E.mapError((cause) => {
-          return new EffectTsGoLspExecutableError({
-            cause,
-            description: dependencyMessage,
-          });
+        E.mapBoth({
+          onFailure: (cause) => {
+            return new EffectTsGoLspExecutableError({
+              cause,
+              description: dependencyMessage,
+            });
+          },
+          onSuccess: (output) => {
+            return output.trim();
+          },
         }),
       );
 
@@ -365,6 +367,7 @@ const make = E.gen(function* () {
           return Deferred.fail(pendingRequest, error).pipe(E.asVoid);
         },
         {
+          concurrency: 1,
           discard: true,
         },
       );
@@ -441,6 +444,7 @@ const make = E.gen(function* () {
             return handleMessage(parsedMessage);
           },
           {
+            concurrency: 1,
             discard: true,
           },
         );

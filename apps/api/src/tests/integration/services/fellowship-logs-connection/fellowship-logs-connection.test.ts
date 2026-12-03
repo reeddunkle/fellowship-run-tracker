@@ -257,9 +257,11 @@ describe("FellowshipLogsConnection", () => {
         clientSecret: Redacted.make("original-client-secret"),
         expectedGeneration: null,
       });
-      const expectedGeneration = Option.getOrThrow(
-        yield* connection.getSummary(),
-      ).generation;
+      const expectedGeneration = yield* connection.getSummary().pipe(
+        E.map((summary) => {
+          return Option.getOrThrow(summary).generation;
+        }),
+      );
 
       const inFlight = yield* connection
         .withRequestLease(
@@ -342,8 +344,10 @@ describe("FellowshipLogsConnection", () => {
       });
 
       return {
-        credentials: Option.getOrThrow(yield* connection.getCredentials()),
-        summary: Option.getOrThrow(yield* connection.getSummary()),
+        credentials: yield* connection
+          .getCredentials()
+          .pipe(E.map(Option.getOrThrow)),
+        summary: yield* connection.getSummary().pipe(E.map(Option.getOrThrow)),
       };
     }).pipe(E.provide(TestLayer), runTest);
 
@@ -401,9 +405,11 @@ describe("FellowshipLogsConnection", () => {
       });
 
       return {
-        credentials: Option.getOrThrow(yield* connection.getCredentials()),
+        credentials: yield* connection
+          .getCredentials()
+          .pipe(E.map(Option.getOrThrow)),
         pendingAuthorization: yield* transactionDAO.get(),
-        summary: Option.getOrThrow(yield* connection.getSummary()),
+        summary: yield* connection.getSummary().pipe(E.map(Option.getOrThrow)),
       };
     }).pipe(E.provide(TestLayer), runTest);
 
@@ -497,9 +503,9 @@ describe("FellowshipLogsConnection", () => {
         required: true,
       });
       const requiredStatus = yield* getStatus;
-      const requiredCredentials = Option.getOrThrow(
-        yield* connection.getCredentials(),
-      );
+      const requiredCredentials = yield* connection
+        .getCredentials()
+        .pipe(E.map(Option.getOrThrow));
 
       const otherUser = yield* connection.setPointSystemOptInRequired({
         connectedUserId: OTHER_USER_ID,
@@ -517,9 +523,12 @@ describe("FellowshipLogsConnection", () => {
         connectedUserId: CONNECTED_USER_ID,
         required: true,
       });
-      yield* saveSession(
-        Option.getOrThrow(yield* connection.getSummary()).generation,
+      const reauthorizedGeneration = yield* connection.getSummary().pipe(
+        E.map((summary) => {
+          return Option.getOrThrow(summary).generation;
+        }),
       );
+      yield* saveSession(reauthorizedGeneration);
       const reauthorizedStatus = yield* getStatus;
 
       return {
@@ -671,7 +680,9 @@ describe("FellowshipLogsConnection", () => {
 
       return {
         afterStaleSaves: yield* getSummary,
-        credentials: Option.getOrThrow(yield* connection.getCredentials()),
+        credentials: yield* connection
+          .getCredentials()
+          .pipe(E.map(Option.getOrThrow)),
         newer,
         staleAbsentSave,
         staleClientSave,
@@ -700,9 +711,11 @@ describe("FellowshipLogsConnection", () => {
         clientSecret: Redacted.make("client-secret"),
         expectedGeneration: null,
       });
-      const observed = Option.getOrThrow(
-        yield* connection.getSummary(),
-      ).generation;
+      const observed = yield* connection.getSummary().pipe(
+        E.map((summary) => {
+          return Option.getOrThrow(summary).generation;
+        }),
+      );
 
       yield* connection.disconnect();
 
@@ -756,12 +769,18 @@ describe("FellowshipLogsConnection", () => {
       return yield* E.gen(function* () {
         const connection = yield* FellowshipLogsConnection;
         const connectionDAO = yield* FellowshipLogsConnectionDAO;
-        const stored = Option.getOrThrow(yield* connectionDAO.get());
+        const stored = yield* connectionDAO
+          .get()
+          .pipe(E.map(Option.getOrThrow));
 
         return {
-          credentials: Option.getOrThrow(yield* connection.getCredentials()),
+          credentials: yield* connection
+            .getCredentials()
+            .pipe(E.map(Option.getOrThrow)),
           stored,
-          summary: Option.getOrThrow(yield* connection.getSummary()),
+          summary: yield* connection
+            .getSummary()
+            .pipe(E.map(Option.getOrThrow)),
         };
       }).pipe(E.provide(makeConnectionLayer({ offerSharedClientPkce: false })));
     }).pipe(E.provide(DAOsLayer), runTest);
@@ -791,7 +810,9 @@ describe("FellowshipLogsConnection", () => {
 
       return yield* E.gen(function* () {
         const connection = yield* FellowshipLogsConnection;
-        const unavailable = Option.getOrThrow(yield* connection.getSummary());
+        const unavailable = yield* connection
+          .getSummary()
+          .pipe(E.map(Option.getOrThrow));
 
         yield* connection.saveAuthorizedSession({
           ...SHARED_CLIENT_SESSION,
@@ -799,7 +820,7 @@ describe("FellowshipLogsConnection", () => {
           profile: "OWN_CLIENT_USER",
         });
 
-        return Option.getOrThrow(yield* connection.getSummary());
+        return yield* connection.getSummary().pipe(E.map(Option.getOrThrow));
       }).pipe(E.provide(makeConnectionLayer({ offerSharedClientPkce: false })));
     }).pipe(E.provide(DAOsLayer), runTest);
 
@@ -824,8 +845,12 @@ describe("FellowshipLogsConnection", () => {
         const connection = yield* FellowshipLogsConnection;
 
         return {
-          credentials: Option.getOrThrow(yield* connection.getCredentials()),
-          summary: Option.getOrThrow(yield* connection.getSummary()),
+          credentials: yield* connection
+            .getCredentials()
+            .pipe(E.map(Option.getOrThrow)),
+          summary: yield* connection
+            .getSummary()
+            .pipe(E.map(Option.getOrThrow)),
         };
       }).pipe(E.provide(makeConnectionLayer({ offerSharedClientPkce: false })));
     }).pipe(E.provide(DAOsLayer), runTest);
@@ -850,8 +875,10 @@ describe("FellowshipLogsConnection", () => {
         expectedAccessToken: SHARED_CLIENT_SESSION.accessToken,
       });
       const revoked = {
-        credentials: Option.getOrThrow(yield* connection.getCredentials()),
-        summary: Option.getOrThrow(yield* connection.getSummary()),
+        credentials: yield* connection
+          .getCredentials()
+          .pipe(E.map(Option.getOrThrow)),
+        summary: yield* connection.getSummary().pipe(E.map(Option.getOrThrow)),
       };
 
       yield* connection.saveAuthorizedSession({
@@ -862,7 +889,7 @@ describe("FellowshipLogsConnection", () => {
 
       return {
         current,
-        replaced: Option.getOrThrow(yield* connection.getSummary()),
+        replaced: yield* connection.getSummary().pipe(E.map(Option.getOrThrow)),
         revoked,
         stale,
       };

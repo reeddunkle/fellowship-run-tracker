@@ -64,7 +64,7 @@ export const makeFellowshipLogsRequestDAO = E.gen(function* () {
               fellowship_logs_request ${sql.insert(batch)}
           `;
         },
-        { discard: true },
+        { concurrency: 1, discard: true },
       ),
     );
   }, E.mapError(mapFellowshipLogsRequestDAOError));

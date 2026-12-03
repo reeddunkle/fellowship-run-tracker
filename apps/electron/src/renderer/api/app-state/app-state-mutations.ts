@@ -29,7 +29,7 @@ type FieldMutationContext<Value> = {
 function cancelQuery(
   queryClient: QueryClient,
   queryKey: QueryKey,
-): E.Effect<void, unknown> {
+): E.Effect<void, QueryClientOperationError> {
   return E.tryPromise({
     catch: (cause) => {
       return new QueryClientOperationError({
@@ -46,7 +46,7 @@ function cancelQuery(
 function invalidateQuery(
   queryClient: QueryClient,
   queryKey: QueryKey,
-): E.Effect<void, unknown> {
+): E.Effect<void, QueryClientOperationError> {
   return E.tryPromise({
     catch: (cause) => {
       return new QueryClientOperationError({

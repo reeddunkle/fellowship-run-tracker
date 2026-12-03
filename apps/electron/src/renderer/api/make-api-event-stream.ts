@@ -108,7 +108,7 @@ export function makeApiEventStream<Message, DecodeError>({
 
         return yield* pull.pipe(
           E.flatMap((data) => {
-            return E.forEach(data, decodeMessage);
+            return E.forEach(data, decodeMessage, { concurrency: 1 });
           }),
           E.flatMap((messages) => {
             return Queue.offerAll(

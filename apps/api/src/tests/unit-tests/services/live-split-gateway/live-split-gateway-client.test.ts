@@ -24,7 +24,9 @@ describe("LiveSplitGatewayClient", () => {
 
         yield* harness.sendResponse("00:01:23");
 
-        expect(yield* request.join).toBe("00:01:23");
+        const response = yield* request.join;
+
+        expect(response).toBe("00:01:23");
       }),
     );
 
@@ -44,7 +46,9 @@ describe("LiveSplitGatewayClient", () => {
         yield* harness.sendChunk(":23\r");
         yield* harness.sendChunk("\n");
 
-        expect(yield* request.join).toBe("00:01:23");
+        const response = yield* request.join;
+
+        expect(response).toBe("00:01:23");
       }),
     );
 

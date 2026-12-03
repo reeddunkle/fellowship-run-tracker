@@ -15,10 +15,10 @@ import { LiveSplit } from "@frt/api/services/live-split/live-split-service.ts";
 import { type FellowshipMilestoneConfiguration } from "@frt/shared/fellowship/configurations/configuration-types.ts";
 import { type FellowshipEvent } from "@frt/shared/fellowship/validation/fellowship-event-schema.ts";
 
-type ProcessFellowshipTrackerEventsOptions = {
+type ProcessFellowshipTrackerEventsOptions<Error> = {
   readonly configuration: FellowshipMilestoneConfiguration;
   readonly dungeonRunStateRef: Ref.Ref<DungeonRunProcessingState>;
-  readonly events: Stream.Stream<FellowshipEvent, unknown>;
+  readonly events: Stream.Stream<FellowshipEvent, Error>;
   readonly localLogDungeonRunPersistence:
     | LocalLogDungeonRunPersistence
     | undefined;
@@ -78,9 +78,7 @@ export const makeFellowshipTrackerEventProcessor = E.gen(function* () {
       (processingEvent) => {
         return liveSplit.handleRunEvent(processingEvent);
       },
-      {
-        discard: true,
-      },
+      { concurrency: 1, discard: true },
     );
 
     const logEffects = E.forEach(
@@ -90,9 +88,7 @@ export const makeFellowshipTrackerEventProcessor = E.gen(function* () {
           processingEvent,
         });
       },
-      {
-        discard: true,
-      },
+      { concurrency: 1, discard: true },
     );
 
     const publishStateEffect = isConfiguredRunChanged
@@ -120,12 +116,12 @@ export const makeFellowshipTrackerEventProcessor = E.gen(function* () {
     );
   });
 
-  function process({
+  function process<Error>({
     configuration,
     dungeonRunStateRef,
     events,
     localLogDungeonRunPersistence,
-  }: ProcessFellowshipTrackerEventsOptions) {
+  }: ProcessFellowshipTrackerEventsOptions<Error>) {
     return processDungeonRunEventStream({
       configuration,
       events,

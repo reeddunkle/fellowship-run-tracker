@@ -192,8 +192,10 @@ const getAccessToken = E.gen(function* () {
 
 const readStoredSession = E.gen(function* () {
   const connection = yield* FellowshipLogsConnection;
-  const credentials = Option.getOrThrow(yield* connection.getCredentials());
-  const summary = Option.getOrThrow(yield* connection.getSummary());
+  const credentials = yield* connection
+    .getCredentials()
+    .pipe(E.map(Option.getOrThrow));
+  const summary = yield* connection.getSummary().pipe(E.map(Option.getOrThrow));
 
   if (credentials.profile === "OWN_CLIENT" || credentials.tokens === null) {
     return { summary, tokens: null };

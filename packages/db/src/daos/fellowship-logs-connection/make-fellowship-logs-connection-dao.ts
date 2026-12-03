@@ -48,7 +48,7 @@ export const makeFellowshipLogsConnectionDAO = E.gen(function* () {
   const save: FellowshipLogsConnectionDAOShape["save"] = E.fn(
     "FellowshipLogsConnectionDAO.save",
   )(function* (connection) {
-    const timestamp = DateTime.toEpochMillis(yield* DateTime.now);
+    const timestamp = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
     const accessTokenExpiresAt =
       connection.accessTokenExpiresAt === null
         ? null

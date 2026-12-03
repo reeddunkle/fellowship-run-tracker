@@ -2,6 +2,7 @@ import * as DateTime from "effect/DateTime";
 import * as E from "effect/Effect";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
+import * as SqlSchema from "effect/sql/SqlSchema";
 import { describe, expect, test } from "vitest";
 
 import { FellowshipLogsResponseDAO } from "@frt/db/daos/fellowship-logs-response/fellowship-logs-response-dao.ts";
@@ -62,14 +63,20 @@ const setLastAccessedAt = E.fnUntraced(function* (
 const listKeys = E.gen(function* () {
   const sql = yield* FellowshipLogsCacheDatabase;
 
-  const rows = yield* sql<{ readonly requestKey: string }>`
-    SELECT
-      request_key
-    FROM
-      fellowship_logs_response
-    ORDER BY
-      request_key
-  `;
+  const rows = yield* SqlSchema.findAll({
+    execute: () => {
+      return sql`
+        SELECT
+          request_key
+        FROM
+          fellowship_logs_response
+        ORDER BY
+          request_key
+      `;
+    },
+    Request: Schema.Void,
+    Result: Schema.Struct({ requestKey: Schema.String }),
+  })(undefined);
 
   return rows.map((row) => {
     return row.requestKey;

@@ -27,7 +27,7 @@ export const syncUnitCatalog = E.fn("syncUnitCatalog")(function* () {
 
   yield* sql.withTransaction(
     E.gen(function* () {
-      const now = DateTime.toEpochMillis(yield* DateTime.now);
+      const now = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
       for (const unit of catalogs.units) {
         yield* sql`

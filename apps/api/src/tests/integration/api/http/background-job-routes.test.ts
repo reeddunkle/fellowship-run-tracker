@@ -3,7 +3,6 @@ import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import type * as HttpClient from "effect/http/HttpClient";
 import * as HttpServer from "effect/http/HttpServer";
 import * as HttpApiClient from "effect/http-api/HttpApiClient";
-import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
 import { describe, expect, test } from "vitest";
 
@@ -39,12 +38,10 @@ function runWithBackgroundJob<A, Error>(
     return yield* program(client);
   }).pipe(
     E.scoped,
-    E.provide(
-      Layer.mergeAll(
-        makeApiServerTestLayerWith(makeBackgroundJobMock(serviceOptions)),
-        FetchHttpClient.layer,
-      ),
-    ),
+    E.provide([
+      makeApiServerTestLayerWith(makeBackgroundJobMock(serviceOptions)),
+      FetchHttpClient.layer,
+    ]),
     runTest,
   );
 }

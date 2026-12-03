@@ -70,10 +70,13 @@ describe("makeConnectionManager", () => {
       E.gen(function* () {
         const { connectionManager } = yield* makeTestConnectionManager;
 
-        expect(yield* connectionManager.status).toEqual({
+        const status = yield* connectionManager.status;
+        const connection = yield* connectionManager.connection;
+
+        expect(status).toEqual({
           _tag: "Disconnected",
         });
-        expect(Option.isNone(yield* connectionManager.connection)).toBe(true);
+        expect(Option.isNone(connection)).toBe(true);
       }),
     );
 
@@ -88,8 +91,9 @@ describe("makeConnectionManager", () => {
         yield* connectionManager.connect();
 
         const connection = yield* connectionManager.connection;
+        const status = yield* connectionManager.status;
 
-        expect(yield* connectionManager.status).toEqual({ _tag: "Connected" });
+        expect(status).toEqual({ _tag: "Connected" });
         expect(Option.map(connection, ({ id }) => id)).toEqual(Option.some(1));
       }),
     );
@@ -105,17 +109,22 @@ describe("makeConnectionManager", () => {
 
         yield* connectionManager.connect();
 
-        const connection = Option.getOrThrow(
-          yield* connectionManager.connection,
+        const connection = yield* connectionManager.connection.pipe(
+          E.map(Option.getOrThrow),
         );
 
         yield* Deferred.succeed(connection.unavailable, undefined);
 
-        expect(yield* waitForDisconnected(connectionManager)).toEqual(
+        const disconnectedStatus =
+          yield* waitForDisconnected(connectionManager);
+        const connectionAfterDisconnect = yield* connectionManager.connection;
+        const released = yield* Ref.get(releasedCount);
+
+        expect(disconnectedStatus).toEqual(
           Option.some({ _tag: "Disconnected" }),
         );
-        expect(Option.isNone(yield* connectionManager.connection)).toBe(true);
-        expect(yield* Ref.get(releasedCount)).toBe(1);
+        expect(Option.isNone(connectionAfterDisconnect)).toBe(true);
+        expect(released).toBe(1);
       }),
     );
 
@@ -129,8 +138,8 @@ describe("makeConnectionManager", () => {
 
         yield* connectionManager.connect();
 
-        const connection = Option.getOrThrow(
-          yield* connectionManager.connection,
+        const connection = yield* connectionManager.connection.pipe(
+          E.map(Option.getOrThrow),
         );
 
         yield* Deferred.succeed(connection.unavailable, undefined);
@@ -140,8 +149,9 @@ describe("makeConnectionManager", () => {
         yield* connectionManager.connect();
 
         const reconnection = yield* connectionManager.connection;
+        const status = yield* connectionManager.status;
 
-        expect(yield* connectionManager.status).toEqual({ _tag: "Connected" });
+        expect(status).toEqual({ _tag: "Connected" });
         expect(Option.map(reconnection, ({ id }) => id)).toEqual(
           Option.some(2),
         );
@@ -160,11 +170,15 @@ describe("makeConnectionManager", () => {
         yield* connectionManager.connect();
         yield* connectionManager.disconnect();
 
-        expect(yield* connectionManager.status).toEqual({
+        const status = yield* connectionManager.status;
+        const connection = yield* connectionManager.connection;
+        const released = yield* Ref.get(releasedCount);
+
+        expect(status).toEqual({
           _tag: "Disconnected",
         });
-        expect(Option.isNone(yield* connectionManager.connection)).toBe(true);
-        expect(yield* Ref.get(releasedCount)).toBe(1);
+        expect(Option.isNone(connection)).toBe(true);
+        expect(released).toBe(1);
       }),
     );
 
@@ -181,9 +195,10 @@ describe("makeConnectionManager", () => {
         yield* connectionManager.connect();
 
         const connection = yield* connectionManager.connection;
+        const released = yield* Ref.get(releasedCount);
 
         expect(Option.map(connection, ({ id }) => id)).toEqual(Option.some(2));
-        expect(yield* Ref.get(releasedCount)).toBe(1);
+        expect(released).toBe(1);
       }),
     );
 
@@ -203,11 +218,14 @@ describe("makeConnectionManager", () => {
 
         const error = yield* connectionManager.connect().pipe(E.flip);
 
+        const status = yield* connectionManager.status;
+        const connection = yield* connectionManager.connection;
+
         expect(error).toBe("acquire failed");
-        expect(yield* connectionManager.status).toEqual({
+        expect(status).toEqual({
           _tag: "Disconnected",
         });
-        expect(Option.isNone(yield* connectionManager.connection)).toBe(true);
+        expect(Option.isNone(connection)).toBe(true);
       }),
     );
 

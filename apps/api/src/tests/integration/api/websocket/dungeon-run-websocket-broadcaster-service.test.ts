@@ -42,7 +42,9 @@ describe("DungeonRunWebSocketBroadcaster", () => {
 
         yield* webSocketBroadcaster.publish("second");
 
-        expect(yield* Fiber.join(subscriberFiber)).toEqual(["first", "second"]);
+        const messages = yield* Fiber.join(subscriberFiber);
+
+        expect(messages).toEqual(["first", "second"]);
       }).pipe(E.provide(DungeonRunWebSocketBroadcaster.layer)),
     );
 

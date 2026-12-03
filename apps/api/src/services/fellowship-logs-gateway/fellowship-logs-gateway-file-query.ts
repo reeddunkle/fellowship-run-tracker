@@ -107,16 +107,20 @@ export const makeFellowshipLogsGatewayFileQuery = E.fnUntraced(function* ({
   const getPageFiles = E.fnUntraced(function* (fightDirectory: string) {
     const filenames = yield* fileSystem.readDirectory(fightDirectory);
 
-    const pageFiles = yield* E.forEach(filenames, (filename) => {
-      return Schema.decodeUnknownEffect(PageFilenameSchema)(filename).pipe(
-        E.option,
-        E.map(
-          Option.map(([, pageNumber]): PageFile => {
-            return { filename, pageNumber };
-          }),
-        ),
-      );
-    });
+    const pageFiles = yield* E.forEach(
+      filenames,
+      (filename) => {
+        return Schema.decodeUnknownEffect(PageFilenameSchema)(filename).pipe(
+          E.option,
+          E.map(
+            Option.map(([, pageNumber]): PageFile => {
+              return { filename, pageNumber };
+            }),
+          ),
+        );
+      },
+      { concurrency: 1 },
+    );
 
     return pipe(pageFiles, A.flatMap(Option.toArray), A.sort(byPageNumber));
   });
@@ -151,11 +155,17 @@ export const makeFellowshipLogsGatewayFileQuery = E.fnUntraced(function* ({
 
     const pageFiles = yield* getPageFiles(fightDirectory);
 
-    const pages = yield* E.forEach(pageFiles, ({ filename }) => {
-      return readJson(path.join(fightDirectory, filename));
-    });
+    const pages = yield* E.forEach(
+      pageFiles,
+      ({ filename }) => {
+        return readJson(path.join(fightDirectory, filename));
+      },
+      { concurrency: 1 },
+    );
 
-    const nextPageTimestamps = yield* E.forEach(pages, getNextPageTimestamp);
+    const nextPageTimestamps = yield* E.forEach(pages, getNextPageTimestamp, {
+      concurrency: 1,
+    });
 
     const startTimes = [fight.startTime, ...nextPageTimestamps.slice(0, -1)];
 
@@ -216,9 +226,13 @@ export const makeFellowshipLogsGatewayFileQuery = E.fnUntraced(function* ({
       return name.startsWith(prefix);
     });
 
-    const fightPages = yield* E.forEach(fightDirectories, (fightDirectory) => {
-      return Cache.get(fightPagesCache, fightDirectory);
-    });
+    const fightPages = yield* E.forEach(
+      fightDirectories,
+      (fightDirectory) => {
+        return Cache.get(fightPagesCache, fightDirectory);
+      },
+      { concurrency: 1 },
+    );
 
     const page = fightPages
       .map((pagesByStartTime) => {

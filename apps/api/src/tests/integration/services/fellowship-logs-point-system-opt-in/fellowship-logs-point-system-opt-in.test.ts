@@ -305,9 +305,11 @@ describe("FellowshipLogsPointSystemOptIn.check", () => {
           profile: "FELLOWSHIP_RUN_TRACKER_USER",
           refreshToken: null,
         });
-        const initialGeneration = Option.getOrThrow(
-          yield* connection.getSummary(),
-        ).generation;
+        const initialGeneration = yield* connection.getSummary().pipe(
+          E.map((summary) => {
+            return Option.getOrThrow(summary).generation;
+          }),
+        );
         const checking = yield* pointSystemOptIn.check().pipe(E.forkChild);
 
         yield* Deferred.await(requestStarted);
@@ -332,9 +334,9 @@ describe("FellowshipLogsPointSystemOptIn.check", () => {
         yield* Deferred.succeed(releaseResponse, undefined);
         const checkResult = yield* Fiber.join(checking);
         yield* Fiber.join(replacing);
-        const connectionAfterReplacement = Option.getOrThrow(
-          yield* connection.getSummary(),
-        );
+        const connectionAfterReplacement = yield* connection
+          .getSummary()
+          .pipe(E.map(Option.getOrThrow));
 
         return {
           checkResult,

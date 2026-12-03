@@ -5,10 +5,14 @@ import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import type * as PlatformError from "effect/PlatformError";
 import * as Schema from "effect/Schema";
 
 import { appConfig } from "@frt/api/app-config.ts";
-import { FellowshipLogsGatewayRequestError } from "@frt/api/errors/fellowship-logs-gateway-error.ts";
+import {
+  type FellowshipLogsGatewayGraphQLResponseError,
+  FellowshipLogsGatewayRequestError,
+} from "@frt/api/errors/fellowship-logs-gateway-error.ts";
 import { NodeHttpClientLayer } from "@frt/api/layers/node-platform-layer.ts";
 import {
   type FellowshipLogsGatewayCredentials,
@@ -31,6 +35,7 @@ import {
   RATE_LIMIT_DATA_SELECTION,
 } from "@frt/api/services/fellowship-logs-gateway/query/rate-limit-data-query.ts";
 import { FellowshipLogsGatewayDungeonRunMetadataResponseDataSchema } from "@frt/api/services/fellowship-logs-gateway/validation/fellowship-logs-gateway-dungeon-run-metadata-schema.ts";
+import { type FellowshipLogsGatewayQueryError } from "@frt/api/services/fellowship-logs-gateway/validation/fellowship-logs-gateway-graphql-schema.ts";
 import { FellowshipLogsFightIdSchema } from "@frt/shared/fellowship-logs/fellowship-logs-fight-id-schema.ts";
 import {
   FellowshipLogsRateLimitResponseDataSchema,
@@ -45,6 +50,11 @@ const TINY_SOURCE_GAME_ID = 115;
 const EVENT_LIMIT = 10_000;
 
 const ValidationPhaseSchema = Schema.Literals(["before", "after"]);
+
+type EventCostPageError =
+  | FellowshipLogsGatewayGraphQLResponseError
+  | FellowshipLogsGatewayQueryError
+  | PlatformError.PlatformError;
 
 const EventsPageSchema = Schema.Struct({
   data: Schema.Array(Schema.Unknown),
@@ -339,7 +349,7 @@ const validateFellowshipLogsEventCosts = E.fn(
       startTime: number,
       pageNumber: number,
       currentState: CostState,
-    ): E.fn.Return<CostState, unknown, never> {
+    ): E.fn.Return<CostState, EventCostPageError, never> {
       const response = yield* query(
         {
           query: makeQuery({
@@ -398,7 +408,7 @@ const validateFellowshipLogsEventCosts = E.fn(
       startTime: number,
       pageNumber: number,
       currentState: CostState,
-    ): E.fn.Return<CostState, unknown, never> {
+    ): E.fn.Return<CostState, EventCostPageError, never> {
       const response = yield* query(
         {
           query: makeQuery({
@@ -468,36 +478,40 @@ const validateFellowshipLogsEventCosts = E.fn(
 
   const finalState =
     phase === "before"
-      ? yield* runCombinedArm(yield* runSingles(initialState))
-      : yield* runSingles(yield* runCombinedArm(initialState));
+      ? yield* runSingles(initialState).pipe(E.flatMap(runCombinedArm))
+      : yield* runCombinedArm(initialState).pipe(E.flatMap(runSingles));
 
   const equivalentArmPairs = [
     ["single-large", "combined-large"],
     ["single-tiny", "combined-tiny"],
   ] as const;
 
-  yield* E.forEach(equivalentArmPairs, ([singleArm, combinedArm]) => {
-    const singleEvents = finalState.eventsByArm[singleArm] ?? [];
-    const combinedEvents = finalState.eventsByArm[combinedArm] ?? [];
+  yield* E.forEach(
+    equivalentArmPairs,
+    ([singleArm, combinedArm]) => {
+      const singleEvents = finalState.eventsByArm[singleArm] ?? [];
+      const combinedEvents = finalState.eventsByArm[combinedArm] ?? [];
 
-    if (singleEvents.length === 0) {
-      return E.fail(
-        failValidation(
-          `${singleArm} returned no events for its source filter.`,
-        ),
-      );
-    }
+      if (singleEvents.length === 0) {
+        return E.fail(
+          failValidation(
+            `${singleArm} returned no events for its source filter.`,
+          ),
+        );
+      }
 
-    if (JSON.stringify(singleEvents) !== JSON.stringify(combinedEvents)) {
-      return E.fail(
-        failValidation(
-          `${singleArm} and ${combinedArm} returned different events.`,
-        ),
-      );
-    }
+      if (JSON.stringify(singleEvents) !== JSON.stringify(combinedEvents)) {
+        return E.fail(
+          failValidation(
+            `${singleArm} and ${combinedArm} returned different events.`,
+          ),
+        );
+      }
 
-    return E.void;
-  });
+      return E.void;
+    },
+    { concurrency: 1 },
+  );
 
   const costsByArm = Object.fromEntries(
     ["single-large", "single-tiny", "combined"].map((arm) => {

@@ -1,6 +1,7 @@
 import * as E from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
+import * as SqlSchema from "effect/sql/SqlSchema";
 import { describe, expect, test } from "vitest";
 
 import { FellowshipLogsDungeonRunImporter } from "@frt/api/application/fellowship-logs-dungeon-run-importer/fellowship-logs-dungeon-run-importer-service.ts";
@@ -43,18 +44,24 @@ describe("DungeonRunHistory with Fellowship Logs import", () => {
         },
       );
 
-      const dungeonRunRows = yield* sql<{
-        readonly dungeonId: string;
-        readonly dungeonLevel: number;
-      }>`
-        SELECT
-          dungeon_id,
-          dungeon_level
-        FROM
-          dungeon_run
-        WHERE
-          id = ${importResult.dungeonRunId}
-      `;
+      const dungeonRunRows = yield* SqlSchema.findAll({
+        execute: () => {
+          return sql`
+            SELECT
+              dungeon_id,
+              dungeon_level
+            FROM
+              dungeon_run
+            WHERE
+              id = ${importResult.dungeonRunId}
+          `;
+        },
+        Request: Schema.Void,
+        Result: Schema.Struct({
+          dungeonId: Schema.String,
+          dungeonLevel: Schema.Finite,
+        }),
+      })(undefined);
 
       expect(dungeonRunRows).toHaveLength(1);
 
@@ -73,16 +80,20 @@ describe("DungeonRunHistory with Fellowship Logs import", () => {
         dungeonLevel: dungeonRun.dungeonLevel,
       });
 
-      const [observationCount] = yield* sql<{
-        readonly count: number;
-      }>`
-        SELECT
-          COUNT(*) AS count
-        FROM
-          dungeon_run_observation
-        WHERE
-          dungeon_run_id = ${importResult.dungeonRunId}
-      `;
+      const [observationCount] = yield* SqlSchema.findAll({
+        execute: () => {
+          return sql`
+            SELECT
+              COUNT(*) AS count
+            FROM
+              dungeon_run_observation
+            WHERE
+              dungeon_run_id = ${importResult.dungeonRunId}
+          `;
+        },
+        Request: Schema.Void,
+        Result: Schema.Struct({ count: Schema.Finite }),
+      })(undefined);
 
       const ownObservations = result.observations.filter((observation) => {
         return observation.comparisonGroup === "OWN";

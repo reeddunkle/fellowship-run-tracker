@@ -37,7 +37,7 @@ export const makeLiveSplitSettingDAO = E.gen(function* () {
   const insert: LiveSplitSettingDAOShape["insert"] = E.fn(
     "LiveSplitSettingDAO.insert",
   )(function* ({ host, isEnabled, port }) {
-    const timestamp = DateTime.toEpochMillis(yield* DateTime.now);
+    const timestamp = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
     yield* sql`
         INSERT INTO
@@ -64,7 +64,7 @@ export const makeLiveSplitSettingDAO = E.gen(function* () {
   const update: LiveSplitSettingDAOShape["update"] = E.fn(
     "LiveSplitSettingDAO.update",
   )(function* ({ host, isEnabled, port }) {
-    const timestamp = DateTime.toEpochMillis(yield* DateTime.now);
+    const timestamp = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
     yield* sql`
         UPDATE live_split_setting

@@ -1,8 +1,11 @@
 import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as E from "effect/Effect";
 import * as FileSystem from "effect/FileSystem";
+import * as Option from "effect/Option";
 import * as Path from "effect/Path";
+import * as Schema from "effect/Schema";
 import type * as SqlClient from "effect/sql/SqlClient";
+import * as SqlSchema from "effect/sql/SqlSchema";
 import { describe, expect, test } from "vitest";
 
 import {
@@ -25,27 +28,53 @@ import {
 import { DatabaseNewerThanAppError } from "@frt/db/errors/database-newer-than-app-error.ts";
 import { runTest } from "@frt/db/tests/common/run-test.ts";
 
+const TableRowSchema = Schema.Struct({ name: Schema.String });
+
+const PragmaRowSchema = Schema.Record(
+  Schema.String,
+  Schema.Union([Schema.Finite, Schema.String]),
+);
+
 function listTables(sql: SqlClient.SqlClient) {
-  return sql<{ readonly name: string }>`
-    SELECT
-      name
-    FROM
-      sqlite_master
-    WHERE
-      type = 'table'
-      AND name NOT LIKE 'sqlite_%'
-      AND name != 'effect_sql_migrations'
-    ORDER BY
-      name
-  `;
+  return SqlSchema.findAll({
+    execute: () => {
+      return sql`
+        SELECT
+          name
+        FROM
+          sqlite_master
+        WHERE
+          type = 'table'
+          AND name NOT LIKE 'sqlite_%'
+          AND name != 'effect_sql_migrations'
+        ORDER BY
+          name
+      `;
+    },
+    Request: Schema.Void,
+    Result: TableRowSchema,
+  })(undefined);
 }
 
 function getPragma(sql: SqlClient.SqlClient, pragma: string) {
-  return sql<Record<string, number | string>>`
-    PRAGMA ${sql.literal(pragma)}
-  `.pipe(
-    E.map((rows) => {
-      return Object.values(rows[0] ?? {})[0];
+  return SqlSchema.findOneOption({
+    execute: () => {
+      return sql`
+        PRAGMA ${sql.literal(pragma)}
+      `;
+    },
+    Request: Schema.Void,
+    Result: PragmaRowSchema,
+  })(undefined).pipe(
+    E.map((row) => {
+      return Option.match(row, {
+        onNone: () => {
+          return undefined;
+        },
+        onSome: (values) => {
+          return Object.values(values)[0];
+        },
+      });
     }),
   );
 }
@@ -100,11 +129,21 @@ describe("Databases", () => {
     const program = E.gen(function* () {
       const sql = yield* StateDatabase;
 
-      expect(yield* listTables(sql)).toEqual([{ name: "background_job" }]);
+      const tables = yield* listTables(sql);
 
-      const columnNames = (yield* sql<{ readonly name: string }>`
-        PRAGMA table_info (background_job)
-      `).map((column) => {
+      expect(tables).toEqual([{ name: "background_job" }]);
+
+      const columns = yield* SqlSchema.findAll({
+        execute: () => {
+          return sql`
+            PRAGMA table_info (background_job)
+          `;
+        },
+        Request: Schema.Void,
+        Result: TableRowSchema,
+      })(undefined);
+
+      const columnNames = columns.map((column) => {
         return column.name;
       });
 
@@ -124,8 +163,9 @@ describe("Databases", () => {
   test("the analytics database holds Fellowship Logs requests and import costs", async () => {
     const program = E.gen(function* () {
       const sql = yield* AnalyticsDatabase;
+      const tables = yield* listTables(sql);
 
-      expect(yield* listTables(sql)).toEqual([
+      expect(tables).toEqual([
         { name: "fellowship_logs_import_cost" },
         { name: "fellowship_logs_lookup_workflow" },
         { name: "fellowship_logs_request" },
@@ -138,14 +178,12 @@ describe("Databases", () => {
   test("the Fellowship Logs cache database holds responses, at the current schema version", async () => {
     const program = E.gen(function* () {
       const sql = yield* FellowshipLogsCacheDatabase;
+      const tables = yield* listTables(sql);
+      const userVersion = yield* getPragma(sql, "user_version");
 
-      expect(yield* listTables(sql)).toEqual([
-        { name: "fellowship_logs_response" },
-      ]);
+      expect(tables).toEqual([{ name: "fellowship_logs_response" }]);
 
-      expect(yield* getPragma(sql, "user_version")).toBe(
-        FELLOWSHIP_LOGS_CACHE_SCHEMA_VERSION,
-      );
+      expect(userVersion).toBe(FELLOWSHIP_LOGS_CACHE_SCHEMA_VERSION);
     }).pipe(E.provide(makeFellowshipLogsCacheDatabaseLayer(":memory:")));
 
     await runTest(program);

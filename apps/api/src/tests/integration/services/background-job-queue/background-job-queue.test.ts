@@ -155,9 +155,10 @@ describe("BackgroundJobQueue", () => {
           dungeonLevel: MOCK_DUNGEON_LEVEL,
         });
 
+        const now = yield* DateTime.now;
         const { job } = yield* backgroundJobQueue.offer({
           _tag: "InterruptUnfinishedDungeonRuns",
-          createdBefore: DateTime.add(yield* DateTime.now, { milliseconds: 1 }),
+          createdBefore: DateTime.add(now, { milliseconds: 1 }),
         });
 
         const settled = yield* waitForJob(job.id, hasStatus("SUCCEEDED"));

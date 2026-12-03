@@ -48,7 +48,7 @@ export function makeSimulatedFellowshipLogsDungeonRunImporter(
           E.andThen(onProgress === undefined ? E.void : onProgress(fraction)),
         );
       },
-      { discard: true },
+      { concurrency: 1, discard: true },
     );
   });
 

@@ -30,16 +30,20 @@ type JsonSortEntry<Value> = {
 const sortByJson = E.fn("sortByJson")(function* <Value>(
   values: Iterable<Value>,
 ) {
-  const encodedValues = yield* E.forEach(values, (value) => {
-    return encodeJson(value).pipe(
-      E.map((encodedValue): JsonSortEntry<Value> => {
-        return {
-          encodedValue,
-          value,
-        };
-      }),
-    );
-  });
+  const encodedValues = yield* E.forEach(
+    values,
+    (value) => {
+      return encodeJson(value).pipe(
+        E.map((encodedValue): JsonSortEntry<Value> => {
+          return {
+            encodedValue,
+            value,
+          };
+        }),
+      );
+    },
+    { concurrency: 1 },
+  );
 
   return pipe(
     encodedValues,
@@ -74,10 +78,12 @@ const generateCatalogChecksums = E.gen(function* () {
   const catalogs = yield* loadEffectiveFellowshipCatalogs;
 
   const checksums = {
-    ability: yield* hashCatalog(yield* sortByJson(catalogs.abilities)),
-    dungeon: yield* hashCatalog(yield* sortByJson(catalogs.dungeons)),
-    encounter: yield* hashCatalog(yield* sortByJson(catalogs.encounters)),
-    unit: yield* hashCatalog(yield* sortByJson(catalogs.units)),
+    ability: yield* sortByJson(catalogs.abilities).pipe(E.flatMap(hashCatalog)),
+    dungeon: yield* sortByJson(catalogs.dungeons).pipe(E.flatMap(hashCatalog)),
+    encounter: yield* sortByJson(catalogs.encounters).pipe(
+      E.flatMap(hashCatalog),
+    ),
+    unit: yield* sortByJson(catalogs.units).pipe(E.flatMap(hashCatalog)),
   } as const;
 
   const encodedChecksums = yield* encodeJson(checksums);

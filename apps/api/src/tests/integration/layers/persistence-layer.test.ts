@@ -1,4 +1,6 @@
 import * as E from "effect/Effect";
+import * as Schema from "effect/Schema";
+import * as SqlSchema from "effect/sql/SqlSchema";
 import { describe, expect, test } from "vitest";
 
 import { makePersistenceLayer } from "@frt/api/layers/persistence-layer.ts";
@@ -14,74 +16,86 @@ describe("PersistenceLayer", () => {
       const sql = yield* MainDatabase;
       const catalogs = yield* loadEffectiveFellowshipCatalogs;
 
-      const [counts] = yield* sql<{
-        readonly abilityCount: number;
-        readonly abilityUnitCount: number;
-        readonly dungeonCount: number;
-        readonly dungeonUnitCount: number;
-        readonly encounterCount: number;
-        readonly inactiveUnitCount: number;
-        readonly unitCount: number;
-      }>`
-        SELECT
-          (
+      const [counts] = yield* SqlSchema.findAll({
+        execute: () => {
+          return sql`
             SELECT
-              COUNT(*)
-            FROM
-              ability
-          ) AS ability_count,
-          (
-            SELECT
-              COUNT(*)
-            FROM
-              ability_unit
-          ) AS ability_unit_count,
-          (
-            SELECT
-              COUNT(*)
-            FROM
-              dungeon
-          ) AS dungeon_count,
-          (
-            SELECT
-              COUNT(*)
-            FROM
-              dungeon_unit
-          ) AS dungeon_unit_count,
-          (
-            SELECT
-              COUNT(*)
-            FROM
-              encounter
-          ) AS encounter_count,
-          (
-            SELECT
-              COUNT(*)
-            FROM
-              unit
-            WHERE
-              status = 'INACTIVE'
-          ) AS inactive_unit_count,
-          (
-            SELECT
-              COUNT(*)
-            FROM
-              unit
-          ) AS unit_count
-      `;
+              (
+                SELECT
+                  COUNT(*)
+                FROM
+                  ability
+              ) AS ability_count,
+              (
+                SELECT
+                  COUNT(*)
+                FROM
+                  ability_unit
+              ) AS ability_unit_count,
+              (
+                SELECT
+                  COUNT(*)
+                FROM
+                  dungeon
+              ) AS dungeon_count,
+              (
+                SELECT
+                  COUNT(*)
+                FROM
+                  dungeon_unit
+              ) AS dungeon_unit_count,
+              (
+                SELECT
+                  COUNT(*)
+                FROM
+                  encounter
+              ) AS encounter_count,
+              (
+                SELECT
+                  COUNT(*)
+                FROM
+                  unit
+                WHERE
+                  status = 'INACTIVE'
+              ) AS inactive_unit_count,
+              (
+                SELECT
+                  COUNT(*)
+                FROM
+                  unit
+              ) AS unit_count
+          `;
+        },
+        Request: Schema.Void,
+        Result: Schema.Struct({
+          abilityCount: Schema.Finite,
+          abilityUnitCount: Schema.Finite,
+          dungeonCount: Schema.Finite,
+          dungeonUnitCount: Schema.Finite,
+          encounterCount: Schema.Finite,
+          inactiveUnitCount: Schema.Finite,
+          unitCount: Schema.Finite,
+        }),
+      })(undefined);
 
-      const catalogSyncs = yield* sql<{
-        readonly catalog: string;
-        readonly checksum: string;
-      }>`
-        SELECT
-          catalog,
-          checksum
-        FROM
-          catalog_sync
-        ORDER BY
-          catalog
-      `;
+      const catalogSyncs = yield* SqlSchema.findAll({
+        execute: () => {
+          return sql`
+            SELECT
+              catalog,
+              checksum
+            FROM
+              catalog_sync
+            ORDER BY
+              catalog
+          `;
+        },
+        Request: Schema.Void,
+        Result: Schema.Struct({
+          catalog: Schema.String,
+          checksum: Schema.String,
+        }),
+      })(undefined);
 
       const dungeonUnitCount = catalogs.units.reduce((total, unit) => {
         return total + unit.dungeonIds.length;

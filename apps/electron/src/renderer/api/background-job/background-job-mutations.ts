@@ -29,10 +29,10 @@ type BackgroundJobMutationContext = {
   readonly previousSnapshot: BackgroundJobApiSnapshot | undefined;
 };
 
-type BackgroundJobCommandMutationOptions = {
+type BackgroundJobCommandMutationOptions<CommandError> = {
   readonly command: (
     args: BackgroundJobCommandArgs,
-  ) => E.Effect<void, unknown, AppApiClient>;
+  ) => E.Effect<void, CommandError, AppApiClient>;
   readonly mutationKey: ReadonlyArray<string>;
   readonly optimisticUpdate: (
     jobs: ReadonlyArray<BackgroundJobApiItem>,
@@ -66,13 +66,13 @@ function withJobRequeued(
   });
 }
 
-function backgroundJobCommandMutationOptions(
+function backgroundJobCommandMutationOptions<CommandError>(
   queryClient: QueryClient,
   {
     command,
     mutationKey,
     optimisticUpdate,
-  }: BackgroundJobCommandMutationOptions,
+  }: BackgroundJobCommandMutationOptions<CommandError>,
 ) {
   const queryKey = getBackgroundJobsQueryOptions().queryKey;
 

@@ -10,7 +10,7 @@ import {
   type AppStateStoreError,
 } from "@/errors/app-state-error.ts";
 
-type AppStateError = AppStateClientError | AppStateStoreError;
+export type AppStateError = AppStateClientError | AppStateStoreError;
 
 export type AppStateShape = {
   readonly getDungeonRunComparisonGroup: E.Effect<

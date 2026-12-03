@@ -2,12 +2,12 @@
 
 ## Implementation status
 
-In progress.
+Complete.
 
 | Slice | Scope | Status |
 | --- | --- | --- |
 | 1.1 Version bump | Effect packages and tsgo | Complete |
-| 1.2 New tsgo rules | Configure every tsgo 0.74.4 rule and fix the violations | Not started |
+| 1.2 New tsgo rules | Configure every tsgo 0.74.4 rule and fix the violations | Complete |
 
 ## 1.1 Version bump
 
@@ -56,6 +56,13 @@ On December 3, 2026, turning on the rules that stay on reported about 310 violat
 | `nestedEffectGenYield`, `forLoopPushToForEach`, `effectTryWithoutCatch` | 1 each |
 
 For `missingConcurrencyOption`, choose each concurrency deliberately. Use `{ concurrency: 1 }` only where ordering or dependencies require sequential execution.
+
+Every `missingConcurrencyOption` site got `{ concurrency: 1 }`. Most are ordered or share a resource, such as SQLite writes, file appends, or the Fellowship Logs API. The rest gain nothing from running concurrently, so their behavior is unchanged. Two changes go beyond lint cleanup:
+
+- `reclaimFreePages` now decodes its row with `SqlSchema`, so a malformed `freelistCount` dies instead of passing through unchecked.
+- `StartTrackingOptions.liveLog` now fails with `PlatformError` instead of `unknown`. The tracker fiber and `replayLog` now fail with a `FellowshipTrackingError` union.
+
+On December 3, 2026, `pnpm check` passed and `pnpm test:browser` passed 66 tests in 15 files.
 
 ## Scope
 

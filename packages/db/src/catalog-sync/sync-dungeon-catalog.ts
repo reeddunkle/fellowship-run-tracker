@@ -27,7 +27,7 @@ export const syncDungeonCatalog = E.fn("syncDungeonCatalog")(function* () {
 
   yield* sql.withTransaction(
     E.gen(function* () {
-      const now = DateTime.toEpochMillis(yield* DateTime.now);
+      const now = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
       for (const dungeon of catalogs.dungeons) {
         yield* sql`

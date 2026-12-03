@@ -45,7 +45,7 @@ export const makeCatalogSyncDAO = E.gen(function* () {
   const setChecksum: CatalogSyncDAOShape["setChecksum"] = E.fn(
     "CatalogSyncDAO.setChecksum",
   )(function* ({ catalog, checksum }) {
-    const now = DateTime.toEpochMillis(yield* DateTime.now);
+    const now = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
     yield* sql`
         INSERT INTO

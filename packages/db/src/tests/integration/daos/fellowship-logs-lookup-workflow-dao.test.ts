@@ -101,7 +101,7 @@ describe("FellowshipLogsLookupWorkflowDAO", () => {
     const result = await E.gen(function* () {
       yield* E.all(
         [insertWorkflow(), insertWorkflow(OTHER_WORKFLOW_ID, secondCost)],
-        { discard: true },
+        { concurrency: 1, discard: true },
       );
 
       return yield* E.all(

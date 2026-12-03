@@ -12,12 +12,13 @@ import { type DungeonRunComparisonGroupSchema } from "@frt/shared/dungeon-run/du
 import { browserRuntime } from "@/renderer/runtimes/browser-runtime.ts";
 import {
   AppState,
+  type AppStateError,
   type AppStateShape,
 } from "@/services/app-state/app-state-service.ts";
 
 function makeAppStateFieldQueryOptions<Value>(
   field: string,
-  select: (service: AppStateShape) => E.Effect<Value, unknown>,
+  select: (service: AppStateShape) => E.Effect<Value, AppStateError>,
 ) {
   return queryOptions({
     queryFn: () => {

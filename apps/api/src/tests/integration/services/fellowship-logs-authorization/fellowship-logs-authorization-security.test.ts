@@ -172,7 +172,9 @@ describe("FellowshipLogsAuthorization security", () => {
           expectedGeneration: null,
           profile: "OWN_CLIENT_USER",
         });
-        const transaction = Option.getOrThrow(yield* transactionDAO.get());
+        const transaction = yield* transactionDAO
+          .get()
+          .pipe(E.map(Option.getOrThrow));
 
         yield* sendBrowserCallback(
           makeCallbackUrl(transaction, {
@@ -202,7 +204,9 @@ describe("FellowshipLogsAuthorization security", () => {
         expectedGeneration: null,
         profile: "FELLOWSHIP_RUN_TRACKER_USER",
       });
-      const transaction = Option.getOrThrow(yield* transactionDAO.get());
+      const transaction = yield* transactionDAO
+        .get()
+        .pipe(E.map(Option.getOrThrow));
 
       yield* authorization.complete({
         callbackUrl: makeCallbackUrl(transaction, {

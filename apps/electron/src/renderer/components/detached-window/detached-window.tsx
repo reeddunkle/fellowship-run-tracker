@@ -2,6 +2,7 @@ import * as E from "effect/Effect";
 import { type ReactNode, useCallback } from "react";
 import { createPortal } from "react-dom";
 
+import { type WindowClientError } from "@/errors/window-client-error.ts";
 import * as windowClient from "@/renderer/api/electron-ipc/window/window-client.ts";
 import { useDetachedWindow } from "@/renderer/components/detached-window/detached-window-provider.tsx";
 import {
@@ -215,7 +216,7 @@ function observeDetachedWindowContent({
 }: {
   readonly childContainer: HTMLElement;
   readonly childWindow: Window;
-  readonly resizeToContent: E.Effect<void, unknown>;
+  readonly resizeToContent: E.Effect<void, WindowClientError>;
   readonly runInWindow: ScopedBrowserRunner["run"];
 }) {
   return E.acquireRelease(
