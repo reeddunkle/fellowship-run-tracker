@@ -12,10 +12,12 @@ minimumReleaseAge: 10080 # Minutes -- (7 days)
 minimumReleaseAgeExclude:
   - "@biomejs/*"
   - '@effect/tsgo*'
-  - "@effect/platform-node@4.1.4"
-  - "@effect/platform-node-shared@4.1.4"
-  - "@effect/sql-sqlite-node@4.1.4"
-  - "effect@4.1.4"
+  - "@effect/platform-node@4.2.0"
+  - "@effect/platform-node-shared@4.2.0"
+  - "@effect/sql-sqlite-node@4.2.0"
+  - "effect@4.2.0"
+  - "undici@8.14.0"
+  - "ws@8.23.1"
   - "@types/node"
   - "tsx"
 
@@ -41,14 +43,14 @@ catalogs:
     "@biomejs/biome": "2.3.4"
   effect:
     # Match versions
-    "@effect/platform-node": "4.1.4"
-    "@effect/platform-node-shared": "4.1.4"
-    "@effect/sql-sqlite-node": "4.1.4"
-    "effect": "4.1.4"
+    "@effect/platform-node": "4.2.0"
+    "@effect/platform-node-shared": "4.2.0"
+    "@effect/sql-sqlite-node": "4.2.0"
+    "effect": "4.2.0"
 
     # Match versions
-    "@effect/tsgo": "0.68.1"
-    "@effect/tsgo-win32-x64": "0.68.1"
+    "@effect/tsgo": "0.74.4"
+    "@effect/tsgo-win32-x64": "0.74.4"
   electron:
     "electron": "^44.3.0"
     "@electron/fuses": "^1.8.0"

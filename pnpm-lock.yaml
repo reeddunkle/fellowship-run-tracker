@@ -169,20 +169,20 @@ catalogs:
       version: 2.3.4
   effect:
     '@effect/platform-node':
-      specifier: 4.1.4
-      version: 4.1.4
+      specifier: 4.2.0
+      version: 4.2.0
     '@effect/sql-sqlite-node':
-      specifier: 4.1.4
-      version: 4.1.4
+      specifier: 4.2.0
+      version: 4.2.0
     '@effect/tsgo':
-      specifier: 0.68.1
-      version: 0.68.1
+      specifier: 0.74.4
+      version: 0.74.4
     '@effect/tsgo-win32-x64':
-      specifier: 0.68.1
-      version: 0.68.1
+      specifier: 0.74.4
+      version: 0.74.4
     effect:
-      specifier: 4.1.4
-      version: 4.1.4
+      specifier: 4.2.0
+      version: 4.2.0
   electron:
     '@electron-forge/cli':
       specifier: ^7.10.2
@@ -358,7 +358,7 @@ catalogs:
 
 overrides:
   '@electron/rebuild': ^4.2.0
-  '@effect/platform-node-shared': 4.1.4
+  '@effect/platform-node-shared': 4.2.0
 
 importers:
 
@@ -372,10 +372,10 @@ importers:
         version: 3.0.3
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@mermaid-js/mermaid-cli':
         specifier: catalog:mermaid
         version: 11.17.0(@babel/core@7.29.7(supports-color@8.1.1))(@babel/template@7.29.7)(@types/react@19.3.0)(puppeteer@25.11.0(yauzl@2.10.0))(tailwindcss@4.3.3)
@@ -426,7 +426,7 @@ importers:
     dependencies:
       '@effect/platform-node':
         specifier: catalog:effect
-        version: 4.1.4(effect@4.1.4)(redis@6.2.1)
+        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
       '@frt/api-contract':
         specifier: workspace:*
         version: link:../../packages/api-contract
@@ -438,17 +438,17 @@ importers:
         version: link:../../packages/shared
       effect:
         specifier: catalog:effect
-        version: 4.1.4
+        version: 4.2.0
       env-paths:
         specifier: catalog:runtime
         version: 4.0.0
     devDependencies:
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@types/node':
         specifier: catalog:node
         version: 24.13.6
@@ -466,7 +466,7 @@ importers:
     dependencies:
       '@effect/platform-node':
         specifier: catalog:effect
-        version: 4.1.4(effect@4.1.4)(redis@6.2.1)
+        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
       '@frt/api':
         specifier: workspace:*
         version: link:../api
@@ -478,14 +478,14 @@ importers:
         version: link:../../packages/shared
       effect:
         specifier: catalog:effect
-        version: 4.1.4
+        version: 4.2.0
     devDependencies:
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@types/node':
         specifier: catalog:node
         version: 24.13.6
@@ -530,7 +530,7 @@ importers:
         version: 4.4.0
       effect:
         specifier: catalog:effect
-        version: 4.1.4
+        version: 4.2.0
       lucide-react:
         specifier: catalog:ui
         version: 1.46.0(react@19.3.0)
@@ -546,13 +546,13 @@ importers:
     devDependencies:
       '@effect/platform-node':
         specifier: catalog:effect
-        version: 4.1.4(effect@4.1.4)(redis@6.2.1)
+        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@electron-forge/cli':
         specifier: catalog:electron
         version: 7.11.2(encoding@0.1.13)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(supports-color@8.1.1)
@@ -627,14 +627,14 @@ importers:
         version: link:../shared
       effect:
         specifier: catalog:effect
-        version: 4.1.4
+        version: 4.2.0
     devDependencies:
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@types/node':
         specifier: catalog:node
         version: 24.13.6
@@ -646,26 +646,26 @@ importers:
     dependencies:
       '@effect/platform-node':
         specifier: catalog:effect
-        version: 4.1.4(effect@4.1.4)(redis@6.2.1)
+        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
       '@effect/sql-sqlite-node':
         specifier: catalog:effect
-        version: 4.1.4(effect@4.1.4)
+        version: 4.2.0(effect@4.2.0)
       '@frt/shared':
         specifier: workspace:*
         version: link:../shared
       effect:
         specifier: catalog:effect
-        version: 4.1.4
+        version: 4.2.0
     devDependencies:
       '@biomejs/biome':
         specifier: catalog:biome
         version: 2.3.4
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@types/node':
         specifier: catalog:node
         version: 24.13.6
@@ -686,13 +686,13 @@ importers:
     devDependencies:
       '@effect/platform-node':
         specifier: catalog:effect
-        version: 4.1.4(effect@4.1.4)(redis@6.2.1)
+        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@frt/shared':
         specifier: workspace:*
         version: link:../shared
@@ -701,7 +701,7 @@ importers:
         version: 24.13.6
       effect:
         specifier: catalog:effect
-        version: 4.1.4
+        version: 4.2.0
       tsx:
         specifier: catalog:typescript
         version: 4.23.15
@@ -713,14 +713,14 @@ importers:
     dependencies:
       effect:
         specifier: catalog:effect
-        version: 4.1.4
+        version: 4.2.0
     devDependencies:
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@types/node':
         specifier: catalog:node
         version: 24.13.6
@@ -741,7 +741,7 @@ importers:
         version: 2.1.1
       effect:
         specifier: catalog:effect
-        version: 4.1.4
+        version: 4.2.0
       lucide-react:
         specifier: catalog:ui
         version: 1.46.0(react@19.3.0)
@@ -763,10 +763,10 @@ importers:
     devDependencies:
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@types/node':
         specifier: catalog:node
         version: 24.13.6
@@ -781,7 +781,7 @@ importers:
     dependencies:
       '@effect/platform-node':
         specifier: catalog:effect
-        version: 4.1.4(effect@4.1.4)(redis@6.2.1)
+        version: 4.2.0(effect@4.2.0)(redis@6.2.1)
       '@frt/api':
         specifier: workspace:*
         version: link:../../apps/api
@@ -793,14 +793,14 @@ importers:
         version: link:../../packages/shared
       effect:
         specifier: catalog:effect
-        version: 4.1.4
+        version: 4.2.0
     devDependencies:
       '@effect/tsgo':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@effect/tsgo-win32-x64':
         specifier: catalog:effect
-        version: 0.68.1
+        version: 0.74.4
       '@oxlint/plugins':
         specifier: catalog:tooling
         version: 1.83.0
@@ -1121,61 +1121,61 @@ packages:
   '@dotenvx/primitives@0.8.0':
     resolution: {integrity: sha512-VYJy0uhFm9zTJ1TxBaW/pA8bjbOM/OttaNMwZ1RHG4JKyRG7DhSdiqD1ipQoAyoD22olUtxbP78W9xY3Wd11bg==}
 
-  '@effect/platform-node-shared@4.1.4':
-    resolution: {integrity: sha512-DWdfphHGOFJNj/mYadgpT3jIm8aRXDcPrQiGXFBH4p2H4XmA7iYMrPsI8NxVgZ7kNX0q1+FGJZJama0tINHRAg==}
+  '@effect/platform-node-shared@4.2.0':
+    resolution: {integrity: sha512-jDUwIMXXv+K0cGVg/3P/rFeDNbmPZw1gMwLBXIl8YWo4tExNtE2BI6fSpiFG2ivF8vQ80ee9IZZ0D2YMoTXIEg==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.1.4
+      effect: ^4.2.0
 
-  '@effect/platform-node@4.1.4':
-    resolution: {integrity: sha512-h7QExTPq/RfYtHP/8tMlgfBvqYsuJKhxfkU6w0+NaF/ihqQ8Y3GH9t28ltupQjoqMM7P6W5gy8rOji7F0qVrmg==}
+  '@effect/platform-node@4.2.0':
+    resolution: {integrity: sha512-WkG7WrPHMqwt4qEZJ7areQD3jrCqErPsfcwpi/qqgC2aw5ylkIf5iabNxKxzVyyqkkrM6Dmp5BKwZZ+9SXQKHw==}
     engines: {node: '>=22.19.0'}
     peerDependencies:
-      effect: ^4.1.4
+      effect: ^4.2.0
       redis: '>=5.1.0 <7.0.0'
 
-  '@effect/sql-sqlite-node@4.1.4':
-    resolution: {integrity: sha512-vEB3Xv7TftvZscuyee8doM1rXr0Dle5jxpuvjaEBlZkGAsUt0YvGudnOfEvUHMicE8wEuDQfpjWXM1q9HjNKUA==}
+  '@effect/sql-sqlite-node@4.2.0':
+    resolution: {integrity: sha512-nfhXkslZZESO7jrLhMCxkZLcY1ebfzOsfUL/Jv0Us9Vctw/qmSGhHEuV2ZfZqJzogHpdDnACa2berUdblZdOMw==}
     peerDependencies:
-      effect: ^4.1.4
+      effect: ^4.2.0
 
-  '@effect/tsgo-darwin-arm64@0.68.1':
-    resolution: {integrity: sha512-G1jbH4HY07ZmiaZDeDshbIbl1Uqk5xPe5he0xYlOsoostQo94ockJQ5NpGRzSzMCMyypXRw91JYMcLWkFjv8Xw==}
+  '@effect/tsgo-darwin-arm64@0.74.4':
+    resolution: {integrity: sha512-oQ4Y8v+LuJuEg0FcYqyIPgQpWRX4a/IwWn7Qzc6ZsHysGpbyu/X0q4RRAnSEee6Ayys+Vq5/YrW9xqzyJ/fZOg==}
     cpu: [arm64]
     os: [darwin]
 
-  '@effect/tsgo-darwin-x64@0.68.1':
-    resolution: {integrity: sha512-d+MfXIXaDMAVycq0BSJL3BEKhVnt4bu4BuEhuh8K1bFetARx4CSY/LFUsez6ZbSIcj0ULpnYf9ROmJEhCBagFA==}
+  '@effect/tsgo-darwin-x64@0.74.4':
+    resolution: {integrity: sha512-eiBrnrnNdhNgnbOvGUJVw2jF6eooMEXNQ82E9tmDnXXIBOrU8eOlaE6motKGj25OmjvWCKu2kE5Hs7P5FJym/Q==}
     cpu: [x64]
     os: [darwin]
 
-  '@effect/tsgo-linux-arm64@0.68.1':
-    resolution: {integrity: sha512-KfNno5pvOvXNdEyJBZmalErcbJ/C7vaj/d60eM1xuoWgzIzjz2M0+Lsnkcl3qms1diM2a8yYdUIgmREL8VYOuQ==}
+  '@effect/tsgo-linux-arm64@0.74.4':
+    resolution: {integrity: sha512-RrYJ5zquWqjj9QTTPvFPVjcMbBJwmFfkyqbFmDHNHjpZVNUhZZyUeyLFu29nlszHHU6gr43i5P+0GIKPoHEHaA==}
     cpu: [arm64]
     os: [linux]
 
-  '@effect/tsgo-linux-arm@0.68.1':
-    resolution: {integrity: sha512-nhvq22/tGwdfISV7ZS4iqYyaBdPq8xFc7z+YmEEU37Y+I4gtBzNsX688Cd3SzAjfPTbQSRMCnp+BF4kft7rPSw==}
+  '@effect/tsgo-linux-arm@0.74.4':
+    resolution: {integrity: sha512-U8t2ZhEbkoO1dlUqgzxcuD7g9sc1jvVwLAfo8Xzt1io+I7jR+2zaDRuMT0if2KJG1xTsRs0E2QbpY9Kzl1qE9w==}
     cpu: [arm]
     os: [linux]
 
-  '@effect/tsgo-linux-x64@0.68.1':
-    resolution: {integrity: sha512-GYGnGN8gfs+LZ7Csn7hSGllPfcDU/bAsoggBySPEDiUQXEqAwbkMJHBTtAKURwVVs9qdMZTnj+Uc+b0kuOWMsg==}
+  '@effect/tsgo-linux-x64@0.74.4':
+    resolution: {integrity: sha512-Gpl2Lnx6TSdcZXPkgFLQW7TQd66tzLf8AEBMS/H/uA6YIxSWFRFYpQnDAhhcxaTLkLY478T+ZBC+c5ULhXiHVw==}
     cpu: [x64]
     os: [linux]
 
-  '@effect/tsgo-win32-arm64@0.68.1':
-    resolution: {integrity: sha512-2GiZWSnB32MQLgZUoDj7W2t88+tinkCF3WphXlHzairAEtTYoX9cBlCrDLEZ9La3uNAfmooZ8AReKLQtOigvZg==}
+  '@effect/tsgo-win32-arm64@0.74.4':
+    resolution: {integrity: sha512-Owm1ISwB5qx7qitzXcuMOuoOgUGsYfzTiuK+eS0Z3OCRmdW/YICKYdF7CDmh4RzA3kjYuaf1xK2gnepdOKWTzg==}
     cpu: [arm64]
     os: [win32]
 
-  '@effect/tsgo-win32-x64@0.68.1':
-    resolution: {integrity: sha512-HjvFHWpyyAIJ1yozzi8PCPo2KOZ4tCjyFCxgWhNOH4hmvbKtLFBl/Iw6t6LtIbeOkdDDkGLD2Q3lxmLRKE7hgw==}
+  '@effect/tsgo-win32-x64@0.74.4':
+    resolution: {integrity: sha512-tvHVEwAV73h2w3DcRx6J3Lov40NZ5Vv1azeebU8jIVCa0mf/yO2w7PdSDr5Wv6biWsmZfkXiu7z5QKEY1mY6uA==}
     cpu: [x64]
     os: [win32]
 
-  '@effect/tsgo@0.68.1':
-    resolution: {integrity: sha512-/5zgc4EzB3ca9w8M09C8hNZcKChWVw29lIiBGfeLAz+TYFUETp2XqOSdT+GZIJlQlr0roFpQsdvJCq0RUPvNog==}
+  '@effect/tsgo@0.74.4':
+    resolution: {integrity: sha512-9z1FnAE+opu3XRHOF0f79/4ajdUTdXGimOfKS18YJnEMfXngykp5tZpBkS3T4JcDIO8Jt0ouoZ4ZFlbuLrlqog==}
     hasBin: true
 
   '@electron-forge/cli@7.11.2':
@@ -3701,8 +3701,8 @@ packages:
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
 
-  effect@4.1.4:
-    resolution: {integrity: sha512-Tgrv/9FN+TZYyOn8XSli+fVqAfwDrDAkiX5Uu9vztINb675VTQdhD0gWI5Kzvhlh9QqzjZvw72iugqw5pwoghQ==}
+  effect@4.2.0:
+    resolution: {integrity: sha512-F5lnrhVrAME4UWzeguo4Wi7PEKzWB9hLWa23FU1ZN5j3mY0EgJkLw0Oi+7Xu06IS+ek6Lyhop1lT3mN0+f6yvQ==}
 
   electron-to-chromium@1.5.428:
     resolution: {integrity: sha512-1JxbaFJj1bRKurj1uY3l4xxpU9kOUAUjcIgApj0qu1Pao5GhoIWI8iL0BeMYJ2njig1hBx0A7eKD9VGjH9wlHw==}
@@ -5882,8 +5882,8 @@ packages:
     resolution: {integrity: sha512-RYONW2MeafgYlkVOKYKkA/Ag7BmXqgIWCa8t1m0JcxrQg9pI9lEqRhAOruOBCbAohOa/gkCF+iPi9hrgvTzu6Q==}
     engines: {node: '>=20.18.1'}
 
-  undici@8.12.4:
-    resolution: {integrity: sha512-8Mx+uNKKER2bA4AdtedkqRbwUCIJFr2nJckXRe5yrDqzePqwLP7VNcctN8/XdmDSbF7mS+jJKIszlL+vbam1VA==}
+  undici@8.14.0:
+    resolution: {integrity: sha512-MqM6wqORYo0jb1WFUwFKZTFWFz6VeBMPj9op5Hq+RvlrQjISQCyLEfx5+/iqOLWC/LL1HliJ5t0NP1BgYpXeVQ==}
     engines: {node: '>=22.19.0'}
 
   unicorn-magic@0.3.0:
@@ -6163,6 +6163,18 @@ packages:
 
   ws@8.22.1:
     resolution: {integrity: sha512-oyL6OPYme/CmiFvNuGzeoxCJ4nOrZE2O1FwM9MWM1AsGri6nLXB2pg+lNA8aLeXMSav0J6eIVS1j6vUPzUtK9g==}
+    engines: {node: '>=10.0.0'}
+    peerDependencies:
+      bufferutil: ^4.0.1
+      utf-8-validate: '>=5.0.2'
+    peerDependenciesMeta:
+      bufferutil:
+        optional: true
+      utf-8-validate:
+        optional: true
+
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -6658,58 +6670,58 @@ snapshots:
 
   '@dotenvx/primitives@0.8.0': {}
 
-  '@effect/platform-node-shared@4.1.4(effect@4.1.4)':
+  '@effect/platform-node-shared@4.2.0(effect@4.2.0)':
     dependencies:
       '@types/ws': 8.18.2
-      effect: 4.1.4
-      ws: 8.22.1
+      effect: 4.2.0
+      ws: 8.23.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/platform-node@4.1.4(effect@4.1.4)(redis@6.2.1)':
+  '@effect/platform-node@4.2.0(effect@4.2.0)(redis@6.2.1)':
     dependencies:
-      '@effect/platform-node-shared': 4.1.4(effect@4.1.4)
-      effect: 4.1.4
+      '@effect/platform-node-shared': 4.2.0(effect@4.2.0)
+      effect: 4.2.0
       redis: 6.2.1
-      undici: 8.12.4
+      undici: 8.14.0
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@effect/sql-sqlite-node@4.1.4(effect@4.1.4)':
+  '@effect/sql-sqlite-node@4.2.0(effect@4.2.0)':
     dependencies:
-      effect: 4.1.4
+      effect: 4.2.0
 
-  '@effect/tsgo-darwin-arm64@0.68.1':
+  '@effect/tsgo-darwin-arm64@0.74.4':
     optional: true
 
-  '@effect/tsgo-darwin-x64@0.68.1':
+  '@effect/tsgo-darwin-x64@0.74.4':
     optional: true
 
-  '@effect/tsgo-linux-arm64@0.68.1':
+  '@effect/tsgo-linux-arm64@0.74.4':
     optional: true
 
-  '@effect/tsgo-linux-arm@0.68.1':
+  '@effect/tsgo-linux-arm@0.74.4':
     optional: true
 
-  '@effect/tsgo-linux-x64@0.68.1':
+  '@effect/tsgo-linux-x64@0.74.4':
     optional: true
 
-  '@effect/tsgo-win32-arm64@0.68.1':
+  '@effect/tsgo-win32-arm64@0.74.4':
     optional: true
 
-  '@effect/tsgo-win32-x64@0.68.1': {}
+  '@effect/tsgo-win32-x64@0.74.4': {}
 
-  '@effect/tsgo@0.68.1':
+  '@effect/tsgo@0.74.4':
     optionalDependencies:
-      '@effect/tsgo-darwin-arm64': 0.68.1
-      '@effect/tsgo-darwin-x64': 0.68.1
-      '@effect/tsgo-linux-arm': 0.68.1
-      '@effect/tsgo-linux-arm64': 0.68.1
-      '@effect/tsgo-linux-x64': 0.68.1
-      '@effect/tsgo-win32-arm64': 0.68.1
-      '@effect/tsgo-win32-x64': 0.68.1
+      '@effect/tsgo-darwin-arm64': 0.74.4
+      '@effect/tsgo-darwin-x64': 0.74.4
+      '@effect/tsgo-linux-arm': 0.74.4
+      '@effect/tsgo-linux-arm64': 0.74.4
+      '@effect/tsgo-linux-x64': 0.74.4
+      '@effect/tsgo-win32-arm64': 0.74.4
+      '@effect/tsgo-win32-x64': 0.74.4
 
   '@electron-forge/cli@7.11.2(encoding@0.1.13)(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.28)(supports-color@8.1.1)':
     dependencies:
@@ -9180,7 +9192,7 @@ snapshots:
 
   ee-first@1.1.1: {}
 
-  effect@4.1.4: {}
+  effect@4.2.0: {}
 
   electron-to-chromium@1.5.428: {}
 
@@ -11370,7 +11382,7 @@ snapshots:
 
   undici@7.29.1: {}
 
-  undici@8.12.4: {}
+  undici@8.14.0: {}
 
   unicorn-magic@0.3.0: {}
 
@@ -11582,6 +11594,8 @@ snapshots:
   ws@8.21.3: {}
 
   ws@8.22.1: {}
+
+  ws@8.23.1: {}
 
   wsl-utils@1.0.0:
     dependencies:
