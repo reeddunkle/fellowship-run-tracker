@@ -94,7 +94,7 @@ function createAppSettingsUpdate(
 }
 
 export function SettingsEditor() {
-  const { getDirectoryPath, save } = useSettingsActions();
+  const { chooseDirectory, save } = useSettingsActions();
   const { error, isSaving } = useSettingsSaveStatus();
   const appSettings = useAppSettings();
 
@@ -129,7 +129,9 @@ export function SettingsEditor() {
                       Fellowship log directory
                     </FieldLabel>
                     <DirectoryInput
-                      getPathForFile={getDirectoryPath}
+                      chooseDirectory={() => {
+                        return chooseDirectory(field.state.value);
+                      }}
                       onPathChange={(directoryPath) => {
                         field.handleChange(directoryPath);
                       }}

@@ -28,9 +28,9 @@ import { FellowshipLogsFightIdSchema } from "@frt/shared/fellowship-logs/fellows
 import { FellowshipLogsReportCodeSchema } from "@frt/shared/fellowship-logs/fellowship-logs-report-code-schema.ts";
 
 const RUN = {
-  fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(15),
+  fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(11),
   reportCode: Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-    "XdfFZzgHBJNr6m3v",
+    "wFLN9zGBX7mkCRbJ",
   ),
 };
 
@@ -60,7 +60,7 @@ const NON_USER_POINTS_RESPONSE = {
         fights: [
           {
             difficultyLevel: 10,
-            encounterID: 100006,
+            encounterID: 200_008,
             endTime: 2000,
             id: RUN.fightId,
             inProgress: false,

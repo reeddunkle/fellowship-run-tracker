@@ -53,12 +53,12 @@ describe("API services layer", () => {
         const fellowshipLogs = yield* FellowshipLogs;
 
         const fightId = yield* Schema.decodeEffect(FellowshipLogsFightIdSchema)(
-          15,
+          11,
         );
 
         const reportCode = yield* Schema.decodeEffect(
           FellowshipLogsReportCodeSchema,
-        )("XdfFZzgHBJNr6m3v");
+        )("wFLN9zGBX7mkCRbJ");
 
         const { job } = yield* backgroundJobQueue.offer({
           _tag: "ImportFellowshipLogsDungeonRun",

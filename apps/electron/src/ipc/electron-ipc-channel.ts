@@ -1,6 +1,6 @@
 export const ELECTRON_IPC_CHANNEL = {
   APP_STATE_RPC: "app-state:rpc",
-  FILE_GET_DIRECTORY_PATH: "file:get-directory-path",
+  FILE_CHOOSE_DIRECTORY: "file:choose-directory",
   LOG_WRITE: "log:write",
   LOGS_OPEN_FOLDER: "logs:open-folder",
   RESIZE_WINDOW_TO_CONTENT: "window:resize-to-content",

@@ -23,9 +23,9 @@ const OTHER_CONNECTION_GENERATION = Schema.decodeSync(
   FellowshipLogsConnectionGenerationSchema,
 )("00000000-0000-4000-8000-000000000002");
 const REPORT_CODE = Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-  "XdfFZzgHBJNr6m3v",
+  "wFLN9zGBX7mkCRbJ",
 );
-const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(15);
+const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(11);
 const WORKFLOW_ID = Schema.decodeSync(FellowshipLogsLookupWorkflowIdSchema)(
   "00000000-0000-4000-8000-000000000003",
 );

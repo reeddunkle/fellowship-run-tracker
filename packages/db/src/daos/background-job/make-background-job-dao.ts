@@ -84,15 +84,15 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     "BackgroundJobDAO.getById",
   )(function* ({ id }) {
     const rows = yield* sql`
-        SELECT
-          ${columns}
-        FROM
-          background_job
-        WHERE
-          id = ${id}
-        LIMIT
-          1
-      `;
+      SELECT
+        ${columns}
+      FROM
+        background_job
+      WHERE
+        id = ${id}
+      LIMIT
+        1
+    `;
 
     const jobs = yield* decodeBackgroundJobRows(rows);
 
@@ -109,17 +109,17 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     readonly queue: string;
   }) {
     const rows = yield* sql`
-        SELECT
-          ${columns}
-        FROM
-          background_job
-        WHERE
-          queue = ${queue}
-          AND idempotency_key = ${idempotencyKey}
-          AND status IN ('QUEUED', 'WAITING', 'RUNNING')
-        LIMIT
-          1
-      `;
+      SELECT
+        ${columns}
+      FROM
+        background_job
+      WHERE
+        queue = ${queue}
+        AND idempotency_key = ${idempotencyKey}
+        AND status IN ('QUEUED', 'WAITING', 'RUNNING')
+      LIMIT
+        1
+    `;
 
     const jobs = yield* decodeBackgroundJobRows(rows);
 
@@ -159,52 +159,52 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     // [KEEP] The partial unique index on (queue, idempotency_key) makes this a
     // no-op when an equivalent job is already queued or running.
     const rows = yield* sql`
-        INSERT INTO
-          background_job (
-            id,
-            queue,
-            kind,
-            payload,
-            status,
-            idempotency_key,
-            waiting_kind,
-            waiting_reason,
-            available_at,
-            attempts,
-            error,
-            result,
-            started_at,
-            finished_at,
-            traceparent,
-            binding_key,
-            created_at,
-            updated_at
-          )
-        VALUES
-          (
-            ${encoded.id},
-            ${encoded.queue},
-            ${encoded.kind},
-            ${encoded.payload},
-            ${encoded.status},
-            ${encoded.idempotencyKey},
-            ${encoded.waitingKind},
-            ${encoded.waitingReason},
-            ${encoded.availableAt},
-            ${encoded.attempts},
-            ${encoded.error},
-            ${encoded.result},
-            ${encoded.startedAt},
-            ${encoded.finishedAt},
-            ${encoded.traceparent},
-            ${encoded.bindingKey},
-            ${encoded.createdAt},
-            ${encoded.updatedAt}
-          )
-        ON CONFLICT DO NOTHING
-        RETURNING
-          ${columns}
-      `;
+      INSERT INTO
+        background_job (
+          id,
+          queue,
+          kind,
+          payload,
+          status,
+          idempotency_key,
+          waiting_kind,
+          waiting_reason,
+          available_at,
+          attempts,
+          error,
+          result,
+          started_at,
+          finished_at,
+          traceparent,
+          binding_key,
+          created_at,
+          updated_at
+        )
+      VALUES
+        (
+          ${encoded.id},
+          ${encoded.queue},
+          ${encoded.kind},
+          ${encoded.payload},
+          ${encoded.status},
+          ${encoded.idempotencyKey},
+          ${encoded.waitingKind},
+          ${encoded.waitingReason},
+          ${encoded.availableAt},
+          ${encoded.attempts},
+          ${encoded.error},
+          ${encoded.result},
+          ${encoded.startedAt},
+          ${encoded.finishedAt},
+          ${encoded.traceparent},
+          ${encoded.bindingKey},
+          ${encoded.createdAt},
+          ${encoded.updatedAt}
+        )
+      ON CONFLICT DO NOTHING
+      RETURNING
+        ${columns}
+    `;
 
     const inserted = (yield* decodeBackgroundJobRows(rows))[0];
 
@@ -232,58 +232,58 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     const now = yield* encodeNow;
 
     const rows = yield* sql`
-        UPDATE background_job
-        SET
-          status = 'RUNNING',
-          attempts = attempts + 1,
-          waiting_kind = NULL,
-          waiting_reason = NULL,
-          available_at = NULL,
-          error = NULL,
-          started_at = ${now},
-          updated_at = ${now}
-        WHERE
-          id = (
-            SELECT
-              id
-            FROM
-              background_job
-            WHERE
-              queue = ${queue}
-              AND (
-                status = 'QUEUED'
-                OR (
-                  status = 'WAITING'
-                  AND available_at <= ${now}
-                )
+      UPDATE background_job
+      SET
+        status = 'RUNNING',
+        attempts = attempts + 1,
+        waiting_kind = NULL,
+        waiting_reason = NULL,
+        available_at = NULL,
+        error = NULL,
+        started_at = ${now},
+        updated_at = ${now}
+      WHERE
+        id = (
+          SELECT
+            id
+          FROM
+            background_job
+          WHERE
+            queue = ${queue}
+            AND (
+              status = 'QUEUED'
+              OR (
+                status = 'WAITING'
+                AND available_at <= ${now}
               )
-            ORDER BY
-              status = 'WAITING' DESC,
-              created_at,
-              rowid
-            LIMIT
-              1
-          )
-          AND (
-            ${holdWhileWaiting ? 1 : 0} = 0
-            OR NOT EXISTS (
-              SELECT
-                1
-              FROM
-                background_job AS waiting
-              WHERE
-                waiting.queue = ${queue}
-                AND waiting.status = 'WAITING'
-                AND waiting.waiting_kind <> 'HOLD'
-                AND (
-                  waiting.available_at IS NULL
-                  OR waiting.available_at > ${now}
-                )
             )
+          ORDER BY
+            status = 'WAITING' DESC,
+            created_at,
+            rowid
+          LIMIT
+            1
+        )
+        AND (
+          ${holdWhileWaiting ? 1 : 0} = 0
+          OR NOT EXISTS (
+            SELECT
+              1
+            FROM
+              background_job AS waiting
+            WHERE
+              waiting.queue = ${queue}
+              AND waiting.status = 'WAITING'
+              AND waiting.waiting_kind <> 'HOLD'
+              AND (
+                waiting.available_at IS NULL
+                OR waiting.available_at > ${now}
+              )
           )
-        RETURNING
-          ${columns}
-      `;
+        )
+      RETURNING
+        ${columns}
+    `;
 
     const jobs = yield* decodeBackgroundJobRows(rows);
 
@@ -302,22 +302,22 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     )(reason);
 
     const rows = yield* sql`
-        UPDATE background_job
-        SET
-          status = 'WAITING',
-          waiting_kind = ${getBackgroundJobWaitingKind(waitingReason)},
-          waiting_reason = ${waitingReason},
-          available_at = ${encodedAvailableAt},
-          attempts = MAX(attempts - 1, 0),
-          error = ${encodedReason},
-          started_at = NULL,
-          updated_at = ${now}
-        WHERE
-          id = ${id}
-          AND status = 'RUNNING'
-        RETURNING
-          id
-      `;
+      UPDATE background_job
+      SET
+        status = 'WAITING',
+        waiting_kind = ${getBackgroundJobWaitingKind(waitingReason)},
+        waiting_reason = ${waitingReason},
+        available_at = ${encodedAvailableAt},
+        attempts = MAX(attempts - 1, 0),
+        error = ${encodedReason},
+        started_at = NULL,
+        updated_at = ${now}
+      WHERE
+        id = ${id}
+        AND status = 'RUNNING'
+      RETURNING
+        id
+    `;
 
     if (rows[0] === undefined) {
       return yield* makeJobNotFoundError(id);
@@ -329,27 +329,27 @@ export const makeBackgroundJobDAO = E.gen(function* () {
   )(function* ({ holdWhileWaiting, queue }) {
     const rows = holdWhileWaiting
       ? yield* sql`
-            SELECT
-              CASE
-                WHEN COUNT(*) > COUNT(available_at) THEN NULL
-                ELSE MAX(available_at)
-              END AS available_at
-            FROM
-              background_job
-            WHERE
-              queue = ${queue}
-              AND status = 'WAITING'
-              AND waiting_kind <> 'HOLD'
-          `
+          SELECT
+            CASE
+              WHEN COUNT(*) > COUNT(available_at) THEN NULL
+              ELSE MAX(available_at)
+            END AS available_at
+          FROM
+            background_job
+          WHERE
+            queue = ${queue}
+            AND status = 'WAITING'
+            AND waiting_kind <> 'HOLD'
+        `
       : yield* sql`
-            SELECT
-              MIN(available_at) AS available_at
-            FROM
-              background_job
-            WHERE
-              queue = ${queue}
-              AND status = 'WAITING'
-          `;
+          SELECT
+            MIN(available_at) AS available_at
+          FROM
+            background_job
+          WHERE
+            queue = ${queue}
+            AND status = 'WAITING'
+        `;
 
     const [row] = yield* Schema.decodeUnknownEffect(
       Schema.Array(NextAvailableAtRowSchema),
@@ -365,19 +365,19 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     const encodedResult = yield* Schema.encodeEffect(JsonFromString)(result);
 
     const rows = yield* sql`
-        UPDATE background_job
-        SET
-          status = 'SUCCEEDED',
-          result = ${encodedResult},
-          error = NULL,
-          finished_at = ${now},
-          updated_at = ${now}
-        WHERE
-          id = ${id}
-          AND status = 'RUNNING'
-        RETURNING
-          id
-      `;
+      UPDATE background_job
+      SET
+        status = 'SUCCEEDED',
+        result = ${encodedResult},
+        error = NULL,
+        finished_at = ${now},
+        updated_at = ${now}
+      WHERE
+        id = ${id}
+        AND status = 'RUNNING'
+      RETURNING
+        id
+    `;
 
     if (rows[0] === undefined) {
       return yield* makeJobNotFoundError(id);
@@ -393,18 +393,18 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     )(error);
 
     const rows = yield* sql`
-        UPDATE background_job
-        SET
-          status = 'FAILED',
-          error = ${encodedError},
-          finished_at = ${now},
-          updated_at = ${now}
-        WHERE
-          id = ${id}
-          AND status = 'RUNNING'
-        RETURNING
-          id
-      `;
+      UPDATE background_job
+      SET
+        status = 'FAILED',
+        error = ${encodedError},
+        finished_at = ${now},
+        updated_at = ${now}
+      WHERE
+        id = ${id}
+        AND status = 'RUNNING'
+      RETURNING
+        id
+    `;
 
     if (rows[0] === undefined) {
       return yield* makeJobNotFoundError(id);
@@ -465,21 +465,21 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     const now = yield* encodeNow;
 
     const rows = yield* sql`
-        UPDATE background_job
-        SET
-          waiting_kind = ${getBackgroundJobWaitingKind(toWaitingReason)},
-          waiting_reason = ${toWaitingReason},
-          available_at = NULL,
-          updated_at = ${now}
-        WHERE
-          queue = ${queue}
-          AND status = 'WAITING'
-          AND waiting_reason IN ${sql.in(fromWaitingReasons)}
-          AND binding_key IS NOT NULL
-          AND binding_key IS NOT ${unlessBindingKey}
-        RETURNING
-          id
-      `;
+      UPDATE background_job
+      SET
+        waiting_kind = ${getBackgroundJobWaitingKind(toWaitingReason)},
+        waiting_reason = ${toWaitingReason},
+        available_at = NULL,
+        updated_at = ${now}
+      WHERE
+        queue = ${queue}
+        AND status = 'WAITING'
+        AND waiting_reason IN ${sql.in(fromWaitingReasons)}
+        AND binding_key IS NOT NULL
+        AND binding_key IS NOT ${unlessBindingKey}
+      RETURNING
+        id
+    `;
 
     return rows.length;
   }, E.mapError(mapBackgroundJobDAOError));
@@ -490,22 +490,22 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     const now = yield* encodeNow;
 
     const rows = yield* sql`
-        UPDATE background_job
-        SET
-          status = 'QUEUED',
-          waiting_kind = NULL,
-          waiting_reason = NULL,
-          available_at = NULL,
-          error = NULL,
-          binding_key = ${bindingKey},
-          updated_at = ${now}
-        WHERE
-          id = ${id}
-          AND status = 'WAITING'
-          AND waiting_reason IN ${sql.in(waitingReasons)}
-        RETURNING
-          ${columns}
-      `;
+      UPDATE background_job
+      SET
+        status = 'QUEUED',
+        waiting_kind = NULL,
+        waiting_reason = NULL,
+        available_at = NULL,
+        error = NULL,
+        binding_key = ${bindingKey},
+        updated_at = ${now}
+      WHERE
+        id = ${id}
+        AND status = 'WAITING'
+        AND waiting_reason IN ${sql.in(waitingReasons)}
+      RETURNING
+        ${columns}
+    `;
 
     const job = (yield* decodeBackgroundJobRows(rows))[0];
 
@@ -562,13 +562,13 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     "BackgroundJobDAO.delete",
   )(function* ({ id, statuses }) {
     const rows = yield* sql`
-        DELETE FROM background_job
-        WHERE
-          id = ${id}
-          AND status IN ${sql.in(statuses)}
-        RETURNING
-          id
-      `;
+      DELETE FROM background_job
+      WHERE
+        id = ${id}
+        AND status IN ${sql.in(statuses)}
+      RETURNING
+        id
+    `;
 
     if (rows[0] === undefined) {
       return yield* makeJobNotFoundError(id);
@@ -644,28 +644,28 @@ export const makeBackgroundJobDAO = E.gen(function* () {
     yield* sql.withTransaction(
       E.gen(function* () {
         yield* sql`
-            UPDATE background_job
-            SET
-              status = 'FAILED',
-              error = ${encodedExhaustedError},
-              finished_at = ${now},
-              updated_at = ${now}
-            WHERE
-              queue = ${queue}
-              AND status = 'RUNNING'
-              AND attempts >= ${maxAttempts}
-          `;
+          UPDATE background_job
+          SET
+            status = 'FAILED',
+            error = ${encodedExhaustedError},
+            finished_at = ${now},
+            updated_at = ${now}
+          WHERE
+            queue = ${queue}
+            AND status = 'RUNNING'
+            AND attempts >= ${maxAttempts}
+        `;
 
         yield* sql`
-            UPDATE background_job
-            SET
-              status = 'QUEUED',
-              started_at = NULL,
-              updated_at = ${now}
-            WHERE
-              queue = ${queue}
-              AND status = 'RUNNING'
-          `;
+          UPDATE background_job
+          SET
+            status = 'QUEUED',
+            started_at = NULL,
+            updated_at = ${now}
+          WHERE
+            queue = ${queue}
+            AND status = 'RUNNING'
+        `;
       }),
     );
   }, E.mapError(mapBackgroundJobDAOError));

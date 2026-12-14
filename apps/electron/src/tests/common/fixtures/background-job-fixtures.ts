@@ -19,12 +19,12 @@ export function makeImportJob(
     id: Schema.decodeSync(BackgroundJobIdSchema)(id),
     kind: "ImportFellowshipLogsDungeonRun",
     payload: {
-      dungeonId: "100006",
-      dungeonLevel: 12,
-      fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(15),
+      dungeonId: "8",
+      dungeonLevel: 32,
+      fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(11),
       isOwnRun: true,
       reportCode: Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-        "XdfFZzgHBJNr6m3v",
+        "wFLN9zGBX7mkCRbJ",
       ),
     },
     progress: null,

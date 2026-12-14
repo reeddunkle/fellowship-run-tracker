@@ -81,23 +81,23 @@ export const makeUnitDAO = E.gen(function* () {
 
   const getAll: UnitDAOShape["getAll"] = E.fn("UnitDAO.getAll")(function* () {
     const rows = yield* sql`
-        SELECT
-          unit.created_at AS createdAt,
-          unit.id,
-          unit.group_key AS groupKey,
-          unit.name,
-          unit.status,
-          unit.updated_at AS updatedAt,
-          unit.variant,
-          dungeon_unit.dungeon_id AS dungeonId
-        FROM
-          unit
-          LEFT JOIN dungeon_unit ON dungeon_unit.unit_id = unit.id
-        WHERE
-          unit.status = 'ACTIVE'
-        ORDER BY
-          unit.name
-      `;
+      SELECT
+        unit.created_at AS createdAt,
+        unit.id,
+        unit.group_key AS groupKey,
+        unit.name,
+        unit.status,
+        unit.updated_at AS updatedAt,
+        unit.variant,
+        dungeon_unit.dungeon_id AS dungeonId
+      FROM
+        unit
+        LEFT JOIN dungeon_unit ON dungeon_unit.unit_id = unit.id
+      WHERE
+        unit.status = 'ACTIVE'
+      ORDER BY
+        unit.name
+    `;
 
     const unitRows = yield* decodeUnitRows(rows);
 
@@ -108,22 +108,22 @@ export const makeUnitDAO = E.gen(function* () {
     id,
   }) {
     const rows = yield* sql`
-        SELECT
-          unit.created_at AS createdAt,
-          unit.id,
-          unit.group_key AS groupKey,
-          unit.name,
-          unit.status,
-          unit.updated_at AS updatedAt,
-          unit.variant,
-          dungeon_unit.dungeon_id AS dungeonId
-        FROM
-          unit
-          LEFT JOIN dungeon_unit ON dungeon_unit.unit_id = unit.id
-        WHERE
-          unit.id = ${id}
-          AND unit.status = 'ACTIVE'
-      `;
+      SELECT
+        unit.created_at AS createdAt,
+        unit.id,
+        unit.group_key AS groupKey,
+        unit.name,
+        unit.status,
+        unit.updated_at AS updatedAt,
+        unit.variant,
+        dungeon_unit.dungeon_id AS dungeonId
+      FROM
+        unit
+        LEFT JOIN dungeon_unit ON dungeon_unit.unit_id = unit.id
+      WHERE
+        unit.id = ${id}
+        AND unit.status = 'ACTIVE'
+    `;
 
     const unitRows = yield* decodeUnitRows(rows);
     const unit = createUnitModels(unitRows)[0];

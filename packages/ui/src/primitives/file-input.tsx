@@ -1,8 +1,7 @@
 import * as E from "effect/Effect";
 import type * as React from "react";
-import { useRef } from "react";
 
-import { Input } from "@frt/ui/primitives/input.tsx";
+import { type Input } from "@frt/ui/primitives/input.tsx";
 import { cn } from "@frt/ui/styles/class-names.ts";
 import {
   controlFrameStyles,
@@ -14,45 +13,27 @@ type DirectoryInputProps = Omit<
   React.ComponentProps<typeof Input>,
   "disabled" | "onChange" | "readOnly" | "type"
 > & {
-  readonly getPathForFile: (file: File) => Promise<string>;
+  readonly chooseDirectory: () => Promise<string | null>;
   readonly onPathChange?: (path: string) => void;
 };
 
 export function DirectoryInput({
+  chooseDirectory,
   className,
-  getPathForFile,
   onPathChange,
   value,
   ...props
 }: DirectoryInputProps) {
-  const directoryInputRef = useRef<HTMLInputElement>(null);
-
-  const chooseDirectory = () => {
-    directoryInputRef.current?.click();
-  };
-
-  const handleDirectoryChange = (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ): void => {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
-
-    if (file === undefined) {
-      return;
-    }
-
+  const handleChooseDirectory = () => {
     E.gen(function* () {
-      const path = yield* E.promise(() => {
-        return getPathForFile(file);
-      });
+      const path = yield* E.promise(chooseDirectory);
 
-      if (path === "") {
+      if (path === null || path === "") {
         return;
       }
 
       yield* E.sync(() => {
         onPathChange?.(path);
-        input.value = "";
       });
     }).pipe(E.runFork);
   };
@@ -66,7 +47,7 @@ export function DirectoryInput({
           textControlStyles,
           "group grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-stretch overflow-hidden text-left",
         )}
-        onClick={chooseDirectory}
+        onClick={handleChooseDirectory}
         type="button"
       >
         <span className="min-w-0 self-center truncate px-2.5">
@@ -77,13 +58,6 @@ export function DirectoryInput({
         </span>
       </button>
       <input {...props} type="hidden" value={value} />
-      <Input
-        className="hidden"
-        onChange={handleDirectoryChange}
-        ref={directoryInputRef}
-        type="file"
-        webkitdirectory=""
-      />
     </div>
   );
 }

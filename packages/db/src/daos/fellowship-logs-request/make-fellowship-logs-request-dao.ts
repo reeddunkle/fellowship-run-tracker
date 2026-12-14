@@ -73,43 +73,43 @@ export const makeFellowshipLogsRequestDAO = E.gen(function* () {
     "FellowshipLogsRequestDAO.getSummary",
   )(function* () {
     const [row] = yield* sql`
-        WITH
-          operation_cost AS (
-            SELECT
-              operation,
-              AVG(points_spent) AS average_points_spent
-            FROM
-              fellowship_logs_request
-            WHERE
-              source = 'API'
-              AND points_spent IS NOT NULL
-            GROUP BY
-              operation
-          )
-        SELECT
-          COUNT(*) FILTER (
-            WHERE
-              request.source = 'API'
-              AND request.operation != 'RATE_LIMIT_DATA'
-          ) AS api_request_count,
-          COUNT(*) FILTER (
-            WHERE
-              request.source = 'CACHE'
-          ) AS cache_hit_count,
-          COALESCE(
-            SUM(
-              CASE
-                WHEN request.source = 'CACHE' THEN operation_cost.average_points_spent
-              END
-            ),
-            0.0
-          ) AS estimated_points_saved,
-          COALESCE(SUM(request.points_spent), 0) AS points_spent,
-          MIN(request.occurred_at) AS tracking_since
-        FROM
-          fellowship_logs_request AS request
-          LEFT JOIN operation_cost USING (operation)
-      `;
+      WITH
+        operation_cost AS (
+          SELECT
+            operation,
+            AVG(points_spent) AS average_points_spent
+          FROM
+            fellowship_logs_request
+          WHERE
+            source = 'API'
+            AND points_spent IS NOT NULL
+          GROUP BY
+            operation
+        )
+      SELECT
+        COUNT(*) FILTER (
+          WHERE
+            request.source = 'API'
+            AND request.operation != 'RATE_LIMIT_DATA'
+        ) AS api_request_count,
+        COUNT(*) FILTER (
+          WHERE
+            request.source = 'CACHE'
+        ) AS cache_hit_count,
+        COALESCE(
+          SUM(
+            CASE
+              WHEN request.source = 'CACHE' THEN operation_cost.average_points_spent
+            END
+          ),
+          0.0
+        ) AS estimated_points_saved,
+        COALESCE(SUM(request.points_spent), 0) AS points_spent,
+        MIN(request.occurred_at) AS tracking_since
+      FROM
+        fellowship_logs_request AS request
+        LEFT JOIN operation_cost USING (operation)
+    `;
 
     return yield* Schema.decodeUnknownEffect(
       FellowshipLogsRequestSummaryRowSchema,

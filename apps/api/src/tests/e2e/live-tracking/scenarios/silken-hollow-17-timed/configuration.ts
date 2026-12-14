@@ -4,55 +4,43 @@ import { ConfigurationLabelSchema } from "@frt/shared/configuration/configuratio
 import { type FellowshipMilestoneConfiguration } from "@frt/shared/fellowship/configurations/configuration-types.ts";
 
 export const label = Schema.decodeSync(ConfigurationLabelSchema)(
-  "Godfall Quarry Route",
+  "Silken Hollow Route",
 );
 
 export const configuration = {
-  dungeonId: "25",
-  dungeonLevel: 64,
+  dungeonId: "24",
+  dungeonLevel: 17,
   milestones: [
     {
       comparisonTime: null,
-      label: "Task Masters",
-      requirements: [
-        {
-          requiredCount: 3,
-          startOccurrence: 1,
-          type: "UNIT_DEATH",
-          unitTypeId: "243",
-        },
-      ],
-    },
-    {
-      comparisonTime: null,
-      label: "Ghorn the Avalanche",
+      label: "Bully Basher",
       requirements: [
         {
           requiredCount: 1,
           startOccurrence: 1,
           type: "UNIT_DEATH",
-          unitTypeId: "280",
+          unitTypeId: "132",
         },
       ],
     },
     {
       comparisonTime: null,
-      label: "Arcane Warden",
+      label: "Speakers of Vexira",
       requirements: [
         {
-          requiredCount: 1,
+          requiredCount: 6,
           startOccurrence: 1,
           type: "UNIT_DEATH",
-          unitTypeId: "248",
+          unitTypeId: "266",
         },
       ],
     },
     {
       comparisonTime: null,
-      label: "Titan pull",
+      label: "Vexira pull",
       requirements: [
         {
-          encounterId: "34",
+          encounterId: "33",
           requiredCount: 1,
           startOccurrence: 1,
           type: "ENCOUNTER_START",
@@ -61,13 +49,25 @@ export const configuration = {
     },
     {
       comparisonTime: null,
-      label: "Titan kill",
+      label: "Vexira kill",
       requirements: [
         {
-          encounterId: "34",
+          encounterId: "33",
           requiredCount: 1,
           startOccurrence: 1,
           type: "ENCOUNTER_END",
+        },
+      ],
+    },
+    {
+      comparisonTime: null,
+      label: "Carrion Horror",
+      requirements: [
+        {
+          requiredCount: 1,
+          startOccurrence: 1,
+          type: "UNIT_DEATH",
+          unitTypeId: "268",
         },
       ],
     },

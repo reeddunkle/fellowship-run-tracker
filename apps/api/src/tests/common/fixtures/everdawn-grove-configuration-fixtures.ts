@@ -2,7 +2,7 @@ import { type FellowshipMilestoneConfiguration } from "@frt/shared/fellowship/co
 
 export const EVERDAWN_GROVE_64_CONFIGURATION = {
   dungeonId: "11",
-  dungeonLevel: 64,
+  dungeonLevel: 84,
   milestones: [
     {
       comparisonTime: null,

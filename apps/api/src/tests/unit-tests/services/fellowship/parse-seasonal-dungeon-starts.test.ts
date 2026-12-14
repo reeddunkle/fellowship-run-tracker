@@ -48,17 +48,47 @@ describe("seasonal dungeon start parsing", () => {
     ]);
   });
 
-  test("preserves the legacy Eternal level offset", async () => {
+  test("decodes a season 3.2 Eternal start without a level offset", async () => {
     const event = await runTest(
       parseFellowshipLogLine(
-        '2026-08-19T22:35:02.873-04:00|DUNGEON_START|"Everdawn Grove"|11|84|[4,6,14,19]|0|2026-08-19T22:35:03.581-04:00|',
+        '2026-12-13T21:31:10.757-05:00|DUNGEON_START|"Empyrean Sands"|6|16|[12,22,4,6]|5|2026-12-13T21:31:08.839-05:00|',
       ),
     );
 
     expect(event).toMatchObject({
+      absoluteDungeonLevel: 16,
       adventureDifficulty: undefined,
       dungeonCategory: "ETERNAL",
-      dungeonLevel: 64,
+      dungeonLevel: 16,
+    });
+  });
+
+  test("decodes a season 3.2 Eternal end without a level offset", async () => {
+    const event = await runTest(
+      parseFellowshipLogLine(
+        '2026-12-13T21:39:30.768-05:00|DUNGEON_END|"Empyrean Sands"|6|16|[12,22,4,6]|1|495030|378.074158|1|5|1',
+      ),
+    );
+
+    expect(event).toMatchObject({
+      absoluteDungeonLevel: 16,
+      adventureDifficulty: undefined,
+      dungeonCategory: "ETERNAL",
+      dungeonLevel: 16,
+    });
+  });
+
+  test("decodes a season 3.2 Adventure end", async () => {
+    const event = await runTest(
+      parseFellowshipLogLine(
+        '2026-12-10T15:13:35.423-05:00|DUNGEON_END|"Sailor\'s Abyss"|15|1|[23,29]|1|415224|140.000000|1|2|0',
+      ),
+    );
+
+    expect(event).toMatchObject({
+      adventureDifficulty: "EASY",
+      dungeonCategory: "ADVENTURE",
+      dungeonLevel: 1,
     });
   });
 });

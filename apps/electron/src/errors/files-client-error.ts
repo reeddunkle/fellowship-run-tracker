@@ -1,7 +1,7 @@
 import * as Data from "effect/Data";
 
 const FILES_CLIENT_OPERATION_DESCRIPTIONS = {
-  GetDirectoryPath: "choose a directory",
+  ChooseDirectory: "choose a directory",
 } as const;
 
 export class FilesClientError extends Data.TaggedError("FilesClientError")<{

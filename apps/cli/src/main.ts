@@ -10,6 +10,7 @@ import { captureFellowshipLogsReportCommand } from "@frt/cli/commands/capture-fe
 import { filterLogCommand } from "@frt/cli/commands/filter-log-command.ts";
 import { generateLSSCommand } from "@frt/cli/commands/generate-lss-command.ts";
 import { generateUnitCatalogCommand } from "@frt/cli/commands/generate-unit-catalog-command.ts";
+import { inspectFellowshipLogsFixtureCommand } from "@frt/cli/commands/inspect-fellowship-logs-fixture-command.ts";
 import { probeFellowshipLogsEncountersCommand } from "@frt/cli/commands/probe-fellowship-logs-encounters-command.ts";
 import { probeFellowshipLogsOAuthCommand } from "@frt/cli/commands/probe-fellowship-logs-oauth-command.ts";
 import { replayLogCommand } from "@frt/cli/commands/replay-log-command.ts";
@@ -17,6 +18,7 @@ import { serveCommand } from "@frt/cli/commands/serve-command.ts";
 import { setupDatabaseCommand } from "@frt/cli/commands/setup-database-command.ts";
 import { splitLogCommand } from "@frt/cli/commands/split-log-command.ts";
 import { validateFellowshipLogsEventCostsCommand } from "@frt/cli/commands/validate-fellowship-logs-event-costs-command.ts";
+import { verifyFellowshipLogsReportCommand } from "@frt/cli/commands/verify-fellowship-logs-report-command.ts";
 
 import packageJson from "../package.json" with { type: "json" };
 
@@ -31,6 +33,7 @@ const cli = Command.make("fellowship-run-tracker").pipe(
     filterLogCommand,
     generateLSSCommand,
     generateUnitCatalogCommand,
+    inspectFellowshipLogsFixtureCommand,
     probeFellowshipLogsEncountersCommand,
     probeFellowshipLogsOAuthCommand,
     replayLogCommand,
@@ -38,6 +41,7 @@ const cli = Command.make("fellowship-run-tracker").pipe(
     setupDatabaseCommand,
     splitLogCommand,
     validateFellowshipLogsEventCostsCommand,
+    verifyFellowshipLogsReportCommand,
   ]),
 );
 

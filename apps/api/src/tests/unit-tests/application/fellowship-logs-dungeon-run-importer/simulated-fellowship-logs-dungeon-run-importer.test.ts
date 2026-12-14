@@ -80,7 +80,7 @@ describe("simulated import report codes", () => {
 
   test("don't match real report codes", async () => {
     const parsed = await runTest(
-      parseSimulatedImportReportCode(toReportCode("XdfFZzgHBJNr6m3v")),
+      parseSimulatedImportReportCode(toReportCode("wFLN9zGBX7mkCRbJ")),
     );
 
     expect(Option.isNone(parsed)).toBe(true);
@@ -94,7 +94,7 @@ describe("makeSimulatedFellowshipLogsDungeonRunImporter", () => {
       makeSimulatedFellowshipLogsDungeonRunImporter(realImporter);
 
     const { result } = await runTest(
-      runImport(importer, toReportCode("XdfFZzgHBJNr6m3v")).pipe(
+      runImport(importer, toReportCode("wFLN9zGBX7mkCRbJ")).pipe(
         E.provide(TestClock.layer()),
       ),
     );

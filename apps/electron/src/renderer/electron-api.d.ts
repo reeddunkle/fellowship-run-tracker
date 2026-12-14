@@ -8,7 +8,9 @@ declare global {
         readonly request: (request: AppStateRpcRequest) => Promise<unknown>;
       };
       readonly files: {
-        readonly getDirectoryPath: (file: File) => Promise<string>;
+        readonly chooseDirectory: (options: {
+          readonly defaultPath: string;
+        }) => Promise<string | null>;
       };
       readonly log: (entry: RendererLogEntry) => void;
       readonly logs: {

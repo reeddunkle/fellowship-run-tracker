@@ -69,21 +69,21 @@ export const makeDungeonRunObservationDAO = E.gen(function* () {
       dungeonRunId,
     }) {
       const rows = yield* sql`
-          SELECT
-            id,
-            dungeon_run_id,
-            type,
-            target_id,
-            observed_at,
-            created_at
-          FROM
-            dungeon_run_observation
-          WHERE
-            dungeon_run_id = ${dungeonRunId}
-          ORDER BY
-            observed_at,
-            id
-        `;
+        SELECT
+          id,
+          dungeon_run_id,
+          type,
+          target_id,
+          observed_at,
+          created_at
+        FROM
+          dungeon_run_observation
+        WHERE
+          dungeon_run_id = ${dungeonRunId}
+        ORDER BY
+          observed_at,
+          id
+      `;
 
       return yield* decodeDungeonRunObservationRows(rows);
     }, E.mapError(mapDungeonRunObservationDAOError));
@@ -94,49 +94,49 @@ export const makeDungeonRunObservationDAO = E.gen(function* () {
       dungeonLevel,
     }) {
       const rows = yield* sql`
-          WITH
-            observations AS (
-              SELECT
-                dungeon_run_observation.id,
-                dungeon_run_observation.dungeon_run_id,
-                dungeon_run_observation.type,
-                dungeon_run_observation.target_id,
-                dungeon_run_observation.observed_at,
-                dungeon_run.started_at,
-                dungeon_run.is_own_run,
-                ROW_NUMBER() OVER (
-                  PARTITION BY
-                    dungeon_run_observation.dungeon_run_id,
-                    dungeon_run_observation.type,
-                    dungeon_run_observation.target_id
-                  ORDER BY
-                    dungeon_run_observation.observed_at,
-                    dungeon_run_observation.id
-                ) AS occurrence
-              FROM
-                dungeon_run_observation
-                INNER JOIN dungeon_run ON dungeon_run.id = dungeon_run_observation.dungeon_run_id
-              WHERE
-                dungeon_run.dungeon_id = ${dungeonId}
-                AND dungeon_run.dungeon_level = ${dungeonLevel}
-                AND dungeon_run.started_at IS NOT NULL
-            )
-          SELECT
-            dungeon_run_id,
-            type,
-            target_id,
-            occurrence,
-            is_own_run,
-            observed_at - started_at AS elapsed_milliseconds
-          FROM
-            observations
-          ORDER BY
-            type,
-            target_id,
-            occurrence,
-            is_own_run,
-            elapsed_milliseconds
-        `;
+        WITH
+          observations AS (
+            SELECT
+              dungeon_run_observation.id,
+              dungeon_run_observation.dungeon_run_id,
+              dungeon_run_observation.type,
+              dungeon_run_observation.target_id,
+              dungeon_run_observation.observed_at,
+              dungeon_run.started_at,
+              dungeon_run.is_own_run,
+              ROW_NUMBER() OVER (
+                PARTITION BY
+                  dungeon_run_observation.dungeon_run_id,
+                  dungeon_run_observation.type,
+                  dungeon_run_observation.target_id
+                ORDER BY
+                  dungeon_run_observation.observed_at,
+                  dungeon_run_observation.id
+              ) AS occurrence
+            FROM
+              dungeon_run_observation
+              INNER JOIN dungeon_run ON dungeon_run.id = dungeon_run_observation.dungeon_run_id
+            WHERE
+              dungeon_run.dungeon_id = ${dungeonId}
+              AND dungeon_run.dungeon_level = ${dungeonLevel}
+              AND dungeon_run.started_at IS NOT NULL
+          )
+        SELECT
+          dungeon_run_id,
+          type,
+          target_id,
+          occurrence,
+          is_own_run,
+          observed_at - started_at AS elapsed_milliseconds
+        FROM
+          observations
+        ORDER BY
+          type,
+          target_id,
+          occurrence,
+          is_own_run,
+          elapsed_milliseconds
+      `;
 
       return yield* decodeDungeonRunObservationHistoryRows(rows);
     }, E.mapError(mapDungeonRunObservationDAOError));
@@ -158,29 +158,29 @@ export const makeDungeonRunObservationDAO = E.gen(function* () {
     )(observation).pipe(E.mapError(mapDungeonRunObservationDAOError));
 
     const rows = yield* sql`
-        INSERT INTO
-          dungeon_run_observation (
-            id,
-            dungeon_run_id,
-            type,
-            target_id,
-            observed_at,
-            created_at
-          )
-        SELECT
-          ${insert.id},
-          ${insert.dungeonRunId},
-          ${insert.type},
-          ${insert.targetId},
-          ${insert.observedAt},
-          ${insert.createdAt}
-        FROM
-          dungeon_run
-        WHERE
-          id = ${insert.dungeonRunId}
-        RETURNING
-          id
-      `;
+      INSERT INTO
+        dungeon_run_observation (
+          id,
+          dungeon_run_id,
+          type,
+          target_id,
+          observed_at,
+          created_at
+        )
+      SELECT
+        ${insert.id},
+        ${insert.dungeonRunId},
+        ${insert.type},
+        ${insert.targetId},
+        ${insert.observedAt},
+        ${insert.createdAt}
+      FROM
+        dungeon_run
+      WHERE
+        id = ${insert.dungeonRunId}
+      RETURNING
+        id
+    `;
 
     if (rows[0] !== undefined) {
       return;

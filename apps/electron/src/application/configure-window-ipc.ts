@@ -7,7 +7,7 @@ import { logCause } from "@frt/api/logging/log-cause.ts";
 
 import { ELECTRON_IPC_CHANNEL } from "@/ipc/electron-ipc-channel.ts";
 import { handleAppStateRequest } from "@/ipc/handlers/app-state-handlers.ts";
-import { getFileDirectoryPath } from "@/ipc/handlers/get-file-directory-path.ts";
+import { chooseDirectory } from "@/ipc/handlers/choose-directory.ts";
 import { openLogsFolder } from "@/ipc/handlers/logs-handlers.ts";
 import { makeRendererLogHandler } from "@/ipc/handlers/renderer-log-handler.ts";
 import {
@@ -50,9 +50,9 @@ export function configureWindowIpc<RuntimeError>(
   });
 
   ipcMain.handle(
-    ELECTRON_IPC_CHANNEL.FILE_GET_DIRECTORY_PATH,
-    (_event, input: unknown) => {
-      return runHandler(getFileDirectoryPath(input));
+    ELECTRON_IPC_CHANNEL.FILE_CHOOSE_DIRECTORY,
+    (event, input: unknown) => {
+      return runHandler(chooseDirectory(event.sender, input));
     },
   );
 }

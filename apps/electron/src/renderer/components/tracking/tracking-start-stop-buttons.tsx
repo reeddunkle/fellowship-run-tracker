@@ -5,7 +5,10 @@ import { Spinner } from "@frt/ui/primitives/spinner.tsx";
 
 import { useSelectedConfigurationId } from "@/renderer/stores/configuration/configuration-provider.tsx";
 import { useDungeonRunServerState } from "@/renderer/stores/dungeon-run/dungeon-run-provider.tsx";
-import { isTrackingActive } from "@/renderer/stores/tracking/is-tracking-active.ts";
+import {
+  type ActiveTrackingApiStatus,
+  isTrackingActive,
+} from "@/renderer/stores/tracking/is-tracking-active.ts";
 import {
   useTrackingActionState,
   useTrackingActions,
@@ -15,6 +18,24 @@ import {
 type TrackingStartStopButtonsProps = {
   readonly onStart?: () => void;
 };
+
+function getActiveLabel({
+  isActiveRun,
+  status,
+}: {
+  readonly isActiveRun: boolean;
+  readonly status: ActiveTrackingApiStatus["status"];
+}): string {
+  if (status === "Starting") {
+    return "Starting…";
+  }
+
+  if (status === "WaitingForLogFile") {
+    return "Waiting for log";
+  }
+
+  return isActiveRun ? "Active run" : "Waiting for run";
+}
 
 export function TrackingStartStopButtons({
   onStart,
@@ -26,17 +47,13 @@ export function TrackingStartStopButtons({
   const { trackingStatus } = useTrackingServerState();
   const { isActiveRun } = useDungeonRunServerState();
 
-  const isTracking = trackingStatus?.status === "Tracking";
+  const isActive = isTrackingActive(trackingStatus);
 
   return (
     <>
       <Button
         className="min-w-32"
-        disabled={
-          selectedConfigurationId === null ||
-          isPending ||
-          isTrackingActive(trackingStatus)
-        }
+        disabled={selectedConfigurationId === null || isPending || isActive}
         onClick={() => {
           if (selectedConfigurationId === null) {
             return;
@@ -49,10 +66,10 @@ export function TrackingStartStopButtons({
         type="button"
         variant="success"
       >
-        {isTracking ? (
+        {isActive ? (
           <>
             <Spinner className="size-6" />
-            {isActiveRun ? "Active run" : "Waiting for run"}
+            {getActiveLabel({ isActiveRun, status: trackingStatus.status })}
           </>
         ) : (
           <>
@@ -63,7 +80,7 @@ export function TrackingStartStopButtons({
       </Button>
       <Button
         className="min-w-32"
-        disabled={!isTracking || isPending}
+        disabled={!isActive || isPending}
         onClick={stop}
         size="xl"
         type="button"

@@ -528,6 +528,14 @@ export function findFightOrFail<Fight extends { readonly id: number }>({
     : E.succeed(fight);
 }
 
+const FELLOWSHIP_LOGS_ZONE_ENCOUNTER_ID_STEP = 50_000;
+
+export function getDungeonIdFromFellowshipLogsEncounterId(
+  encounterId: number,
+): string {
+  return String(encounterId % FELLOWSHIP_LOGS_ZONE_ENCOUNTER_ID_STEP);
+}
+
 type DungeonRunMetadataFight = {
   readonly difficultyLevel: number | null;
   readonly encounterID: number;
@@ -579,7 +587,7 @@ export const deriveDungeonRunMetadata = E.fn("deriveDungeonRunMetadata")(
     }
 
     return {
-      dungeonId: String(fight.encounterID),
+      dungeonId: getDungeonIdFromFellowshipLogsEncounterId(fight.encounterID),
       dungeonLevel: fight.difficultyLevel,
       endedAtMilliseconds: report.startTime + fight.endTime,
       isInProgress: fight.inProgress,

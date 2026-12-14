@@ -5,10 +5,7 @@ import { type FellowshipLogsGatewayConvertibleEvent } from "@frt/api/services/fe
 import { type FellowshipLogsGatewayReport } from "@frt/api/services/fellowship-logs-gateway/validation/fellowship-logs-gateway-report-schema.ts";
 import { FELLOWSHIP_EVENT } from "@frt/shared/fellowship/constants/fellowship-event.ts";
 import { type DungeonStartEvent } from "@frt/shared/fellowship/validation/events/dungeon-start.ts";
-import {
-  getDungeonCategoryFromAbsoluteDungeonLevel,
-  getDungeonLevelFromAbsoluteDungeonLevel,
-} from "@frt/shared/fellowship/validation/fellowship-common.ts";
+import { getDungeonClassificationFromLog } from "@frt/shared/fellowship/validation/fellowship-common.ts";
 import { type FellowshipEvent } from "@frt/shared/fellowship/validation/fellowship-event-schema.ts";
 
 type FellowshipLogsGatewayReportActor = NonNullable<
@@ -81,14 +78,13 @@ export function convertFellowshipLogsGatewayEvent({
         const absoluteDungeonLevel = fellowshipLogsDungeonStartEvent.level;
 
         return {
+          ...getDungeonClassificationFromLog({
+            absoluteDungeonLevel,
+            difficultyId: fellowshipLogsDungeonStartEvent.gameMode,
+          }),
           absoluteDungeonLevel,
-          adventureDifficulty: undefined,
           affixIds: fellowshipLogsDungeonStartEvent.affixes.map(String),
-          dungeonCategory:
-            getDungeonCategoryFromAbsoluteDungeonLevel(absoluteDungeonLevel),
           dungeonId: String(fellowshipLogsDungeonStartEvent.encounterID),
-          dungeonLevel:
-            getDungeonLevelFromAbsoluteDungeonLevel(absoluteDungeonLevel),
           dungeonName: fellowshipLogsDungeonStartEvent.name,
           startedAt: timestamp,
           timestamp,

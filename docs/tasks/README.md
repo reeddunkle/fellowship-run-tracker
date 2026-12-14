@@ -52,11 +52,12 @@ Review tasks come before the tasks that existed before the review.
 
 12. [batch-dungeon-run-observation-inserts.md](batch-dungeon-run-observation-inserts.md).
 13. [disconnect-livesplit-when-disabled.md](disconnect-livesplit-when-disabled.md).
+14. [report-unmatched-dungeon-runs.md](report-unmatched-dungeon-runs.md).
 
 ### From the Effect UI plan
 
-14. [migrate-to-schema-tagged-error.md](migrate-to-schema-tagged-error.md).
-15. [review-tsgo-rules.md](review-tsgo-rules.md).
+15. [migrate-to-schema-tagged-error.md](migrate-to-schema-tagged-error.md).
+16. [review-tsgo-rules.md](review-tsgo-rules.md).
 
 ## Dependencies
 

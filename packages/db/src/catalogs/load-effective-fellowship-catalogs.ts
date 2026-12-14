@@ -9,9 +9,17 @@ import { FELLOWSHIP_ENCOUNTER } from "@frt/db/catalogs/encounter/fellowship-enco
 import { FellowshipSeasonalCatalogSchema } from "@frt/db/catalogs/seasonal/fellowship-seasonal-catalog-schema.ts";
 import { loadFellowshipUnitCatalog } from "@frt/db/catalogs/unit/load-fellowship-unit-catalog.ts";
 
-import seasonalCatalogJson from "./seasonal/2026-10-22.json" with {
+import october2026SeasonalCatalogJson from "./seasonal/2026-10-22.json" with {
   type: "json",
 };
+import december2026SeasonalCatalogJson from "./seasonal/2026-12-10.json" with {
+  type: "json",
+};
+
+const SEASONAL_CATALOGS_JSON = [
+  october2026SeasonalCatalogJson,
+  december2026SeasonalCatalogJson,
+];
 
 type CatalogEntry = Readonly<Record<string, unknown>>;
 
@@ -51,28 +59,40 @@ function mergeCatalog<Entry extends CatalogEntry, Patch extends CatalogEntry>({
 }
 
 export const loadEffectiveFellowshipCatalogs = E.gen(function* () {
-  const seasonalCatalog = yield* Schema.decodeUnknownEffect(
-    FellowshipSeasonalCatalogSchema,
-  )(seasonalCatalogJson);
+  const seasonalCatalogs = yield* Schema.decodeUnknownEffect(
+    Schema.Array(FellowshipSeasonalCatalogSchema),
+  )(SEASONAL_CATALOGS_JSON);
   const unitCatalog = yield* loadFellowshipUnitCatalog();
 
   const dungeons = mergeCatalog({
-    additions: seasonalCatalog.dungeons.additions,
+    additions: seasonalCatalogs.flatMap((catalog) => {
+      return catalog.dungeons.additions;
+    }),
     base: Object.values(FELLOWSHIP_DUNGEON),
     getKey: (entry) => entry.dungeonId,
-    patches: seasonalCatalog.dungeons.patches,
+    patches: seasonalCatalogs.flatMap((catalog) => {
+      return catalog.dungeons.patches;
+    }),
   });
   const encounters = mergeCatalog({
-    additions: seasonalCatalog.encounters.additions,
+    additions: seasonalCatalogs.flatMap((catalog) => {
+      return catalog.encounters.additions;
+    }),
     base: Object.values(FELLOWSHIP_ENCOUNTER),
     getKey: (entry) => `${entry.dungeonId}:${entry.encounterId}`,
-    patches: seasonalCatalog.encounters.patches,
+    patches: seasonalCatalogs.flatMap((catalog) => {
+      return catalog.encounters.patches;
+    }),
   });
   const units = mergeCatalog({
-    additions: seasonalCatalog.units.additions,
+    additions: seasonalCatalogs.flatMap((catalog) => {
+      return catalog.units.additions;
+    }),
     base: unitCatalog,
     getKey: (entry) => entry.id,
-    patches: seasonalCatalog.units.patches,
+    patches: seasonalCatalogs.flatMap((catalog) => {
+      return catalog.units.patches;
+    }),
   });
 
   const dungeonIds = new Set(

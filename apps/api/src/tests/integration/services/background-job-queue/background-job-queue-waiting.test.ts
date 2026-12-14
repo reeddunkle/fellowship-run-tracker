@@ -49,10 +49,10 @@ const BackgroundJobRunnerTestLive = BackgroundJobRunner.layerNoDeps.pipe(
 );
 
 const REPORT_CODE = Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-  "XdfFZzgHBJNr6m3v",
+  "wFLN9zGBX7mkCRbJ",
 );
 
-const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(15);
+const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(11);
 
 const OTHER_FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(16);
 

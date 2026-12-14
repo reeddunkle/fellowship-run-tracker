@@ -16,8 +16,8 @@ const FELLOWSHIP_LOGS_USER_API_URL =
   "https://www.fellowshiplogs.com/api/v2/user";
 const USER_ELIGIBLE_LABEL = "User-Eligible Points";
 const POINT_LABEL_PATTERN = /\[([^\]]* Points)\]\s*$/;
-const PROBE_REPORT_CODE = "XdfFZzgHBJNr6m3v";
-const PROBE_FIGHT_ID = 15;
+const PROBE_REPORT_CODE = "wFLN9zGBX7mkCRbJ";
+const PROBE_FIGHT_ID = 11;
 const MIXED_FIELD_CANDIDATES = ["rankings", "playerDetails", "table"];
 
 const TYPE_REF_SELECTION =

@@ -223,15 +223,15 @@ export const makeDungeonRunDAO = E.gen(function* () {
     )(updatedAt).pipe(E.mapError(mapDungeonRunDAOError));
 
     const rows = yield* sql`
-        UPDATE dungeon_run
-        SET
-          ended_at = ${encodedEndedAt},
-          updated_at = ${encodedUpdatedAt}
-        WHERE
-          id = ${dungeonRunId}
-        RETURNING
-          id
-      `;
+      UPDATE dungeon_run
+      SET
+        ended_at = ${encodedEndedAt},
+        updated_at = ${encodedUpdatedAt}
+      WHERE
+        id = ${dungeonRunId}
+      RETURNING
+        id
+    `;
 
     if (rows[0] === undefined) {
       return yield* makeRunNotFoundError(dungeonRunId);

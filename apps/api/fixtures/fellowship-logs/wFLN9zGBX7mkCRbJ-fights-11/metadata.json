@@ -1,0 +1,34 @@
+{
+  "data": {
+    "reportData": {
+      "report": {
+        "endTime": 1797188646477,
+        "fights": [
+          {
+            "difficultyLevel": 32,
+            "encounterID": 200008,
+            "endTime": 10235954,
+            "id": 11,
+            "inProgress": false,
+            "startTime": 9584126
+          }
+        ],
+        "startTime": 1797174812308
+      }
+    },
+    "rateLimitData": {
+      "limitPerHour": 1000,
+      "pointsResetIn": 3599,
+      "pointsSpentThisHour": 1,
+      "currentRequest": {
+        "application": 0,
+        "user": 4,
+        "total": 4
+      },
+      "databaseLimitPerHour": 250,
+      "databasePointsSpentThisHour": 0,
+      "userHasRemainingPoints": null,
+      "userPointsResetIn": null
+    }
+  }
+}

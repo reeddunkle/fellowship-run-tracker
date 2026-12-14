@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer, webUtils } from "electron";
+import { contextBridge, ipcRenderer } from "electron";
 
 import { ELECTRON_IPC_CHANNEL } from "@/ipc/electron-ipc-channel.ts";
 
@@ -9,13 +9,11 @@ contextBridge.exposeInMainWorld("electronAPI", {
     },
   },
   files: {
-    getDirectoryPath: (file: File) => {
-      const filePath = webUtils.getPathForFile(file);
-
-      return ipcRenderer.invoke(ELECTRON_IPC_CHANNEL.FILE_GET_DIRECTORY_PATH, {
-        filePath,
-        relativePath: file.webkitRelativePath,
-      });
+    chooseDirectory: (options: { readonly defaultPath: string }) => {
+      return ipcRenderer.invoke(
+        ELECTRON_IPC_CHANNEL.FILE_CHOOSE_DIRECTORY,
+        options,
+      );
     },
   },
   log: (entry: unknown) => {

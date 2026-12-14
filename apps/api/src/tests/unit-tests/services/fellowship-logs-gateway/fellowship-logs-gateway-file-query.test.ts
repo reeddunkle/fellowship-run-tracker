@@ -61,7 +61,7 @@ function makeMetadataFile() {
           fights: [
             {
               difficultyLevel: 10,
-              encounterID: 100006,
+              encounterID: 200_008,
               endTime: 2000,
               id: FIGHT_ID,
               inProgress: false,

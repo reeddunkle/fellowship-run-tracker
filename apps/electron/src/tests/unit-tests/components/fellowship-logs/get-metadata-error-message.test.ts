@@ -29,9 +29,9 @@ describe("getMetadataErrorMessage", () => {
 
   test("explains a run that wasn't found", () => {
     const error = new FellowshipLogsApiRunNotFoundError({
-      fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(15),
+      fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(11),
       reportCode: Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-        "XdfFZzgHBJNr6m3v",
+        "wFLN9zGBX7mkCRbJ",
       ),
     });
 
@@ -42,9 +42,9 @@ describe("getMetadataErrorMessage", () => {
 
   test("explains when the connection cannot view a report", () => {
     const error = new FellowshipLogsApiReportAccessDeniedError({
-      fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(15),
+      fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(11),
       reportCode: Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-        "XdfFZzgHBJNr6m3v",
+        "wFLN9zGBX7mkCRbJ",
       ),
     });
 

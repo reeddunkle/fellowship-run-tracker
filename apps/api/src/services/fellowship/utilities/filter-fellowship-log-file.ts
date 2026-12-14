@@ -3,7 +3,10 @@ import * as FileSystem from "effect/FileSystem";
 import type * as PlatformError from "effect/PlatformError";
 import * as Stream from "effect/Stream";
 
-import { inspectFellowshipLogLines } from "@frt/api/services/fellowship/parsing/parse-fellowship-event-stream.ts";
+import {
+  inspectFellowshipLogLines,
+  isTrackerLogLine,
+} from "@frt/api/services/fellowship/parsing/parse-fellowship-event-stream.ts";
 
 export type FilterFellowshipLogFileOptions = {
   readonly inputFilePath: string;
@@ -38,13 +41,9 @@ export const filterFellowshipLogFile: (
       Stream.runCollect,
     );
 
-  const relevantLines = results
-    .filter((result) => {
-      return result.event !== undefined;
-    })
-    .map((result) => {
-      return result.line;
-    });
+  const relevantLines = results.filter(isTrackerLogLine).map((result) => {
+    return result.line;
+  });
 
   const contents =
     relevantLines.length === 0 ? "" : `${relevantLines.join("\n")}\n`;

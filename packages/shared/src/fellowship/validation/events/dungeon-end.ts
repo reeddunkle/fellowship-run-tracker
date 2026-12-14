@@ -11,10 +11,8 @@ import {
   DungeonIdSchema,
   DungeonLevelSchema,
   DungeonNameSchema,
-  getAdventureDifficultyFromLogId,
   getAdventureDifficultyLogId,
-  getDungeonCategoryFromAbsoluteDungeonLevel,
-  getDungeonLevelFromAbsoluteDungeonLevel,
+  getDungeonClassificationFromLog,
   TimestampSchema,
 } from "@frt/shared/fellowship/validation/fellowship-common.ts";
 import {
@@ -78,16 +76,13 @@ export const DungeonEndEventFromLogSchema = DungeonEndLogLineSchema.pipe(
         flag3,
       ]) => {
         return {
+          ...getDungeonClassificationFromLog({
+            absoluteDungeonLevel,
+            difficultyId: adventureDifficultyId,
+          }),
           absoluteDungeonLevel,
-          adventureDifficulty: getAdventureDifficultyFromLogId(
-            adventureDifficultyId,
-          ),
           affixIds: affixIds.map(String),
-          dungeonCategory:
-            getDungeonCategoryFromAbsoluteDungeonLevel(absoluteDungeonLevel),
           dungeonId,
-          dungeonLevel:
-            getDungeonLevelFromAbsoluteDungeonLevel(absoluteDungeonLevel),
           dungeonName,
           succeeded,
           timestamp,

@@ -8,7 +8,7 @@ export const DUNGEON_START_LINE =
 
 export const DUNGEON_START_CONFIGURATION = {
   dungeonId: "11",
-  dungeonLevel: 64,
+  dungeonLevel: 84,
   milestones: [],
 } satisfies FellowshipMilestoneConfiguration;
 

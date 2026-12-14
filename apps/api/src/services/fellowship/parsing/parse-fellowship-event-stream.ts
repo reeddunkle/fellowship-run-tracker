@@ -18,6 +18,12 @@ export type InspectedFellowshipLogLine = {
   readonly line: string;
 };
 
+export function isTrackerLogLine({
+  event,
+}: InspectedFellowshipLogLine): boolean {
+  return event !== undefined;
+}
+
 export function makeFellowshipLogLineInspector(): (
   line: string,
 ) => E.Effect<InspectedFellowshipLogLine> {

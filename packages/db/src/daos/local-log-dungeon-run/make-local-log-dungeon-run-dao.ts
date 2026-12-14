@@ -90,21 +90,21 @@ export const makeLocalLogDungeonRunDAO = E.gen(function* () {
     ).pipe(E.mapError(mapLocalLogDungeonRunDAOError));
 
     const rows = yield* sql`
-        INSERT INTO
-          local_log_dungeon_run (dungeon_run_id, status, created_at, updated_at)
-        VALUES
-          (
-            ${insert.dungeonRunId},
-            ${insert.status},
-            ${insert.createdAt},
-            ${insert.updatedAt}
-          )
-        RETURNING
-          dungeon_run_id,
-          status,
-          created_at,
-          updated_at
-      `;
+      INSERT INTO
+        local_log_dungeon_run (dungeon_run_id, status, created_at, updated_at)
+      VALUES
+        (
+          ${insert.dungeonRunId},
+          ${insert.status},
+          ${insert.createdAt},
+          ${insert.updatedAt}
+        )
+      RETURNING
+        dungeon_run_id,
+        status,
+        created_at,
+        updated_at
+    `;
 
     const localLogDungeonRuns = yield* decodeLocalLogDungeonRunRows(rows);
 
@@ -129,16 +129,16 @@ export const makeLocalLogDungeonRunDAO = E.gen(function* () {
     )(updatedAt).pipe(E.mapError(mapLocalLogDungeonRunDAOError));
 
     const rows = yield* sql`
-        UPDATE local_log_dungeon_run
-        SET
-          status = ${status},
-          updated_at = ${encodedUpdatedAt}
-        WHERE
-          dungeon_run_id = ${dungeonRunId}
-          AND status = 'ACTIVE'
-        RETURNING
-          dungeon_run_id
-      `;
+      UPDATE local_log_dungeon_run
+      SET
+        status = ${status},
+        updated_at = ${encodedUpdatedAt}
+      WHERE
+        dungeon_run_id = ${dungeonRunId}
+        AND status = 'ACTIVE'
+      RETURNING
+        dungeon_run_id
+    `;
 
     if (rows[0] === undefined) {
       return yield* makeRunNotFoundOrInactiveError(dungeonRunId);
@@ -153,17 +153,17 @@ export const makeLocalLogDungeonRunDAO = E.gen(function* () {
     )(createdBefore);
 
     const rows = yield* sql`
-        SELECT
-          dungeon_run_id,
-          status,
-          created_at,
-          updated_at
-        FROM
-          local_log_dungeon_run
-        WHERE
-          status = 'ACTIVE'
-          AND created_at < ${encodedCreatedBefore}
-      `;
+      SELECT
+        dungeon_run_id,
+        status,
+        created_at,
+        updated_at
+      FROM
+        local_log_dungeon_run
+      WHERE
+        status = 'ACTIVE'
+        AND created_at < ${encodedCreatedBefore}
+    `;
 
     return yield* decodeLocalLogDungeonRunRows(rows);
   }, E.mapError(mapLocalLogDungeonRunDAOError));

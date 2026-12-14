@@ -5,12 +5,8 @@ import { FELLOWSHIP_EVENT } from "@frt/shared/fellowship/constants/fellowship-ev
 import {
   AbsoluteDungeonLevelFromLogSchema,
   AbsoluteDungeonLevelSchema,
-  DungeonCategorySchema,
   DungeonIdSchema,
-  DungeonLevelSchema,
   DungeonNameSchema,
-  getDungeonCategoryFromAbsoluteDungeonLevel,
-  getDungeonLevelFromAbsoluteDungeonLevel,
   TimestampSchema,
 } from "@frt/shared/fellowship/validation/fellowship-common.ts";
 import {
@@ -29,9 +25,7 @@ const ZoneChangeLogLineSchema = Schema.Tuple([
 
 const ZoneChangeEventSchema = Schema.Struct({
   absoluteDungeonLevel: AbsoluteDungeonLevelSchema,
-  dungeonCategory: DungeonCategorySchema,
   dungeonId: DungeonIdSchema,
-  dungeonLevel: Schema.UndefinedOr(DungeonLevelSchema),
   dungeonName: DungeonNameSchema,
   timestamp: TimestampSchema,
   type: Schema.Literal(FELLOWSHIP_EVENT.ZONE_CHANGE),
@@ -43,11 +37,7 @@ export const ZoneChangeEventFromLogSchema = ZoneChangeLogLineSchema.pipe(
       ([timestamp, type, dungeonName, dungeonId, absoluteDungeonLevel]) => {
         return {
           absoluteDungeonLevel,
-          dungeonCategory:
-            getDungeonCategoryFromAbsoluteDungeonLevel(absoluteDungeonLevel),
           dungeonId,
-          dungeonLevel:
-            getDungeonLevelFromAbsoluteDungeonLevel(absoluteDungeonLevel),
           dungeonName,
           timestamp,
           type,

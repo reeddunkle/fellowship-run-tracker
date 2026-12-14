@@ -17,49 +17,49 @@ const createFellowshipLogsCacheTables = E.fn("createFellowshipLogsCacheTables")(
     // [KEEP] A response from the Fellowship Logs API, keyed by the request that
     // produced it. `body` is the gzipped JSON of the response's `data`.
     yield* sql`
-    CREATE TABLE fellowship_logs_response (
-      request_key TEXT PRIMARY KEY NOT NULL,
-      operation TEXT NOT NULL CHECK (
-        operation IN ('DUNGEON_RUN_METADATA', 'FIGHT', 'REPORT_PAGE')
-      ),
-      report_code TEXT NOT NULL,
-      fight_id INTEGER CHECK (fight_id >= 1),
-      report_revision INTEGER,
-      body BLOB NOT NULL,
-      byte_size INTEGER NOT NULL CHECK (byte_size >= 0),
-      expires_at INTEGER,
-      created_at INTEGER NOT NULL,
-      last_accessed_at INTEGER NOT NULL
-    ) STRICT
-  `;
+      CREATE TABLE fellowship_logs_response (
+        request_key TEXT PRIMARY KEY NOT NULL,
+        operation TEXT NOT NULL CHECK (
+          operation IN ('DUNGEON_RUN_METADATA', 'FIGHT', 'REPORT_PAGE')
+        ),
+        report_code TEXT NOT NULL,
+        fight_id INTEGER CHECK (fight_id >= 1),
+        report_revision INTEGER,
+        body BLOB NOT NULL,
+        byte_size INTEGER NOT NULL CHECK (byte_size >= 0),
+        expires_at INTEGER,
+        created_at INTEGER NOT NULL,
+        last_accessed_at INTEGER NOT NULL
+      ) STRICT
+    `;
 
     yield* sql`
-    CREATE INDEX fellowship_logs_response_report_code_index ON fellowship_logs_response (report_code)
-  `;
+      CREATE INDEX fellowship_logs_response_report_code_index ON fellowship_logs_response (report_code)
+    `;
 
     yield* sql`
-    CREATE INDEX fellowship_logs_response_last_accessed_at_index ON fellowship_logs_response (last_accessed_at)
-  `;
+      CREATE INDEX fellowship_logs_response_last_accessed_at_index ON fellowship_logs_response (last_accessed_at)
+    `;
 
     yield* sql`
-    CREATE INDEX fellowship_logs_response_expires_at_index ON fellowship_logs_response (expires_at)
-    WHERE
-      expires_at IS NOT NULL
-  `;
+      CREATE INDEX fellowship_logs_response_expires_at_index ON fellowship_logs_response (expires_at)
+      WHERE
+        expires_at IS NOT NULL
+    `;
   },
 );
 
 const dropFellowshipLogsCacheTables = E.fn("dropFellowshipLogsCacheTables")(
   function* (sql: SqlClient.SqlClient) {
     const tables = yield* sql`
-    SELECT
-      name
-    FROM
-      sqlite_master
-    WHERE
-      type = 'table'
-      AND name NOT LIKE 'sqlite_%'
-  `.pipe(E.flatMap(Schema.decodeUnknownEffect(TableNameRowsSchema)), E.orDie);
+      SELECT
+        name
+      FROM
+        sqlite_master
+      WHERE
+        type = 'table'
+        AND name NOT LIKE 'sqlite_%'
+    `.pipe(E.flatMap(Schema.decodeUnknownEffect(TableNameRowsSchema)), E.orDie);
 
     yield* E.forEach(
       tables,

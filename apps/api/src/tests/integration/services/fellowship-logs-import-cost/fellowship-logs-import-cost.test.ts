@@ -50,11 +50,11 @@ const LOOKUP_WORKFLOW_ID = Schema.decodeSync(
 )("00000000-0000-4000-8000-000000000000");
 
 const RUN = {
-  fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(15),
+  fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(11),
   jobId: JOB_ID,
   lookupWorkflowId: LOOKUP_WORKFLOW_ID,
   reportCode: Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-    "XdfFZzgHBJNr6m3v",
+    "wFLN9zGBX7mkCRbJ",
   ),
 };
 

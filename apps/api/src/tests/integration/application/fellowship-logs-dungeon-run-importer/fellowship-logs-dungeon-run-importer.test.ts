@@ -12,10 +12,10 @@ import { FellowshipLogsFightIdSchema } from "@frt/shared/fellowship-logs/fellows
 import { FellowshipLogsReportCodeSchema } from "@frt/shared/fellowship-logs/fellowship-logs-report-code-schema.ts";
 
 const REPORT_CODE = Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-  "XdfFZzgHBJNr6m3v",
+  "wFLN9zGBX7mkCRbJ",
 );
 
-const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(15);
+const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(11);
 
 describe("FellowshipLogsDungeonRunImporter", () => {
   test("reports progress as report pages are fetched", async () => {

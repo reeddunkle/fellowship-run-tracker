@@ -31,9 +31,9 @@ const LIMIT_PER_HOUR = 3600;
 const RESET_IN_SECONDS = 600;
 
 const RUN = {
-  fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(15),
+  fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(11),
   reportCode: Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-    "XdfFZzgHBJNr6m3v",
+    "wFLN9zGBX7mkCRbJ",
   ),
 };
 
@@ -67,7 +67,7 @@ function makeMetadataResponse(
             fights: [
               {
                 difficultyLevel: 10,
-                encounterID: 100006,
+                encounterID: 200_008,
                 endTime: 2000,
                 id: RUN.fightId,
                 inProgress: false,

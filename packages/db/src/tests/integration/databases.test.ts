@@ -59,9 +59,7 @@ function listTables(sql: SqlClient.SqlClient) {
 function getPragma(sql: SqlClient.SqlClient, pragma: string) {
   return SqlSchema.findOneOption({
     execute: () => {
-      return sql`
-        PRAGMA ${sql.literal(pragma)}
-      `;
+      return sql` PRAGMA ${sql.literal(pragma)} `;
     },
     Request: Schema.Void,
     Result: PragmaRowSchema,
@@ -135,9 +133,7 @@ describe("Databases", () => {
 
       const columns = yield* SqlSchema.findAll({
         execute: () => {
-          return sql`
-            PRAGMA table_info (background_job)
-          `;
+          return sql` PRAGMA table_info (background_job) `;
         },
         Request: Schema.Void,
         Result: TableRowSchema,

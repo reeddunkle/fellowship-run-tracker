@@ -29,10 +29,10 @@ import { FellowshipLogsLookupWorkflowIdSchema } from "@frt/shared/fellowship-log
 import { FellowshipLogsReportCodeSchema } from "@frt/shared/fellowship-logs/fellowship-logs-report-code-schema.ts";
 
 const REPORT_CODE = Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-  "XdfFZzgHBJNr6m3v",
+  "wFLN9zGBX7mkCRbJ",
 );
 
-const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(15);
+const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(11);
 const LOOKUP_WORKFLOW_ID = Schema.decodeSync(
   FellowshipLogsLookupWorkflowIdSchema,
 )("00000000-0000-4000-8000-000000000001");

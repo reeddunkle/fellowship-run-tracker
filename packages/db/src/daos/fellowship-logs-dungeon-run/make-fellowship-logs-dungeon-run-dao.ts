@@ -41,18 +41,18 @@ export const makeFellowshipLogsDungeonRunDAO = E.gen(function* () {
       dungeonRunId,
     }) {
       const rows = yield* sql`
-          SELECT
-            dungeon_run_id,
-            report_code,
-            fight_id,
-            created_at
-          FROM
-            fellowship_logs_dungeon_run
-          WHERE
-            dungeon_run_id = ${dungeonRunId}
-          LIMIT
-            1
-        `;
+        SELECT
+          dungeon_run_id,
+          report_code,
+          fight_id,
+          created_at
+        FROM
+          fellowship_logs_dungeon_run
+        WHERE
+          dungeon_run_id = ${dungeonRunId}
+        LIMIT
+          1
+      `;
 
       const fellowshipLogsDungeonRuns =
         yield* decodeFellowshipLogsDungeonRunRows(rows);
@@ -70,19 +70,19 @@ export const makeFellowshipLogsDungeonRunDAO = E.gen(function* () {
       reportCode,
     }) {
       const rows = yield* sql`
-          SELECT
-            dungeon_run_id,
-            report_code,
-            fight_id,
-            created_at
-          FROM
-            fellowship_logs_dungeon_run
-          WHERE
-            report_code = ${reportCode}
-            AND fight_id = ${fightId}
-          LIMIT
-            1
-        `;
+        SELECT
+          dungeon_run_id,
+          report_code,
+          fight_id,
+          created_at
+        FROM
+          fellowship_logs_dungeon_run
+        WHERE
+          report_code = ${reportCode}
+          AND fight_id = ${fightId}
+        LIMIT
+          1
+      `;
 
       const fellowshipLogsDungeonRuns =
         yield* decodeFellowshipLogsDungeonRunRows(rows);
@@ -112,21 +112,21 @@ export const makeFellowshipLogsDungeonRunDAO = E.gen(function* () {
     );
 
     const rows = yield* sql`
-        INSERT INTO
-          fellowship_logs_dungeon_run (dungeon_run_id, report_code, fight_id, created_at)
-        VALUES
-          (
-            ${insert.dungeonRunId},
-            ${insert.reportCode},
-            ${insert.fightId},
-            ${insert.createdAt}
-          )
-        RETURNING
-          dungeon_run_id,
-          report_code,
-          fight_id,
-          created_at
-      `;
+      INSERT INTO
+        fellowship_logs_dungeon_run (dungeon_run_id, report_code, fight_id, created_at)
+      VALUES
+        (
+          ${insert.dungeonRunId},
+          ${insert.reportCode},
+          ${insert.fightId},
+          ${insert.createdAt}
+        )
+      RETURNING
+        dungeon_run_id,
+        report_code,
+        fight_id,
+        created_at
+    `;
 
     const fellowshipLogsDungeonRuns =
       yield* decodeFellowshipLogsDungeonRunRows(rows);
@@ -146,23 +146,23 @@ export const makeFellowshipLogsDungeonRunDAO = E.gen(function* () {
     "FellowshipLogsDungeonRunDAO.listImported",
   )(function* () {
     const rows = yield* sql`
-        SELECT
-          flr.dungeon_run_id,
-          dr.dungeon_id,
-          d.name AS dungeon_name,
-          dr.dungeon_level,
-          flr.report_code,
-          flr.fight_id,
-          dr.started_at,
-          dr.ended_at,
-          flr.created_at AS imported_at
-        FROM
-          fellowship_logs_dungeon_run flr
-          JOIN dungeon_run dr ON dr.id = flr.dungeon_run_id
-          JOIN dungeon d ON d.id = dr.dungeon_id
-        ORDER BY
-          flr.created_at DESC
-      `;
+      SELECT
+        flr.dungeon_run_id,
+        dr.dungeon_id,
+        d.name AS dungeon_name,
+        dr.dungeon_level,
+        flr.report_code,
+        flr.fight_id,
+        dr.started_at,
+        dr.ended_at,
+        flr.created_at AS imported_at
+      FROM
+        fellowship_logs_dungeon_run flr
+        JOIN dungeon_run dr ON dr.id = flr.dungeon_run_id
+        JOIN dungeon d ON d.id = dr.dungeon_id
+      ORDER BY
+        flr.created_at DESC
+    `;
 
     return yield* Schema.decodeUnknownEffect(
       Schema.Array(FellowshipLogsImportedDungeonRunRowSchema),

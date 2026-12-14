@@ -4,6 +4,7 @@ import * as R from "effect/Record";
 import { ChevronRightIcon, FolderIcon } from "lucide-react";
 import { useState } from "react";
 
+import { ADVENTURE_DIFFICULTY_LABELS } from "@frt/shared/fellowship/validation/fellowship-common.ts";
 import {
   Collapsible,
   CollapsibleContent,
@@ -168,7 +169,7 @@ export function ConfigurationSidebar() {
                                         <span>
                                           {levelGroup.dungeonCategory ===
                                           "ADVENTURE"
-                                            ? `Adventure · ${levelGroup.adventureDifficulty ?? "Unknown"}`
+                                            ? `Adventure · ${levelGroup.adventureDifficulty === undefined ? "Unknown" : ADVENTURE_DIFFICULTY_LABELS[levelGroup.adventureDifficulty]}`
                                             : `Eternal ${levelGroup.dungeonLevel}`}
                                         </span>
                                       </SidebarMenuSubButton>

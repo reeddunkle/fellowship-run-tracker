@@ -102,21 +102,21 @@ export const makeConfigurationDAO = E.gen(function* () {
     ConfigurationDAOError
   > = E.fn("ConfigurationDAO.getConfigurationDefinitionById")(function* (id) {
     const rows = yield* sql`
-        SELECT
-          id,
-          dungeon_id,
-          dungeon_level,
-          fingerprint,
-          canonical_json,
-          created_at,
-          updated_at
-        FROM
-          configuration_definition
-        WHERE
-          id = ${id}
-        LIMIT
-          1
-      `;
+      SELECT
+        id,
+        dungeon_id,
+        dungeon_level,
+        fingerprint,
+        canonical_json,
+        created_at,
+        updated_at
+      FROM
+        configuration_definition
+      WHERE
+        id = ${id}
+      LIMIT
+        1
+    `;
 
     const definitions = yield* decodeConfigurationDefinitionRows(rows);
     const definition = definitions[0];
@@ -132,18 +132,18 @@ export const makeConfigurationDAO = E.gen(function* () {
     "ConfigurationDAO.getMilestonesByConfigurationId",
   )(function* (configurationId) {
     const rows = yield* sql`
-        SELECT
-          id,
-          configuration_id,
-          label,
-          comparison_time,
-          created_at,
-          updated_at
-        FROM
-          milestone
-        WHERE
-          configuration_id = ${configurationId}
-      `;
+      SELECT
+        id,
+        configuration_id,
+        label,
+        comparison_time,
+        created_at,
+        updated_at
+      FROM
+        milestone
+      WHERE
+        configuration_id = ${configurationId}
+    `;
 
     return yield* decodeMilestoneRows(rows);
   }, E.mapError(mapConfigurationDAOError));
@@ -154,20 +154,20 @@ export const makeConfigurationDAO = E.gen(function* () {
     "ConfigurationDAO.getRequirementsByConfigurationDefinitionId",
   )(function* (configurationDefinitionId) {
     const rows = yield* sql`
-        SELECT
-          id,
-          configuration_definition_id,
-          type,
-          target_id,
-          start_occurrence,
-          required_count,
-          created_at,
-          updated_at
-        FROM
-          requirement
-        WHERE
-          configuration_definition_id = ${configurationDefinitionId}
-      `;
+      SELECT
+        id,
+        configuration_definition_id,
+        type,
+        target_id,
+        start_occurrence,
+        required_count,
+        created_at,
+        updated_at
+      FROM
+        requirement
+      WHERE
+        configuration_definition_id = ${configurationDefinitionId}
+    `;
 
     return yield* decodeRequirementRows(rows);
   }, E.mapError(mapConfigurationDAOError));
@@ -240,21 +240,21 @@ export const makeConfigurationDAO = E.gen(function* () {
     "ConfigurationDAO.getById",
   )(function* ({ id }) {
     const rows = yield* sql`
-        SELECT
-          id,
-          configuration_definition_id,
-          label,
-          fingerprint,
-          canonical_json,
-          created_at,
-          updated_at
-        FROM
-          configuration
-        WHERE
-          id = ${id}
-        LIMIT
-          1
-      `;
+      SELECT
+        id,
+        configuration_definition_id,
+        label,
+        fingerprint,
+        canonical_json,
+        created_at,
+        updated_at
+      FROM
+        configuration
+      WHERE
+        id = ${id}
+      LIMIT
+        1
+    `;
 
     const configurations = yield* decodeConfigurationRows(rows);
     const configuration = configurations[0];
@@ -270,19 +270,19 @@ export const makeConfigurationDAO = E.gen(function* () {
     "ConfigurationDAO.getAll",
   )(function* () {
     const rows = yield* sql`
-        SELECT
-          id,
-          configuration_definition_id,
-          label,
-          fingerprint,
-          canonical_json,
-          created_at,
-          updated_at
-        FROM
-          configuration
-        ORDER BY
-          created_at
-      `;
+      SELECT
+        id,
+        configuration_definition_id,
+        label,
+        fingerprint,
+        canonical_json,
+        created_at,
+        updated_at
+      FROM
+        configuration
+      ORDER BY
+        created_at
+    `;
 
     const configurations = yield* decodeConfigurationRows(rows);
 

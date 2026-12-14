@@ -35,9 +35,9 @@ import { FellowshipLogsFightIdSchema } from "@frt/shared/fellowship-logs/fellows
 import { FellowshipLogsReportCodeSchema } from "@frt/shared/fellowship-logs/fellowship-logs-report-code-schema.ts";
 
 export const RECORDED_FIGHT = {
-  fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(15),
+  fightId: Schema.decodeSync(FellowshipLogsFightIdSchema)(11),
   reportCode: Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-    "XdfFZzgHBJNr6m3v",
+    "wFLN9zGBX7mkCRbJ",
   ),
 };
 

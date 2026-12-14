@@ -6,7 +6,6 @@ import {
   PositiveIntegerSchema,
 } from "@frt/shared/util/common-schemas.ts";
 
-const ETERNAL_DUNGEON_LEVEL_OFFSET = 20;
 export const ADVENTURE_DUNGEON_LEVEL = 1;
 
 export const DungeonCategorySchema = Schema.Literals(["ADVENTURE", "ETERNAL"]);
@@ -20,6 +19,12 @@ export const AdventureDifficultySchema = Schema.Literals([
 ]);
 
 export type AdventureDifficulty = typeof AdventureDifficultySchema.Type;
+
+export const ADVENTURE_DIFFICULTY_LABELS = {
+  EASY: "Beginner",
+  HARD: "Hardcore",
+  MEDIUM: "Experienced",
+} as const satisfies Record<AdventureDifficulty, string>;
 
 export const AbsoluteDungeonLevelSchema = Schema.Finite.check(
   Schema.isInt(),
@@ -40,23 +45,7 @@ export const DungeonNameSchema = Schema.String;
 export const EncounterIdSchema = Schema.String;
 export const TimestampSchema = Schema.DateTimeUtc;
 
-export function getDungeonLevelFromAbsoluteDungeonLevel(
-  absoluteDungeonLevel: number,
-): number {
-  return absoluteDungeonLevel <= ETERNAL_DUNGEON_LEVEL_OFFSET
-    ? absoluteDungeonLevel
-    : absoluteDungeonLevel - ETERNAL_DUNGEON_LEVEL_OFFSET;
-}
-
-export function getDungeonCategoryFromAbsoluteDungeonLevel(
-  absoluteDungeonLevel: number,
-): DungeonCategory {
-  return absoluteDungeonLevel <= ETERNAL_DUNGEON_LEVEL_OFFSET
-    ? "ADVENTURE"
-    : "ETERNAL";
-}
-
-export function getAdventureDifficultyFromLogId(
+function getAdventureDifficultyFromLogId(
   difficultyId: number,
 ): AdventureDifficulty | undefined {
   return (
@@ -66,6 +55,27 @@ export function getAdventureDifficultyFromLogId(
       4: "HARD",
     } as const
   )[difficultyId as 2 | 3 | 4];
+}
+
+export function getDungeonClassificationFromLog({
+  absoluteDungeonLevel,
+  difficultyId,
+}: {
+  readonly absoluteDungeonLevel: number;
+  readonly difficultyId: number;
+}): {
+  readonly adventureDifficulty: AdventureDifficulty | undefined;
+  readonly dungeonCategory: DungeonCategory;
+  readonly dungeonLevel: number;
+} {
+  const adventureDifficulty = getAdventureDifficultyFromLogId(difficultyId);
+
+  return {
+    adventureDifficulty,
+    dungeonCategory:
+      adventureDifficulty === undefined ? "ETERNAL" : "ADVENTURE",
+    dungeonLevel: absoluteDungeonLevel,
+  };
 }
 
 export function getAdventureDifficultyLogId(

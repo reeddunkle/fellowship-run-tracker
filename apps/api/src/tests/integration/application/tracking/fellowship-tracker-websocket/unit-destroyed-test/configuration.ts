@@ -2,7 +2,7 @@ import { type FellowshipMilestoneConfiguration } from "@frt/shared/fellowship/co
 
 export const configuration = {
   dungeonId: "6", // Empyrean sands
-  dungeonLevel: 65,
+  dungeonLevel: 85,
   milestones: [
     {
       comparisonTime: null,

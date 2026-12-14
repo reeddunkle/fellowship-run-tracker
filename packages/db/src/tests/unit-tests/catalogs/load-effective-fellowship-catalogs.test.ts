@@ -33,8 +33,36 @@ describe("loadEffectiveFellowshipCatalogs", () => {
     );
     expect(catalogs.units).toContainEqual(
       expect.objectContaining({
+        dungeonIds: ["5", "11", "21"],
         id: "182",
-        name: "Slaughtervine",
+        name: "Wild Bloom",
+      }),
+    );
+    expect(catalogs.units).toContainEqual(
+      expect.objectContaining({
+        dungeonIds: ["5"],
+        id: "184",
+        name: "Chosen",
+      }),
+    );
+    expect(catalogs.units).toContainEqual(
+      expect.objectContaining({
+        id: "128",
+        name: "Barbarous Lasher",
+      }),
+    );
+    expect(catalogs.units).toContainEqual(
+      expect.objectContaining({
+        groupKey: "NIGHTMIST_FIEND",
+        id: "17",
+        variant: "Boss",
+      }),
+    );
+    expect(catalogs.units).toContainEqual(
+      expect.objectContaining({
+        id: "24",
+        name: "Ice Tomb",
+        status: "INACTIVE",
       }),
     );
   });

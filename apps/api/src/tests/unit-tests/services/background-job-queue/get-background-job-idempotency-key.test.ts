@@ -8,10 +8,10 @@ import { FellowshipLogsFightIdSchema } from "@frt/shared/fellowship-logs/fellows
 import { FellowshipLogsReportCodeSchema } from "@frt/shared/fellowship-logs/fellowship-logs-report-code-schema.ts";
 
 const REPORT_CODE = Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-  "XdfFZzgHBJNr6m3v",
+  "wFLN9zGBX7mkCRbJ",
 );
 
-const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(15);
+const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(11);
 
 const SESSION_STARTED_AT = DateTime.makeUnsafe("2026-09-23T08:00:00.000Z");
 const NEXT_SESSION_STARTED_AT = DateTime.makeUnsafe("2026-09-23T09:00:00.000Z");

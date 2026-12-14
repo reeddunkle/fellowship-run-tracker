@@ -33,26 +33,26 @@ export const makeFellowshipLogsResponseDAO = E.gen(function* () {
     const now = yield* nowMillis;
 
     const rows = yield* sql`
-        SELECT
-          request_key,
-          operation,
-          report_code,
-          fight_id,
-          report_revision,
-          body,
-          byte_size,
-          expires_at,
-          created_at,
-          last_accessed_at
-        FROM
-          fellowship_logs_response
-        WHERE
-          request_key = ${key}
-          AND (
-            expires_at IS NULL
-            OR expires_at > ${now}
-          )
-      `;
+      SELECT
+        request_key,
+        operation,
+        report_code,
+        fight_id,
+        report_revision,
+        body,
+        byte_size,
+        expires_at,
+        created_at,
+        last_accessed_at
+      FROM
+        fellowship_logs_response
+      WHERE
+        request_key = ${key}
+        AND (
+          expires_at IS NULL
+          OR expires_at > ${now}
+        )
+    `;
 
     const [response] = yield* Schema.decodeUnknownEffect(
       Schema.Array(FellowshipLogsResponseModel),
@@ -77,44 +77,44 @@ export const makeFellowshipLogsResponseDAO = E.gen(function* () {
       expiresAt === null ? null : DateTime.toEpochMillis(expiresAt);
 
     yield* sql`
-        INSERT INTO
-          fellowship_logs_response (
-            request_key,
-            operation,
-            report_code,
-            fight_id,
-            report_revision,
-            body,
-            byte_size,
-            expires_at,
-            created_at,
-            last_accessed_at
-          )
-        VALUES
-          (
-            ${key},
-            ${operation},
-            ${reportCode},
-            ${fightId},
-            ${reportRevision},
-            ${body},
-            ${body.byteLength},
-            ${encodedExpiresAt},
-            ${now},
-            ${now}
-          )
-        ON CONFLICT (request_key) DO UPDATE
-        SET
-          operation = excluded.operation,
-          report_code = excluded.report_code,
-          fight_id = excluded.fight_id,
-          report_revision = excluded.report_revision,
-          body = excluded.body,
-          byte_size = excluded.byte_size,
-          expires_at = excluded.expires_at,
-          created_at = excluded.created_at,
-          last_accessed_at = excluded.last_accessed_at
-      `;
+      INSERT INTO
+        fellowship_logs_response (
+          request_key,
+          operation,
+          report_code,
+          fight_id,
+          report_revision,
+          body,
+          byte_size,
+          expires_at,
+          created_at,
+          last_accessed_at
+        )
+      VALUES
+        (
+          ${key},
+          ${operation},
+          ${reportCode},
+          ${fightId},
+          ${reportRevision},
+          ${body},
+          ${body.byteLength},
+          ${encodedExpiresAt},
+          ${now},
+          ${now}
+        )
+      ON CONFLICT (request_key) DO UPDATE
+      SET
+        operation = excluded.operation,
+        report_code = excluded.report_code,
+        fight_id = excluded.fight_id,
+        report_revision = excluded.report_revision,
+        body = excluded.body,
+        byte_size = excluded.byte_size,
+        expires_at = excluded.expires_at,
+        created_at = excluded.created_at,
+        last_accessed_at = excluded.last_accessed_at
+    `;
   }, E.mapError(mapFellowshipLogsResponseDAOError));
 
   const touch: FellowshipLogsResponseDAOShape["touch"] = E.fn(
@@ -123,12 +123,12 @@ export const makeFellowshipLogsResponseDAO = E.gen(function* () {
     const now = yield* nowMillis;
 
     yield* sql`
-        UPDATE fellowship_logs_response
-        SET
-          last_accessed_at = ${now}
-        WHERE
-          request_key = ${key}
-      `;
+      UPDATE fellowship_logs_response
+      SET
+        last_accessed_at = ${now}
+      WHERE
+        request_key = ${key}
+    `;
   }, E.mapError(mapFellowshipLogsResponseDAOError));
 
   const delete_: FellowshipLogsResponseDAOShape["delete"] = E.fn(
@@ -162,13 +162,13 @@ export const makeFellowshipLogsResponseDAO = E.gen(function* () {
     const now = yield* nowMillis;
 
     const rows = yield* sql`
-        DELETE FROM fellowship_logs_response
-        WHERE
-          expires_at IS NOT NULL
-          AND expires_at <= ${now}
-        RETURNING
-          request_key
-      `;
+      DELETE FROM fellowship_logs_response
+      WHERE
+        expires_at IS NOT NULL
+        AND expires_at <= ${now}
+      RETURNING
+        request_key
+    `;
 
     return rows.length;
   }, E.mapError(mapFellowshipLogsResponseDAOError));

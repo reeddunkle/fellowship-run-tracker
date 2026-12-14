@@ -3,9 +3,11 @@ import * as FileSystem from "effect/FileSystem";
 import * as Path from "effect/Path";
 import * as Stream from "effect/Stream";
 
+import { getEventType } from "@frt/api/services/fellowship/parsing/get-event-type.ts";
 import {
   type InspectedFellowshipLogLine,
   inspectFellowshipLogLines,
+  isTrackerLogLine,
 } from "@frt/api/services/fellowship/parsing/parse-fellowship-event-stream.ts";
 import { FELLOWSHIP_EVENT } from "@frt/shared/fellowship/constants/fellowship-event.ts";
 import { type DungeonStartEvent } from "@frt/shared/fellowship/validation/events/dungeon-start.ts";
@@ -13,11 +15,13 @@ import { type DungeonStartEvent } from "@frt/shared/fellowship/validation/events
 import { isDungeonExitEvent } from "./is-dungeon-exit-event.ts";
 
 export type SplitFellowshipLogFileOptions = {
+  readonly filter: boolean;
   readonly inputFilePath: string;
   readonly outputDirectoryPath: string;
 };
 
 type SplitFellowshipLogFileOutput = {
+  readonly dungeonCategory: DungeonStartEvent["dungeonCategory"];
   readonly dungeonId: DungeonStartEvent["dungeonId"];
   readonly dungeonLevel: DungeonStartEvent["dungeonLevel"];
   readonly dungeonName: DungeonStartEvent["dungeonName"];
@@ -28,18 +32,19 @@ type SplitFellowshipLogFileOutput = {
 
 type DungeonRunAttempt = {
   readonly isComplete: boolean;
-  readonly lines: ReadonlyArray<string>;
+  readonly lines: ReadonlyArray<InspectedFellowshipLogLine>;
   readonly start: DungeonStartEvent;
 };
 
-type MutableDungeonRunAttempt = {
-  readonly lines: string[];
+type OpenDungeonRunAttempt = {
+  readonly lines: InspectedFellowshipLogLine[];
   readonly start: DungeonStartEvent;
 };
 
-type SplitRunAttemptsState = {
-  readonly attempts: DungeonRunAttempt[];
-  readonly currentAttempt: MutableDungeonRunAttempt | undefined;
+type ZonePrelude = {
+  readonly absoluteDungeonLevel: number;
+  readonly dungeonId: string;
+  readonly lines: InspectedFellowshipLogLine[];
 };
 
 function createDungeonSlug(dungeonName: string): string {
@@ -49,133 +54,118 @@ function createDungeonSlug(dungeonName: string): string {
     .replaceAll(/^-|-$/g, "");
 }
 
-function getDungeonAttemptKey(start: DungeonStartEvent): string {
-  return `${start.dungeonId}:${start.dungeonLevel}`;
+function getAttemptName(start: DungeonStartEvent): string {
+  const dungeonSlug = createDungeonSlug(start.dungeonName);
+
+  if (start.dungeonCategory === "ADVENTURE") {
+    const difficulty = start.adventureDifficulty?.toLowerCase() ?? "unknown";
+
+    return `${dungeonSlug}-adventure-${difficulty}`;
+  }
+
+  return `${dungeonSlug}-eternal-${start.dungeonLevel ?? start.absoluteDungeonLevel}`;
 }
 
-function createAttempt({
-  line,
+function isLoggingStartedLine({ event, line }: InspectedFellowshipLogLine) {
+  return (
+    event === undefined &&
+    getEventType(line.split("|")) === FELLOWSHIP_EVENT.LOGGING_STARTED
+  );
+}
+
+function getAttemptOpeningLines({
+  header,
+  prelude,
   start,
 }: {
-  readonly line: string;
+  readonly header: InspectedFellowshipLogLine | undefined;
+  readonly prelude: ZonePrelude | undefined;
   readonly start: DungeonStartEvent;
-}): MutableDungeonRunAttempt {
-  return {
-    lines: [line],
-    start,
-  };
-}
+}): InspectedFellowshipLogLine[] {
+  const preludeLines =
+    prelude !== undefined &&
+    prelude.dungeonId === start.dungeonId &&
+    prelude.absoluteDungeonLevel === start.absoluteDungeonLevel
+      ? prelude.lines
+      : [];
 
-function completeAttempt({
-  attempt,
-  isComplete,
-}: {
-  readonly attempt: MutableDungeonRunAttempt;
-  readonly isComplete: boolean;
-}): DungeonRunAttempt {
-  return {
-    isComplete,
-    lines: attempt.lines,
-    start: attempt.start,
-  };
+  return header === undefined || preludeLines.includes(header)
+    ? [...preludeLines]
+    : [header, ...preludeLines];
 }
 
 function splitRunAttempts(
   inspectedLines: ReadonlyArray<InspectedFellowshipLogLine>,
 ): ReadonlyArray<DungeonRunAttempt> {
-  const initialState: SplitRunAttemptsState = {
-    attempts: [],
-    currentAttempt: undefined,
-  };
+  const attempts: DungeonRunAttempt[] = [];
+  let header: InspectedFellowshipLogLine | undefined;
+  let prelude: ZonePrelude | undefined;
+  let currentAttempt: OpenDungeonRunAttempt | undefined;
 
-  const state = inspectedLines.reduce<SplitRunAttemptsState>(
-    (currentState, { event, line }) => {
-      if (event === undefined) {
-        return currentState;
+  for (const inspectedLine of inspectedLines) {
+    const { event } = inspectedLine;
+
+    if (isLoggingStartedLine(inspectedLine)) {
+      header = inspectedLine;
+    }
+
+    if (event?.type === FELLOWSHIP_EVENT.DUNGEON_START) {
+      if (currentAttempt !== undefined) {
+        attempts.push({ ...currentAttempt, isComplete: false });
       }
 
-      if (event.type === FELLOWSHIP_EVENT.DUNGEON_START) {
-        const attempts =
-          currentState.currentAttempt !== undefined
-            ? [
-                ...currentState.attempts,
-                completeAttempt({
-                  attempt: currentState.currentAttempt,
-                  isComplete: false,
-                }),
-              ]
-            : currentState.attempts;
+      currentAttempt = {
+        lines: [
+          ...getAttemptOpeningLines({ header, prelude, start: event }),
+          inspectedLine,
+        ],
+        start: event,
+      };
 
-        return {
-          attempts,
-          currentAttempt: createAttempt({
-            line,
-            start: event,
-          }),
-        };
-      }
-
-      if (currentState.currentAttempt === undefined) {
-        return currentState;
-      }
+      prelude = undefined;
+    } else if (
+      currentAttempt !== undefined &&
+      (event === undefined ||
+        !isDungeonExitEvent({ event, runStart: currentAttempt.start }))
+    ) {
+      currentAttempt.lines.push(inspectedLine);
 
       if (
-        isDungeonExitEvent({
-          event,
-          runStart: currentState.currentAttempt.start,
-        })
+        event?.type === FELLOWSHIP_EVENT.DUNGEON_END &&
+        event.dungeonId === currentAttempt.start.dungeonId &&
+        event.absoluteDungeonLevel === currentAttempt.start.absoluteDungeonLevel
       ) {
-        return {
-          attempts: [
-            ...currentState.attempts,
-            completeAttempt({
-              attempt: currentState.currentAttempt,
-              isComplete: false,
-            }),
-          ],
-          currentAttempt: undefined,
-        };
+        attempts.push({ ...currentAttempt, isComplete: true });
+        currentAttempt = undefined;
+      }
+    } else {
+      if (currentAttempt !== undefined) {
+        attempts.push({ ...currentAttempt, isComplete: false });
+        currentAttempt = undefined;
       }
 
-      currentState.currentAttempt.lines.push(line);
-
-      if (
-        event.type === FELLOWSHIP_EVENT.DUNGEON_END &&
-        event.dungeonId === currentState.currentAttempt.start.dungeonId &&
-        event.dungeonLevel === currentState.currentAttempt.start.dungeonLevel
-      ) {
-        return {
-          attempts: [
-            ...currentState.attempts,
-            completeAttempt({
-              attempt: currentState.currentAttempt,
-              isComplete: true,
-            }),
-          ],
-          currentAttempt: undefined,
+      if (event?.type === FELLOWSHIP_EVENT.ZONE_CHANGE) {
+        prelude = {
+          absoluteDungeonLevel: event.absoluteDungeonLevel,
+          dungeonId: event.dungeonId,
+          lines: [inspectedLine],
         };
+      } else {
+        prelude?.lines.push(inspectedLine);
       }
-
-      return currentState;
-    },
-    initialState,
-  );
-
-  if (state.currentAttempt === undefined) {
-    return state.attempts;
+    }
   }
 
-  return [
-    ...state.attempts,
-    completeAttempt({
-      attempt: state.currentAttempt,
-      isComplete: false,
-    }),
-  ];
+  if (currentAttempt !== undefined) {
+    attempts.push({ ...currentAttempt, isComplete: false });
+  }
+
+  return attempts;
 }
 
 export const splitFellowshipLogFile = E.fn("splitFellowshipLogFile")(
   function* ({
+    filter,
     inputFilePath,
     outputDirectoryPath,
   }: SplitFellowshipLogFileOptions) {
@@ -197,40 +187,42 @@ export const splitFellowshipLogFile = E.fn("splitFellowshipLogFile")(
       recursive: true,
     });
 
-    const dungeonAttemptCounts = new Map<string, number>();
+    const attemptCountsByName = new Map<string, number>();
 
     const outputs: SplitFellowshipLogFileOutput[] = [];
 
     for (const attempt of attempts) {
-      const dungeonAttemptKey = getDungeonAttemptKey(attempt.start);
+      const attemptName = getAttemptName(attempt.start);
 
-      const previousAttemptCount =
-        dungeonAttemptCounts.get(dungeonAttemptKey) ?? 0;
+      const attemptNumber = (attemptCountsByName.get(attemptName) ?? 0) + 1;
 
-      const attemptNumber = previousAttemptCount + 1;
-
-      dungeonAttemptCounts.set(dungeonAttemptKey, attemptNumber);
-
-      const dungeonSlug = createDungeonSlug(attempt.start.dungeonName);
+      attemptCountsByName.set(attemptName, attemptNumber);
 
       const attemptSuffix = String(attemptNumber).padStart(2, "0");
 
-      const fileName = `${dungeonSlug}-level-${attempt.start.dungeonLevel}-attempt-${attemptSuffix}.txt`;
+      const filePath = path.join(
+        outputDirectoryPath,
+        `${attemptName}-attempt-${attemptSuffix}.txt`,
+      );
 
-      const filePath = path.join(outputDirectoryPath, fileName);
+      const lines = (
+        filter ? attempt.lines.filter(isTrackerLogLine) : attempt.lines
+      ).map(({ line }) => {
+        return line;
+      });
 
-      const contents =
-        attempt.lines.length === 0 ? "" : `${attempt.lines.join("\n")}\n`;
+      const contents = lines.length === 0 ? "" : `${lines.join("\n")}\n`;
 
       yield* fileSystem.writeFileString(filePath, contents);
 
       outputs.push({
+        dungeonCategory: attempt.start.dungeonCategory,
         dungeonId: attempt.start.dungeonId,
         dungeonLevel: attempt.start.dungeonLevel,
         dungeonName: attempt.start.dungeonName,
         filePath,
         isComplete: attempt.isComplete,
-        retainedLineCount: attempt.lines.length,
+        retainedLineCount: lines.length,
       });
     }
 
@@ -259,7 +251,7 @@ export const splitFellowshipLogFile = E.fn("splitFellowshipLogFile")(
 
     yield* E.annotateCurrentSpan(
       "fellowship.dungeon_count",
-      dungeonAttemptCounts.size,
+      attemptCountsByName.size,
     );
 
     return {

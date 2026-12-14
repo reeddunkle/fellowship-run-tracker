@@ -38,7 +38,7 @@ type SettingsStateContextValue = {
 
 type SettingsActionContextValue = {
   readonly error: unknown | undefined;
-  readonly getDirectoryPath: (file: File) => Promise<string>;
+  readonly chooseDirectory: (defaultPath: string) => Promise<string | null>;
   readonly isSaving: boolean;
   readonly save: (appSettings: AppSettingsApiUpdate) => void;
   readonly savedAppSettings: AppSettingsApiAppSettings | undefined;
@@ -132,10 +132,10 @@ export function SettingsProvider({
 
   const actionContextValue = useMemo<SettingsActionContextValue>(() => {
     return {
-      error: saveState.error,
-      getDirectoryPath: (file) => {
-        return E.runPromise(filesClient.getDirectoryPath(file));
+      chooseDirectory: (defaultPath) => {
+        return E.runPromise(filesClient.chooseDirectory(defaultPath));
       },
+      error: saveState.error,
       isSaving,
       save: (appSettingsUpdate) => {
         startTransition(() => {

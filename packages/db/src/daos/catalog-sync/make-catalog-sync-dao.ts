@@ -21,18 +21,18 @@ export const makeCatalogSyncDAO = E.gen(function* () {
     "CatalogSyncDAO.getByCatalog",
   )(function* ({ catalog }) {
     const rows = yield* sql`
-        SELECT
-          catalog,
-          checksum,
-          created_at AS createdAt,
-          updated_at AS updatedAt
-        FROM
-          catalog_sync
-        WHERE
-          catalog = ${catalog}
-        LIMIT
-          1
-      `;
+      SELECT
+        catalog,
+        checksum,
+        created_at AS createdAt,
+        updated_at AS updatedAt
+      FROM
+        catalog_sync
+      WHERE
+        catalog = ${catalog}
+      LIMIT
+        1
+    `;
 
     const catalogSyncs = yield* decodeCatalogSyncRows(rows);
     const catalogSync = catalogSyncs[0];
@@ -48,20 +48,20 @@ export const makeCatalogSyncDAO = E.gen(function* () {
     const now = yield* DateTime.now.pipe(E.map(DateTime.toEpochMillis));
 
     yield* sql`
-        INSERT INTO
-          catalog_sync (catalog, checksum, created_at, updated_at)
-        VALUES
-          (
-            ${catalog},
-            ${checksum},
-            ${now},
-            ${now}
-          )
-        ON CONFLICT (catalog) DO UPDATE
-        SET
-          checksum = excluded.checksum,
-          updated_at = excluded.updated_at
-      `;
+      INSERT INTO
+        catalog_sync (catalog, checksum, created_at, updated_at)
+      VALUES
+        (
+          ${catalog},
+          ${checksum},
+          ${now},
+          ${now}
+        )
+      ON CONFLICT (catalog) DO UPDATE
+      SET
+        checksum = excluded.checksum,
+        updated_at = excluded.updated_at
+    `;
   });
 
   return {

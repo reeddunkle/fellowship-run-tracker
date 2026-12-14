@@ -6,6 +6,7 @@ import { splitFellowshipLogFile } from "@frt/api/services/fellowship/utilities/s
 import { NonEmptyStringSchema } from "@frt/shared/util/common-schemas.ts";
 
 type SplitLogCommandInput = {
+  readonly filter: boolean;
   readonly inputFilePath: string;
   readonly outputDirectoryPath: string;
 };
@@ -14,12 +15,20 @@ const runSplitLogCommand = E.fn("runSplitLogCommand")(function* (
   input: SplitLogCommandInput,
 ) {
   const result = yield* splitFellowshipLogFile({
+    filter: input.filter,
     inputFilePath: input.inputFilePath,
     outputDirectoryPath: input.outputDirectoryPath,
   });
 
   yield* E.logInfo("Split Fellowship log completed.", {
     attemptCount: result.attemptCount,
+    files: result.outputs.map((output) => {
+      return {
+        filePath: output.filePath,
+        isComplete: output.isComplete,
+        lineCount: output.retainedLineCount,
+      };
+    }),
     totalLineCount: result.totalLineCount,
   });
 });
@@ -27,6 +36,12 @@ const runSplitLogCommand = E.fn("runSplitLogCommand")(function* (
 export const splitLogCommand = Command.make(
   "split-log",
   {
+    filter: Flag.Boolean("filter").pipe(
+      Flag.withDefault(false),
+      Flag.withDescription(
+        "Keep only the lines the tracker uses, like filter-log.",
+      ),
+    ),
     inputFilePath: Flag.String("log").pipe(
       Flag.withAlias("l"),
       Flag.withSchema(NonEmptyStringSchema),
@@ -41,6 +56,6 @@ export const splitLogCommand = Command.make(
   runSplitLogCommand,
 ).pipe(
   Command.withDescription(
-    "Split a combat log into one file per dungeon attempt.",
+    "Split a combat log into one file per dungeon attempt, starting at the zone change that leads into it.",
   ),
 );

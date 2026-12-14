@@ -14,7 +14,7 @@ import {
   replayScenarioLog,
   seedLiveTrackingScenario,
 } from "@frt/api/tests/e2e/live-tracking/live-tracking-test-harness.ts";
-import { godfallQuarry64TimedScenario } from "@frt/api/tests/e2e/live-tracking/scenarios/godfall-quarry-64-timed/scenario.ts";
+import { silkenHollow17TimedScenario } from "@frt/api/tests/e2e/live-tracking/scenarios/silken-hollow-17-timed/scenario.ts";
 
 const LIVE_TRACKING_TEST_TIMEOUT = 30_000;
 const HISTORY_POLL_INTERVAL = "50 millis";
@@ -22,9 +22,9 @@ const HISTORY_POLL_TIMEOUT = "5 seconds";
 
 describe("live tracking", () => {
   test(
-    "streams a timed Godfall Quarry run over the API while its log is written, then records it in history",
+    "streams a timed season 3.2 Silken Hollow 17 run over the API while its log is written, then records it in history",
     async () => {
-      const scenario = godfallQuarry64TimedScenario;
+      const scenario = silkenHollow17TimedScenario;
 
       const result = await E.gen(function* () {
         const harness = yield* makeLiveTrackingTestHarness();
@@ -110,6 +110,22 @@ describe("live tracking", () => {
       expect(
         result.completedMessage.state.dungeonRun?.endedAtMilliseconds,
       ).not.toBeNull();
+      expect(result.completedMessage.state.observations).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ targetId: "132", type: "UNIT_DEATH" }),
+          expect.objectContaining({ targetId: "266", type: "UNIT_DEATH" }),
+          expect.objectContaining({ targetId: "33", type: "ENCOUNTER_START" }),
+          expect.objectContaining({ targetId: "33", type: "ENCOUNTER_END" }),
+          expect.objectContaining({ targetId: "268", type: "UNIT_DEATH" }),
+        ]),
+      );
+      expect(
+        result.completedMessage.state.observations.filter((observation) => {
+          return (
+            observation.type === "UNIT_DEATH" && observation.targetId === "266"
+          );
+        }),
+      ).toHaveLength(6);
       expect(result.history.ownRunCount).toBe(1);
     },
     LIVE_TRACKING_TEST_TIMEOUT,

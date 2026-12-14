@@ -5,7 +5,7 @@ import { type LiveTrackingScenario } from "@frt/api/tests/e2e/live-tracking/live
 
 import { configuration, label } from "./configuration.ts";
 
-export const godfallQuarry64TimedScenario = {
+export const silkenHollow17TimedScenario = {
   configuration,
   label,
   logFilePath: path.join(import.meta.dirname, "log.txt"),

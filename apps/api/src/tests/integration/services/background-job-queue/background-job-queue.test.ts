@@ -46,10 +46,10 @@ const BackgroundJobRunnerTestLive = BackgroundJobRunner.layerNoDeps.pipe(
 );
 
 const REPORT_CODE = Schema.decodeSync(FellowshipLogsReportCodeSchema)(
-  "XdfFZzgHBJNr6m3v",
+  "wFLN9zGBX7mkCRbJ",
 );
 
-const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(15);
+const FIGHT_ID = Schema.decodeSync(FellowshipLogsFightIdSchema)(11);
 
 const STUB_DUNGEON_RUN_ID = Schema.decodeSync(DungeonRunIdSchema)(
   "00000000-0000-7000-8000-000000000000",

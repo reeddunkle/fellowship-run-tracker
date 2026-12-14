@@ -1,6 +1,9 @@
 import { PlusIcon } from "lucide-react";
 
-import { ADVENTURE_DUNGEON_LEVEL } from "@frt/shared/fellowship/validation/fellowship-common.ts";
+import {
+  ADVENTURE_DIFFICULTY_LABELS,
+  ADVENTURE_DUNGEON_LEVEL,
+} from "@frt/shared/fellowship/validation/fellowship-common.ts";
 import { type RequirementEventType } from "@frt/shared/fellowship/validation/requirement-event-type-schema.ts";
 import { Button } from "@frt/ui/primitives/button.tsx";
 import { Field, FieldError, FieldLabel } from "@frt/ui/primitives/field.tsx";
@@ -42,9 +45,9 @@ const pinnacleOptions = [
 ] as const;
 
 const adventureDifficultyOptions = [
-  { label: "Easy", value: "EASY" },
-  { label: "Medium", value: "MEDIUM" },
-  { label: "Hard", value: "HARD" },
+  { label: ADVENTURE_DIFFICULTY_LABELS.EASY, value: "EASY" },
+  { label: ADVENTURE_DIFFICULTY_LABELS.MEDIUM, value: "MEDIUM" },
+  { label: ADVENTURE_DIFFICULTY_LABELS.HARD, value: "HARD" },
 ] as const;
 
 type ConfigurationEditorFormFieldsProps = {

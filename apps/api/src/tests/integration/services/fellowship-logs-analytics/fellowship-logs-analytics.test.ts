@@ -62,7 +62,12 @@ describe("FellowshipLogsAnalytics", () => {
         ),
       );
 
-      return yield* sql`SELECT * FROM fellowship_logs_request`;
+      return yield* sql`
+        SELECT
+          *
+        FROM
+          fellowship_logs_request
+      `;
     }).pipe(E.provide(makePersistenceTestLayer()), runTest);
 
     expect(rows).toHaveLength(1);
