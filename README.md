@@ -99,7 +99,7 @@ pnpm cli --help
 pnpm cli replay-log --help
 ```
 
-Commands include `serve` (run the API without Electron), `setup-database`, `replay-log`, `filter-log`, `split-log`, `generate-lss`, `generate-unit-catalog`, and `capture-fellowship-logs-report`.
+Commands include `serve` (run the API without Electron), `setup-database`, `replay-log`, `filter-log`, `split-log`, `generate-lss`, `generate-catalogs`, and `capture-fellowship-logs-report`.
 
 ## Other useful commands
 

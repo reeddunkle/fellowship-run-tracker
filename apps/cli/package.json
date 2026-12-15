@@ -11,6 +11,7 @@
   "scripts": {
     "clean": "git clean -Xdfq -- dist tsconfig.effect.tsbuildinfo",
     "start": "tsx src/main.ts",
+    "test": "vitest run",
     "typecheck": "tsc --project tsconfig.effect.json"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
     "@effect/tsgo": "catalog:effect",
     "@effect/tsgo-win32-x64": "catalog:effect",
     "@types/node": "catalog:node",
-    "typescript": "catalog:typescript"
+    "typescript": "catalog:typescript",
+    "vitest": "catalog:testing"
   }
 }

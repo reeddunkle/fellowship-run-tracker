@@ -67,6 +67,29 @@ describe("loadEffectiveFellowshipCatalogs", () => {
     );
   });
 
+  test("keeps names, kill scores, and placements generated from the game data", async () => {
+    const catalogs = await runTest(loadEffectiveFellowshipCatalogs);
+
+    expect(catalogs.units).toContainEqual({
+      dungeonIds: ["5", "12", "23"],
+      groupKey: null,
+      id: "10",
+      killScore: 3,
+      name: "Ashen Arsonist",
+      status: "ACTIVE",
+      variant: null,
+    });
+    expect(catalogs.units).toContainEqual({
+      dungeonIds: ["23"],
+      groupKey: null,
+      id: "16",
+      killScore: 2,
+      name: "Coldbrine Elementalist",
+      status: "ACTIVE",
+      variant: null,
+    });
+  });
+
   test("loads catalogs through an effect", async () => {
     await runTest(
       loadEffectiveFellowshipCatalogs.pipe(

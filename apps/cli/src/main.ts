@@ -8,8 +8,8 @@ import { authorizeFellowshipLogsCommand } from "@frt/cli/commands/authorize-fell
 import { benchParseCommand } from "@frt/cli/commands/bench-parse-command.ts";
 import { captureFellowshipLogsReportCommand } from "@frt/cli/commands/capture-fellowship-logs-report-command.ts";
 import { filterLogCommand } from "@frt/cli/commands/filter-log-command.ts";
+import { generateCatalogsCommand } from "@frt/cli/commands/generate-catalogs-command.ts";
 import { generateLSSCommand } from "@frt/cli/commands/generate-lss-command.ts";
-import { generateUnitCatalogCommand } from "@frt/cli/commands/generate-unit-catalog-command.ts";
 import { inspectFellowshipLogsFixtureCommand } from "@frt/cli/commands/inspect-fellowship-logs-fixture-command.ts";
 import { probeFellowshipLogsEncountersCommand } from "@frt/cli/commands/probe-fellowship-logs-encounters-command.ts";
 import { probeFellowshipLogsOAuthCommand } from "@frt/cli/commands/probe-fellowship-logs-oauth-command.ts";
@@ -31,8 +31,8 @@ const cli = Command.make("fellowship-run-tracker").pipe(
     benchParseCommand,
     captureFellowshipLogsReportCommand,
     filterLogCommand,
+    generateCatalogsCommand,
     generateLSSCommand,
-    generateUnitCatalogCommand,
     inspectFellowshipLogsFixtureCommand,
     probeFellowshipLogsEncountersCommand,
     probeFellowshipLogsOAuthCommand,

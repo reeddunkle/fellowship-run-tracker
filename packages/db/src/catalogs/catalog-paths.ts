@@ -18,3 +18,15 @@ export const FELLOWSHIP_UNIT_CATALOG_FILE_PATH = path.join(
   "unit",
   "fellowship-unit-catalog.json",
 );
+
+export const FELLOWSHIP_DUNGEON_CATALOG_FILE_PATH = path.join(
+  import.meta.dirname,
+  "dungeon",
+  "fellowship-dungeon-catalog.json",
+);
+
+export const FELLOWSHIP_ENCOUNTER_CATALOG_FILE_PATH = path.join(
+  import.meta.dirname,
+  "encounter",
+  "fellowship-encounter-catalog.json",
+);

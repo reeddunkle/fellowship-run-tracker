@@ -4,22 +4,14 @@ import * as Order from "effect/Order";
 import * as Schema from "effect/Schema";
 
 import { FELLOWSHIP_ABILITY } from "@frt/db/catalogs/ability/fellowship-ability-catalog.ts";
-import { FELLOWSHIP_DUNGEON } from "@frt/db/catalogs/dungeon/fellowship-dungeon-catalog.ts";
-import { FELLOWSHIP_ENCOUNTER } from "@frt/db/catalogs/encounter/fellowship-encounter-catalog.ts";
-import { FellowshipSeasonalCatalogSchema } from "@frt/db/catalogs/seasonal/fellowship-seasonal-catalog-schema.ts";
+import { type FellowshipDungeonCatalog } from "@frt/db/catalogs/dungeon/fellowship-dungeon-catalog-schema.ts";
+import { loadFellowshipDungeonCatalog } from "@frt/db/catalogs/dungeon/load-fellowship-dungeon-catalog.ts";
+import { type FellowshipEncounterCatalog } from "@frt/db/catalogs/encounter/fellowship-encounter-catalog-schema.ts";
+import { loadFellowshipEncounterCatalog } from "@frt/db/catalogs/encounter/load-fellowship-encounter-catalog.ts";
+import { type FellowshipSeasonalCatalog } from "@frt/db/catalogs/seasonal/fellowship-seasonal-catalog-schema.ts";
+import { loadFellowshipSeasonalCatalogs } from "@frt/db/catalogs/seasonal/load-fellowship-seasonal-catalogs.ts";
+import { type FellowshipUnitCatalog } from "@frt/db/catalogs/unit/fellowship-unit-catalog-schema.ts";
 import { loadFellowshipUnitCatalog } from "@frt/db/catalogs/unit/load-fellowship-unit-catalog.ts";
-
-import october2026SeasonalCatalogJson from "./seasonal/2026-10-22.json" with {
-  type: "json",
-};
-import december2026SeasonalCatalogJson from "./seasonal/2026-12-10.json" with {
-  type: "json",
-};
-
-const SEASONAL_CATALOGS_JSON = [
-  october2026SeasonalCatalogJson,
-  december2026SeasonalCatalogJson,
-];
 
 type CatalogEntry = Readonly<Record<string, unknown>>;
 
@@ -58,17 +50,22 @@ function mergeCatalog<Entry extends CatalogEntry, Patch extends CatalogEntry>({
   );
 }
 
-export const loadEffectiveFellowshipCatalogs = E.gen(function* () {
-  const seasonalCatalogs = yield* Schema.decodeUnknownEffect(
-    Schema.Array(FellowshipSeasonalCatalogSchema),
-  )(SEASONAL_CATALOGS_JSON);
-  const unitCatalog = yield* loadFellowshipUnitCatalog();
-
+export function mergeFellowshipCatalogs({
+  dungeonCatalog,
+  encounterCatalog,
+  seasonalCatalogs,
+  unitCatalog,
+}: {
+  readonly dungeonCatalog: FellowshipDungeonCatalog;
+  readonly encounterCatalog: FellowshipEncounterCatalog;
+  readonly seasonalCatalogs: ReadonlyArray<FellowshipSeasonalCatalog>;
+  readonly unitCatalog: FellowshipUnitCatalog;
+}) {
   const dungeons = mergeCatalog({
     additions: seasonalCatalogs.flatMap((catalog) => {
       return catalog.dungeons.additions;
     }),
-    base: Object.values(FELLOWSHIP_DUNGEON),
+    base: dungeonCatalog,
     getKey: (entry) => entry.dungeonId,
     patches: seasonalCatalogs.flatMap((catalog) => {
       return catalog.dungeons.patches;
@@ -78,7 +75,7 @@ export const loadEffectiveFellowshipCatalogs = E.gen(function* () {
     additions: seasonalCatalogs.flatMap((catalog) => {
       return catalog.encounters.additions;
     }),
-    base: Object.values(FELLOWSHIP_ENCOUNTER),
+    base: encounterCatalog,
     getKey: (entry) => `${entry.dungeonId}:${entry.encounterId}`,
     patches: seasonalCatalogs.flatMap((catalog) => {
       return catalog.encounters.patches;
@@ -93,6 +90,17 @@ export const loadEffectiveFellowshipCatalogs = E.gen(function* () {
     patches: seasonalCatalogs.flatMap((catalog) => {
       return catalog.units.patches;
     }),
+  });
+
+  return { dungeons, encounters, units } as const;
+}
+
+export const loadEffectiveFellowshipCatalogs = E.gen(function* () {
+  const { dungeons, encounters, units } = mergeFellowshipCatalogs({
+    dungeonCatalog: yield* loadFellowshipDungeonCatalog(),
+    encounterCatalog: yield* loadFellowshipEncounterCatalog(),
+    seasonalCatalogs: yield* loadFellowshipSeasonalCatalogs(),
+    unitCatalog: yield* loadFellowshipUnitCatalog(),
   });
 
   const dungeonIds = new Set(

@@ -12,6 +12,7 @@ const FellowshipUnitCatalogEntrySchema = Schema.Struct({
   dungeonIds: Schema.Array(DungeonIdSchema),
   groupKey: Schema.NullOr(NonEmptyStringSchema),
   id: NonEmptyStringSchema,
+  killScore: Schema.NullOr(Schema.Finite),
   name: NonEmptyStringSchema,
   status: FellowshipUnitStatusSchema,
   variant: Schema.NullOr(NonEmptyStringSchema),
@@ -22,3 +23,8 @@ export const FellowshipUnitCatalogSchema = Schema.Array(
 );
 
 export type FellowshipUnitCatalog = typeof FellowshipUnitCatalogSchema.Type;
+
+export const FellowshipUnitCatalogFileSchema = Schema.Struct({
+  steamBuildId: NonEmptyStringSchema,
+  units: FellowshipUnitCatalogSchema,
+});

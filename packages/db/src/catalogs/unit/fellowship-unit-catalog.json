@@ -1,1338 +1,2389 @@
-[
-  {
-    "dungeonIds": ["11"],
-    "groupKey": null,
-    "id": "CM_RubiliteTriggerstone",
-    "name": "Rubilite Triggerstone",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["24"],
-    "groupKey": null,
-    "id": "SH_QuiveringEggSac",
-    "name": "Quivering Egg Sac",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "12", "23"],
-    "groupKey": null,
-    "id": "10",
-    "name": "Ashen Arsonist",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "11",
-    "name": "Icebite Reaver",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "12", "23"],
-    "groupKey": null,
-    "id": "12",
-    "name": "Raging Pillager",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["21", "23", "24"],
-    "groupKey": null,
-    "id": "13",
-    "name": "Frenzied Looter",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "14",
-    "name": "Craven Hiisi",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23", "31"],
-    "groupKey": null,
-    "id": "15",
-    "name": "Coldbrine Fiend",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "18",
-    "name": "Auga Handhafi the Blind",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "22",
-    "name": "Kaldurson Isilagður",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "23",
-    "name": "Kaldurson Eldsupptok",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "25",
-    "name": "Fodir Kaldur",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "28",
-    "name": "Chilgar the Drowned",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "29",
-    "name": "Nightmist Whisperer",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "30",
-    "name": "Shadow of Ulmorgat",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "12", "23"],
-    "groupKey": null,
-    "id": "32",
-    "name": "Nightmist Cutthroat",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "33",
-    "name": "Bleakfrost Slaver",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23"],
-    "groupKey": null,
-    "id": "34",
-    "name": "Bleakfrost Mystic",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["21"],
-    "groupKey": null,
-    "id": "36",
-    "name": "Urrak Witch",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["21"],
-    "groupKey": null,
-    "id": "37",
-    "name": "Urrak Slaver",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["21"],
-    "groupKey": null,
-    "id": "38",
-    "name": "Slavebind Totem",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11", "21"],
-    "groupKey": null,
-    "id": "39",
-    "name": "Outrunner",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11", "21"],
-    "groupKey": null,
-    "id": "40",
-    "name": "Horned Seer",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11", "21"],
-    "groupKey": null,
-    "id": "41",
-    "name": "Gorestained Butcher",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11", "21"],
-    "groupKey": null,
-    "id": "42",
-    "name": "Desecrator",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["21"],
-    "groupKey": null,
-    "id": "43",
-    "name": "Slavetrader Brull",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["21"],
-    "groupKey": null,
-    "id": "44",
-    "name": "Drazhul the Fleshbroker",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["12", "13", "15"],
-    "groupKey": null,
-    "id": "48",
-    "name": "Dire Rat",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6"],
-    "groupKey": null,
-    "id": "87",
-    "name": "Sin-Magir",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["24"],
-    "groupKey": null,
-    "id": "89",
-    "name": "Spiderling",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["24"],
-    "groupKey": null,
-    "id": "90",
-    "name": "Rotheart Recluse",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["24"],
-    "groupKey": null,
-    "id": "91",
-    "name": "Gravesnare Kidnapper",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["24"],
-    "groupKey": null,
-    "id": "92",
-    "name": "Vexira, Mother of Nightmares",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6", "15"],
-    "groupKey": null,
-    "id": "94",
-    "name": "Water Elemental",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["15"],
-    "groupKey": null,
-    "id": "97",
-    "name": "Hollowed Corsair",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["15"],
-    "groupKey": null,
-    "id": "98",
-    "name": "Fading Raider",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["15"],
-    "groupKey": null,
-    "id": "99",
-    "name": "Deepbound Magi",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6", "13", "15"],
-    "groupKey": null,
-    "id": "100",
-    "name": "Lost Soul",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["15"],
-    "groupKey": null,
-    "id": "102",
-    "name": "Tormented Spectre",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["15"],
-    "groupKey": null,
-    "id": "103",
-    "name": "Vengeful Shade",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["15"],
-    "groupKey": null,
-    "id": "104",
-    "name": "Witchreef Lasher",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["15"],
-    "groupKey": null,
-    "id": "105",
-    "name": "Sinthara",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "107",
-    "name": "Tide Witch",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "109",
-    "name": "Jungle Stalker",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "110",
-    "name": "Bleachbone Brute",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "114",
-    "name": "Saltsworn Scallywag",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6", "13"],
-    "groupKey": null,
-    "id": "115",
-    "name": "Greedspawn Sentinel",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6", "13"],
-    "groupKey": null,
-    "id": "116",
-    "name": "Gravescythe",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6", "13"],
-    "groupKey": null,
-    "id": "118",
-    "name": "Greedbound Prism",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "119",
-    "name": "Scuttlejack Cannoneer",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "121",
-    "name": "Bael'Aurum",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "124",
-    "name": "Deathless Katrine",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "125",
-    "name": "First Mate Marrow",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "126",
-    "name": "Soulpowder Buccaneer",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["13"],
-    "groupKey": null,
-    "id": "127",
-    "name": "Bilgerat",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "6", "13", "21"],
-    "groupKey": null,
-    "id": "128",
-    "name": "Barbarous Lasher",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["12"],
-    "groupKey": null,
-    "id": "129",
-    "name": "Stormscreamer",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["12", "24"],
-    "groupKey": null,
-    "id": "130",
-    "name": "Shinchopper",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["12", "24"],
-    "groupKey": null,
-    "id": "131",
-    "name": "Facestabber",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["12", "24"],
-    "groupKey": null,
-    "id": "132",
-    "name": "Bully Basher",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["12"],
-    "groupKey": null,
-    "id": "133",
-    "name": "Warlord Brogg",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "12", "21"],
-    "groupKey": null,
-    "id": "134",
-    "name": "Mancatcher",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11", "25"],
-    "groupKey": null,
-    "id": "136",
-    "name": "Skittershard",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11", "21"],
-    "groupKey": null,
-    "id": "137",
-    "name": "Mangy Brute",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11"],
-    "groupKey": null,
-    "id": "138",
-    "name": "Corrupted Totemic",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11"],
-    "groupKey": null,
-    "id": "139",
-    "name": "Bloodstone Goliath",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11"],
-    "groupKey": null,
-    "id": "140",
-    "name": "Akari the Everdawn Lord",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11"],
-    "groupKey": null,
-    "id": "141",
-    "name": "Malgut the Fetid",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["11"],
-    "groupKey": null,
-    "id": "142",
-    "name": "Blighted Dawnbloom",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["8"],
-    "groupKey": null,
-    "id": "151",
-    "name": "Expedition Lookout",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["8", "31"],
-    "groupKey": null,
-    "id": "152",
-    "name": "Ice Shardling",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8"],
-    "groupKey": null,
-    "id": "153",
-    "name": "Eldrin Chronomancer",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8", "31"],
-    "groupKey": null,
-    "id": "154",
-    "name": "Greater Ice Elemental",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8", "23", "31"],
-    "groupKey": null,
-    "id": "155",
-    "name": "Frozen Remnant",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["8"],
-    "groupKey": null,
-    "id": "156",
-    "name": "Apostate Veras",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8"],
-    "groupKey": null,
-    "id": "157",
-    "name": "Coldheart Assassin",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8", "31"],
-    "groupKey": null,
-    "id": "160",
-    "name": "Spellbound Golem",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "31"],
-    "groupKey": null,
-    "id": "161",
-    "name": "Ice Shardling",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8", "31"],
-    "groupKey": null,
-    "id": "162",
-    "name": "Tundra Stalker",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8", "31"],
-    "groupKey": null,
-    "id": "163",
-    "name": "Deceitful Scholar",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8", "31"],
-    "groupKey": null,
-    "id": "164",
-    "name": "Eldrin Sentinel",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8", "31"],
-    "groupKey": null,
-    "id": "165",
-    "name": "Eldrin Recruit",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "8", "31"],
-    "groupKey": null,
-    "id": "166",
-    "name": "Blade of Cithrel",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7", "31"],
-    "groupKey": null,
-    "id": "167",
-    "name": "Corrupter",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7"],
-    "groupKey": null,
-    "id": "168",
-    "name": "Noor, The Betrayer",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7"],
-    "groupKey": null,
-    "id": "169",
-    "name": "Ancient Koros",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["7"],
-    "groupKey": null,
-    "id": "170",
-    "name": "Cithrel",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["25"],
-    "groupKey": null,
-    "id": "172",
-    "name": "Godfall Titan",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6"],
-    "groupKey": null,
-    "id": "173",
-    "name": "Acolyte of Sinnari",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6"],
-    "groupKey": null,
-    "id": "174",
-    "name": "Nightbound Magi",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6"],
-    "groupKey": null,
-    "id": "175",
-    "name": "Tombguard Reaver",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6"],
-    "groupKey": null,
-    "id": "176",
-    "name": "Sandsworn Husk",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6"],
-    "groupKey": null,
-    "id": "177",
-    "name": "Gravebreaker Brute",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["6"],
-    "groupKey": null,
-    "id": "179",
-    "name": "Dunesnare Hunter",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "21"],
-    "groupKey": null,
-    "id": "182",
-    "name": "Slaughtervine",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "6", "13", "21"],
-    "groupKey": null,
-    "id": "183",
-    "name": "Ruins Lasher",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "21"],
-    "groupKey": null,
-    "id": "185",
-    "name": "Bloodfang Raider",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5"],
-    "groupKey": null,
-    "id": "186",
-    "name": "Hulking Bulgore",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "12"],
-    "groupKey": null,
-    "id": "189",
-    "name": "Executioner",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5"],
-    "groupKey": null,
-    "id": "190",
-    "name": "Sickle",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "21"],
-    "groupKey": null,
-    "id": "191",
-    "name": "Hellcaller",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "21"],
-    "groupKey": null,
-    "id": "192",
-    "name": "Initiate",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "12"],
-    "groupKey": null,
-    "id": "193",
-    "name": "Profane Invoker",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5"],
-    "groupKey": null,
-    "id": "198",
-    "name": "Moar'gore, Master of Sacrifice",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5"],
-    "groupKey": null,
-    "id": "199",
-    "name": "Vun’Kahr, the Thorned Maw",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5"],
-    "groupKey": null,
-    "id": "200",
-    "name": "Prophet Ez'rath",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["5", "21"],
-    "groupKey": null,
-    "id": "201",
-    "name": "Bloodfang",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["25"],
-    "groupKey": null,
-    "id": "241",
-    "name": "Godfall Wardstone",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["25"],
-    "groupKey": null,
-    "id": "243",
-    "name": "Task Master",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["25"],
-    "groupKey": null,
-    "id": "244",
-    "name": "Nezari Bolter",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["25"],
-    "groupKey": null,
-    "id": "245",
-    "name": "Quarry Stalker",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["21", "25"],
-    "groupKey": null,
-    "id": "246",
-    "name": "Dredge",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["25"],
-    "groupKey": null,
-    "id": "247",
-    "name": "Enforcer",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["25"],
-    "groupKey": null,
-    "id": "248",
-    "name": "Arcane Warden",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["25"],
-    "groupKey": null,
-    "id": "249",
-    "name": "Enraged Earth Elemental",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["24"],
-    "groupKey": null,
-    "id": "266",
-    "name": "Venomdrinker",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["24"],
-    "groupKey": null,
-    "id": "267",
-    "name": "Eggbearer",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["24"],
-    "groupKey": null,
-    "id": "268",
-    "name": "Carrion Horror",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["25"],
-    "groupKey": null,
-    "id": "270",
-    "name": "Vaerith Vorn",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": null,
-    "id": "274",
-    "name": "Emissary of the Shadow Lord",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": "CHICKEN",
-    "id": "276",
-    "name": "Chicken",
-    "status": "ACTIVE",
-    "variant": "Small"
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": "CHICKEN",
-    "id": "277",
-    "name": "Chicken",
-    "status": "ACTIVE",
-    "variant": "Medium"
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": "CHICKEN",
-    "id": "278",
-    "name": "Chicken",
-    "status": "ACTIVE",
-    "variant": "Large"
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": null,
-    "id": "280",
-    "name": "Ghorn the Avalanche",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": null,
-    "id": "281",
-    "name": "Eira the White Witch",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": null,
-    "id": "282",
-    "name": "Krumbug the Naughty",
-    "status": "INACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": null,
-    "id": "283",
-    "name": "Winter Trickster Rat",
-    "status": "INACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": null,
-    "id": "284",
-    "name": "Ghorn the Giant",
-    "status": "INACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": [
-      "5",
-      "6",
-      "7",
-      "8",
-      "11",
-      "12",
-      "13",
-      "15",
-      "21",
-      "23",
-      "24",
-      "25",
-      "29",
-      "30",
-      "31"
-    ],
-    "groupKey": null,
-    "id": "286",
-    "name": "Anomalous Orb",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["23", "31"],
-    "groupKey": null,
-    "id": "313",
-    "name": "Glacial Bear",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["12", "23", "31"],
-    "groupKey": null,
-    "id": "314",
-    "name": "Dire Wolf",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["31"],
-    "groupKey": null,
-    "id": "315",
-    "name": "Overlord Varux",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29", "30"],
-    "groupKey": null,
-    "id": "316",
-    "name": "Sanguine Echo",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["30", "31"],
-    "groupKey": null,
-    "id": "317",
-    "name": "Sanguine Crusher",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["30"],
-    "groupKey": null,
-    "id": "318",
-    "name": "Xul’vorith, Sentinel of the Bloodbound Gate",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["30"],
-    "groupKey": null,
-    "id": "319",
-    "name": "Han-Eth, Sentry of Xul",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["30"],
-    "groupKey": null,
-    "id": "321",
-    "name": "Vel’korath the Sanctified, Vision of the Covenant",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29", "30"],
-    "groupKey": null,
-    "id": "326",
-    "name": "Heart of Rot",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29"],
-    "groupKey": null,
-    "id": "327",
-    "name": "Undying Champion",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29"],
-    "groupKey": null,
-    "id": "328",
-    "name": "Meandering Acolyte",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29"],
-    "groupKey": null,
-    "id": "329",
-    "name": "Restless Protector",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29"],
-    "groupKey": null,
-    "id": "330",
-    "name": "Xurath, Fist of the Warden",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29", "30", "31"],
-    "groupKey": null,
-    "id": "331",
-    "name": "Sanguine Disciple",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29", "30", "31"],
-    "groupKey": null,
-    "id": "332",
-    "name": "Stalking Grim",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29", "30", "31"],
-    "groupKey": null,
-    "id": "333",
-    "name": "Heskyr Zealot",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29", "30", "31"],
-    "groupKey": null,
-    "id": "334",
-    "name": "Heskyr Brood",
-    "status": "ACTIVE",
-    "variant": null
-  },
-  {
-    "dungeonIds": ["29", "30", "31"],
-    "groupKey": null,
-    "id": "336",
-    "name": "Heskyr Magus",
-    "status": "ACTIVE",
-    "variant": null
-  }
-]
+{
+  "steamBuildId": "27319798",
+  "units": [
+    {
+      "dungeonIds": ["11"],
+      "groupKey": null,
+      "id": "CM_RubiliteTriggerstone",
+      "killScore": null,
+      "name": "Rubilite Triggerstone",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["24"],
+      "groupKey": null,
+      "id": "SH_QuiveringEggSac",
+      "killScore": null,
+      "name": "Quivering Egg Sac",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "3",
+      "killScore": 0,
+      "name": "Malevolent Shade",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "4",
+      "killScore": 0,
+      "name": "Tanking Dummy",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "5",
+      "killScore": 0,
+      "name": "Training Dummy",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "23"],
+      "groupKey": null,
+      "id": "10",
+      "killScore": 3,
+      "name": "Ashen Arsonist",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "11",
+      "killScore": 5,
+      "name": "Icebite Reaver",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21", "23"],
+      "groupKey": null,
+      "id": "12",
+      "killScore": 2,
+      "name": "Raging Pillager",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["21", "23", "24"],
+      "groupKey": null,
+      "id": "13",
+      "killScore": 1,
+      "name": "Gold Hoarder",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "14",
+      "killScore": 1,
+      "name": "Craven Hiisi",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "23", "31"],
+      "groupKey": null,
+      "id": "15",
+      "killScore": 3,
+      "name": "Coldbrine Fiend",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "16",
+      "killScore": 2,
+      "name": "Coldbrine Elementalist",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "17",
+      "killScore": 0,
+      "name": "Nightmist Fiend",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "18",
+      "killScore": 0,
+      "name": "Auga Handhafi the Blind",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "22",
+      "killScore": 15,
+      "name": "Kaldurson Isilagður",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "23",
+      "killScore": 15,
+      "name": "Kaldurson Eldsupptok",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "24",
+      "killScore": 0,
+      "name": "Ice Tomb",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "25",
+      "killScore": 0,
+      "name": "Fodir Kaldur",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "27",
+      "killScore": null,
+      "name": "Large Orb",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "28",
+      "killScore": 0,
+      "name": "Chilgar the Drowned",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "29",
+      "killScore": 4,
+      "name": "Nightmist Whisperer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "30",
+      "killScore": 5,
+      "name": "Shadow of Ulmorgat",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "31",
+      "killScore": 0,
+      "name": "Nightmist Fiend",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21", "23"],
+      "groupKey": null,
+      "id": "32",
+      "killScore": 3,
+      "name": "Skulking Cutthroat",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "33",
+      "killScore": 3,
+      "name": "Bleakfrost Slaver",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["23"],
+      "groupKey": null,
+      "id": "34",
+      "killScore": 4,
+      "name": "Bleakfrost Mystic",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["21"],
+      "groupKey": null,
+      "id": "36",
+      "killScore": 4,
+      "name": "Urrak Vinetwister",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12", "21"],
+      "groupKey": null,
+      "id": "37",
+      "killScore": 3,
+      "name": "Cruel Slaver",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["21"],
+      "groupKey": null,
+      "id": "38",
+      "killScore": 4,
+      "name": "Slavebind Totem",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11", "12", "21"],
+      "groupKey": null,
+      "id": "39",
+      "killScore": 2,
+      "name": "Hoofed Outrunner",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11", "12", "21"],
+      "groupKey": null,
+      "id": "40",
+      "killScore": 3,
+      "name": "Bloodrite Chanter",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11", "12", "21"],
+      "groupKey": null,
+      "id": "41",
+      "killScore": 5,
+      "name": "Gorestained Butcher",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11", "12", "21"],
+      "groupKey": null,
+      "id": "42",
+      "killScore": 3,
+      "name": "Savage Hunter",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["21"],
+      "groupKey": null,
+      "id": "43",
+      "killScore": 0,
+      "name": "Slavetrader Brull",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["21"],
+      "groupKey": null,
+      "id": "44",
+      "killScore": 0,
+      "name": "Drazhul the Fleshbroker",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "46",
+      "killScore": 1,
+      "name": "Rotten Wretch",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12", "13", "15"],
+      "groupKey": null,
+      "id": "48",
+      "killScore": 1,
+      "name": "Dire Rat",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "57",
+      "killScore": 1,
+      "name": "Shambler",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "61",
+      "killScore": 3,
+      "name": "Reanimated Archer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "62",
+      "killScore": 2,
+      "name": "Raised Knight",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "64",
+      "killScore": 5,
+      "name": "Necrotic Mass",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "65",
+      "killScore": 0,
+      "name": "Repair Bot",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "67",
+      "killScore": 2,
+      "name": "Fervent Soldier",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "68",
+      "killScore": 4,
+      "name": "Fallen Cleric",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "69",
+      "killScore": 0,
+      "name": "Defending Knight",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "70",
+      "killScore": 0,
+      "name": "Defending Cleric",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "71",
+      "killScore": 0,
+      "name": "Defending Archer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "77",
+      "killScore": 0,
+      "name": "War Machine",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "79",
+      "killScore": 0,
+      "name": "Boss Siege Graveyard",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "80",
+      "killScore": 0,
+      "name": "Operator X",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "81",
+      "killScore": 0,
+      "name": "Skullsaber",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "83",
+      "killScore": 0,
+      "name": "Warrior",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "84",
+      "killScore": 0,
+      "name": "Lunatic",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "85",
+      "killScore": 0,
+      "name": "Caster",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "86",
+      "killScore": 0,
+      "name": "Lifebringer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6"],
+      "groupKey": null,
+      "id": "87",
+      "killScore": 0,
+      "name": "Sin-Magir",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["24"],
+      "groupKey": null,
+      "id": "89",
+      "killScore": 0,
+      "name": "Spiderling",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["24", "29"],
+      "groupKey": null,
+      "id": "90",
+      "killScore": 3,
+      "name": "Rotheart Recluse",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["24", "29"],
+      "groupKey": null,
+      "id": "91",
+      "killScore": 4,
+      "name": "Gravesnare Kidnapper",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["24"],
+      "groupKey": null,
+      "id": "92",
+      "killScore": 0,
+      "name": "Vexira, Mother of Nightmares",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "11", "13", "15", "29"],
+      "groupKey": null,
+      "id": "94",
+      "killScore": 3,
+      "name": "Water Surger",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15"],
+      "groupKey": null,
+      "id": "97",
+      "killScore": 5,
+      "name": "Hollowed Corsair",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15"],
+      "groupKey": null,
+      "id": "98",
+      "killScore": 2,
+      "name": "Fading Deckhand",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["15", "24"],
+      "groupKey": null,
+      "id": "99",
+      "killScore": 5,
+      "name": "Anguished Magister",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "13", "15", "24", "29"],
+      "groupKey": null,
+      "id": "100",
+      "killScore": 1,
+      "name": "Lost Soul",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "101",
+      "killScore": null,
+      "name": "Premonition",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15"],
+      "groupKey": null,
+      "id": "102",
+      "killScore": 2,
+      "name": "Tormented Spectre",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15"],
+      "groupKey": null,
+      "id": "103",
+      "killScore": 3,
+      "name": "Vengeful Shade",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["15"],
+      "groupKey": null,
+      "id": "104",
+      "killScore": 1,
+      "name": "Witchreef Lasher",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["15"],
+      "groupKey": null,
+      "id": "105",
+      "killScore": 0,
+      "name": "Sinthara",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15", "29"],
+      "groupKey": null,
+      "id": "107",
+      "killScore": 4,
+      "name": "Witch of the Tides",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "21"],
+      "groupKey": null,
+      "id": "109",
+      "killScore": 3,
+      "name": "Jungle Stalker",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15"],
+      "groupKey": null,
+      "id": "110",
+      "killScore": 4,
+      "name": "Bleachbone Bouncer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "111",
+      "killScore": 0,
+      "name": "Spectral Swab",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "112",
+      "killScore": 0,
+      "name": "Gunpowder Rat",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "113",
+      "killScore": 0,
+      "name": "Shark",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15"],
+      "groupKey": null,
+      "id": "114",
+      "killScore": 2,
+      "name": "Saltsworn Scallywag",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "13", "21", "24"],
+      "groupKey": null,
+      "id": "115",
+      "killScore": 5,
+      "name": "Greedspawned Demon",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "13", "21", "24"],
+      "groupKey": null,
+      "id": "116",
+      "killScore": 3,
+      "name": "Spectre of Avarice",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "13", "21", "24"],
+      "groupKey": null,
+      "id": "118",
+      "killScore": 3,
+      "name": "Gilded Fiend",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15"],
+      "groupKey": null,
+      "id": "119",
+      "killScore": 5,
+      "name": "Scuttlejack Cannoneer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "120",
+      "killScore": 0,
+      "name": "Chains",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13"],
+      "groupKey": null,
+      "id": "121",
+      "killScore": 0,
+      "name": "Bael'Aurum",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "122",
+      "killScore": 0,
+      "name": "Orb of Bael'Aurum",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13"],
+      "groupKey": null,
+      "id": "124",
+      "killScore": 0,
+      "name": "Deathless Katrine",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13"],
+      "groupKey": null,
+      "id": "125",
+      "killScore": 0,
+      "name": "First Mate Marrow",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15"],
+      "groupKey": null,
+      "id": "126",
+      "killScore": 3,
+      "name": "Soulpowder Buccaneer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["13", "15"],
+      "groupKey": null,
+      "id": "127",
+      "killScore": 4,
+      "name": "Bilgerat",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "6", "11", "13", "21", "29"],
+      "groupKey": null,
+      "id": "128",
+      "killScore": 5,
+      "name": "Barbarous Lasher",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12"],
+      "groupKey": null,
+      "id": "129",
+      "killScore": 3,
+      "name": "Stormscreamer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12", "24"],
+      "groupKey": null,
+      "id": "130",
+      "killScore": 1,
+      "name": "Shinchopper",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12", "24"],
+      "groupKey": null,
+      "id": "131",
+      "killScore": 2,
+      "name": "Facestabber",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12", "24"],
+      "groupKey": null,
+      "id": "132",
+      "killScore": 4,
+      "name": "Bully Basher",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12"],
+      "groupKey": null,
+      "id": "133",
+      "killScore": 0,
+      "name": "Warlord Brogg",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21"],
+      "groupKey": null,
+      "id": "134",
+      "killScore": 2,
+      "name": "Mancatcher",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "135",
+      "killScore": 0,
+      "name": "Bloodstone Totem",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11", "25"],
+      "groupKey": null,
+      "id": "136",
+      "killScore": 1,
+      "name": "Skittershard",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11", "21"],
+      "groupKey": null,
+      "id": "137",
+      "killScore": 1,
+      "name": "Mangy Brute",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11"],
+      "groupKey": null,
+      "id": "138",
+      "killScore": 4,
+      "name": "Corrupted Totemic",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11"],
+      "groupKey": null,
+      "id": "139",
+      "killScore": 5,
+      "name": "Bloodstone Colossus",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11"],
+      "groupKey": null,
+      "id": "140",
+      "killScore": 0,
+      "name": "Akari the Everdawn Lord",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11"],
+      "groupKey": null,
+      "id": "141",
+      "killScore": 0,
+      "name": "Malgut the Fetid",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11"],
+      "groupKey": null,
+      "id": "142",
+      "killScore": 2,
+      "name": "Blighted Dawnbloom",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "143",
+      "killScore": 0,
+      "name": "Troll Wagonsmasher",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "144",
+      "killScore": 0,
+      "name": "Orc Lookout",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "145",
+      "killScore": 0,
+      "name": "Orc Spellcaster",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "146",
+      "killScore": 0,
+      "name": "Orc Brawler",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "147",
+      "killScore": 0,
+      "name": "Orc Bandit",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "149",
+      "killScore": 0,
+      "name": "Sylvie",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "150",
+      "killScore": 0,
+      "name": "Rime",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["8"],
+      "groupKey": null,
+      "id": "151",
+      "killScore": 1,
+      "name": "Expedition Lookout",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "31"],
+      "groupKey": null,
+      "id": "152",
+      "killScore": 1,
+      "name": "Ice Shardling",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8"],
+      "groupKey": null,
+      "id": "153",
+      "killScore": 4,
+      "name": "Eldrin Chronomancer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "31"],
+      "groupKey": null,
+      "id": "154",
+      "killScore": 6,
+      "name": "Glacial Colossus",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "23", "31"],
+      "groupKey": null,
+      "id": "155",
+      "killScore": 1,
+      "name": "Frozen Remnant",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["8"],
+      "groupKey": null,
+      "id": "156",
+      "killScore": 0,
+      "name": "Apostate Veras",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8"],
+      "groupKey": null,
+      "id": "157",
+      "killScore": 3,
+      "name": "Coldheart Assassin",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "158",
+      "killScore": 0,
+      "name": "Mirrored Ranger Captain",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "23", "31"],
+      "groupKey": null,
+      "id": "160",
+      "killScore": 5,
+      "name": "Raging Ice Elemental",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "31"],
+      "groupKey": null,
+      "id": "161",
+      "killScore": 1,
+      "name": "Ice Shardling",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "31"],
+      "groupKey": null,
+      "id": "162",
+      "killScore": 2,
+      "name": "Tundra Stalker",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "31"],
+      "groupKey": null,
+      "id": "163",
+      "killScore": 5,
+      "name": "Deceitful Scholar",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "31"],
+      "groupKey": null,
+      "id": "164",
+      "killScore": 3,
+      "name": "Icewyrm Sentinel",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "31"],
+      "groupKey": null,
+      "id": "165",
+      "killScore": 1,
+      "name": "Eldrin Swordsman",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "31"],
+      "groupKey": null,
+      "id": "166",
+      "killScore": 3,
+      "name": "Blade of Cithrel",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "8", "31"],
+      "groupKey": null,
+      "id": "167",
+      "killScore": 5,
+      "name": "Al'zerac Corruptor",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7"],
+      "groupKey": null,
+      "id": "168",
+      "killScore": 0,
+      "name": "Noor, The Betrayer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7"],
+      "groupKey": null,
+      "id": "169",
+      "killScore": 0,
+      "name": "Ancient Koros",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7"],
+      "groupKey": null,
+      "id": "170",
+      "killScore": 0,
+      "name": "Cithrel",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["25"],
+      "groupKey": null,
+      "id": "172",
+      "killScore": 0,
+      "name": "Godfall Titan",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6"],
+      "groupKey": null,
+      "id": "173",
+      "killScore": 3,
+      "name": "Acolyte of Sinnari",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6"],
+      "groupKey": null,
+      "id": "174",
+      "killScore": 5,
+      "name": "Nightbound Magi",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6"],
+      "groupKey": null,
+      "id": "175",
+      "killScore": 3,
+      "name": "Tombguard Reaver",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6"],
+      "groupKey": null,
+      "id": "176",
+      "killScore": 2,
+      "name": "Sandsworn Husk",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6"],
+      "groupKey": null,
+      "id": "177",
+      "killScore": 5,
+      "name": "Gravebreaker Brute",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6"],
+      "groupKey": null,
+      "id": "179",
+      "killScore": 3,
+      "name": "Dunesnare Hunter",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "180",
+      "killScore": null,
+      "name": "Demonic Portal",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "11", "13", "21", "29"],
+      "groupKey": null,
+      "id": "182",
+      "killScore": 1,
+      "name": "Wild Bloom",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "6", "13", "21"],
+      "groupKey": null,
+      "id": "183",
+      "killScore": 1,
+      "name": "Toxic Blossom",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "184",
+      "killScore": 0,
+      "name": "Chosen",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21"],
+      "groupKey": null,
+      "id": "185",
+      "killScore": 3,
+      "name": "Mounted Raider",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21"],
+      "groupKey": null,
+      "id": "186",
+      "killScore": 4,
+      "name": "Hellspawned Bulgore",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "188",
+      "killScore": null,
+      "name": "Flying Imp",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21"],
+      "groupKey": null,
+      "id": "189",
+      "killScore": 5,
+      "name": "Vile Executioner",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "21"],
+      "groupKey": null,
+      "id": "190",
+      "killScore": 1,
+      "name": "Sickle",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21"],
+      "groupKey": null,
+      "id": "191",
+      "killScore": 4,
+      "name": "Diabolical Hellcaller",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21"],
+      "groupKey": null,
+      "id": "192",
+      "killScore": 1,
+      "name": "Ritual Devotee",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21"],
+      "groupKey": null,
+      "id": "193",
+      "killScore": 3,
+      "name": "Profane Defiler",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "194",
+      "killScore": 0,
+      "name": "Invading Immolite",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "197",
+      "killScore": 0,
+      "name": "Demonic Portal",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5"],
+      "groupKey": null,
+      "id": "198",
+      "killScore": 0,
+      "name": "Moar'gore, Master of Sacrifice",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5"],
+      "groupKey": null,
+      "id": "199",
+      "killScore": 0,
+      "name": "Vun’Kahr, Heart of Tuzari",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5"],
+      "groupKey": null,
+      "id": "200",
+      "killScore": 0,
+      "name": "Prophet Ez'rath",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["5", "12", "21"],
+      "groupKey": null,
+      "id": "201",
+      "killScore": 3,
+      "name": "Bloodfang Panther",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "202",
+      "killScore": 0,
+      "name": "Twisted Root",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "240",
+      "killScore": 1,
+      "name": "Rubilite Focus",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["25"],
+      "groupKey": null,
+      "id": "241",
+      "killScore": 2,
+      "name": "Godfall Wardstone",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "242",
+      "killScore": 1,
+      "name": "Impatient Brawler",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["25"],
+      "groupKey": null,
+      "id": "243",
+      "killScore": 3,
+      "name": "Brutal Taskmaster",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["25"],
+      "groupKey": null,
+      "id": "244",
+      "killScore": 2,
+      "name": "Nezari Bolter",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["25"],
+      "groupKey": null,
+      "id": "245",
+      "killScore": 2,
+      "name": "Quarry Stalker",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["21", "25"],
+      "groupKey": null,
+      "id": "246",
+      "killScore": 1,
+      "name": "Dredge",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["25"],
+      "groupKey": null,
+      "id": "247",
+      "killScore": 5,
+      "name": "Cruel Warden",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["25"],
+      "groupKey": null,
+      "id": "248",
+      "killScore": 4,
+      "name": "Arcane Dominator",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["25"],
+      "groupKey": null,
+      "id": "249",
+      "killScore": 6,
+      "name": "Godstone Goliath",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "250",
+      "killScore": 2,
+      "name": "Volatile Rubilite",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "252",
+      "killScore": 3,
+      "name": "Fractal Golem",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "253",
+      "killScore": 0,
+      "name": "Cursed Reflection",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "255",
+      "killScore": 0,
+      "name": "Whispering Core",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "256",
+      "killScore": 0,
+      "name": "Overseer Yrsa",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "257",
+      "killScore": 0,
+      "name": "Slavetrader Brull",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "258",
+      "killScore": 0,
+      "name": "Heig the Chained",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "259",
+      "killScore": 4,
+      "name": "Blackburn Mantrader",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "260",
+      "killScore": null,
+      "name": "Sibling of Earth",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "261",
+      "killScore": 0,
+      "name": "Friendly Dummy",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "262",
+      "killScore": 0,
+      "name": "Training Dummy",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "264",
+      "killScore": 0,
+      "name": "Ruinous Star",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "265",
+      "killScore": null,
+      "name": "Enemy",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["24"],
+      "groupKey": null,
+      "id": "266",
+      "killScore": 3,
+      "name": "Speaker of Vexira",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["24"],
+      "groupKey": null,
+      "id": "267",
+      "killScore": 2,
+      "name": "Infected Eggbearer",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["24"],
+      "groupKey": null,
+      "id": "268",
+      "killScore": 5,
+      "name": "Carrion Horror",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "269",
+      "killScore": 0,
+      "name": "Grasping Pillar",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["25"],
+      "groupKey": null,
+      "id": "270",
+      "killScore": 0,
+      "name": "Vaerith Vorn",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": null,
+      "id": "274",
+      "killScore": 0,
+      "name": "Emissary of the Shadow Lord",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "275",
+      "killScore": 0,
+      "name": "Chicken",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": "CHICKEN",
+      "id": "276",
+      "killScore": 0,
+      "name": "Chicken",
+      "status": "ACTIVE",
+      "variant": "Small"
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": "CHICKEN",
+      "id": "277",
+      "killScore": 0,
+      "name": "Chicken",
+      "status": "ACTIVE",
+      "variant": "Medium"
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": "CHICKEN",
+      "id": "278",
+      "killScore": 0,
+      "name": "Chicken",
+      "status": "ACTIVE",
+      "variant": "Large"
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "279",
+      "killScore": 0,
+      "name": "Bloodstone Totem",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": null,
+      "id": "280",
+      "killScore": 20,
+      "name": "Ghorn the Avalanche",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": null,
+      "id": "281",
+      "killScore": 20,
+      "name": "Eira the White Witch",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": null,
+      "id": "282",
+      "killScore": 20,
+      "name": "Krumbug the Naughty",
+      "status": "INACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": null,
+      "id": "283",
+      "killScore": 0,
+      "name": "Winter Trickster Rat",
+      "status": "INACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": null,
+      "id": "284",
+      "killScore": 20,
+      "name": "Ghorn the Giant",
+      "status": "INACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [
+        "5",
+        "6",
+        "7",
+        "8",
+        "11",
+        "12",
+        "13",
+        "15",
+        "21",
+        "23",
+        "24",
+        "25",
+        "29",
+        "30",
+        "31",
+        "36"
+      ],
+      "groupKey": null,
+      "id": "286",
+      "killScore": 0,
+      "name": "Anomalous Orb",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "291",
+      "killScore": 0,
+      "name": "Boreal Wolf",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "292",
+      "killScore": 0,
+      "name": "Redhart Stag",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "293",
+      "killScore": 0,
+      "name": "Spiderling",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "294",
+      "killScore": 0,
+      "name": "Brogg's Messenger",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "295",
+      "killScore": 0,
+      "name": "Bonechopper",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "296",
+      "killScore": 0,
+      "name": "Rotheart Widow",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "297",
+      "killScore": 0,
+      "name": "Pillager",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "300",
+      "killScore": 0,
+      "name": "Invoker",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "301",
+      "killScore": 0,
+      "name": "Itsy Bitsy Spider",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "305",
+      "killScore": 0,
+      "name": "Frenzied Scavenger",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "306",
+      "killScore": 0,
+      "name": "Knife Prodder",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "307",
+      "killScore": 0,
+      "name": "Chicken",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "308",
+      "killScore": 0,
+      "name": "Lunk, the Bully",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "311",
+      "killScore": 0,
+      "name": "Grizzled Bear",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "312",
+      "killScore": 0,
+      "name": "Ashen Firestarter",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "23", "31"],
+      "groupKey": null,
+      "id": "313",
+      "killScore": 5,
+      "name": "Elder Glacial Bear",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["7", "12", "23", "31"],
+      "groupKey": null,
+      "id": "314",
+      "killScore": 2,
+      "name": "Dire Wolf",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["31"],
+      "groupKey": null,
+      "id": "315",
+      "killScore": 0,
+      "name": "Overlord Varux",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "11", "12", "29", "30", "31"],
+      "groupKey": null,
+      "id": "316",
+      "killScore": 2,
+      "name": "Sanguine Echo",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "30", "31"],
+      "groupKey": null,
+      "id": "317",
+      "killScore": 5,
+      "name": "Sanguine Crusher",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["30"],
+      "groupKey": null,
+      "id": "318",
+      "killScore": 0,
+      "name": "Xul’vorith, Sentinel of the Bloodbound Gate",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["30"],
+      "groupKey": null,
+      "id": "319",
+      "killScore": 0,
+      "name": "Han-Eth, Sentry of Xul",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "320",
+      "killScore": 0,
+      "name": "Vessel of Vel'korath",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["30"],
+      "groupKey": null,
+      "id": "321",
+      "killScore": 0,
+      "name": "Vel’korath the Sanctified, Vision of the Covenant",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "322",
+      "killScore": 0,
+      "name": "Blood Orb",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "323",
+      "killScore": 0,
+      "name": "Greater Clot Spawn",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "324",
+      "killScore": 0,
+      "name": "Clot Spawn",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "325",
+      "killScore": 0,
+      "name": "Crimson Abomination",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "29", "30", "31"],
+      "groupKey": null,
+      "id": "326",
+      "killScore": 5,
+      "name": "Heart of Corruption",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12", "15", "24", "29"],
+      "groupKey": null,
+      "id": "327",
+      "killScore": 3,
+      "name": "Forgotten Champion",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12", "24", "29"],
+      "groupKey": null,
+      "id": "328",
+      "killScore": 2,
+      "name": "Forlorn Acolyte",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["12", "15", "24", "29"],
+      "groupKey": null,
+      "id": "329",
+      "killScore": 2,
+      "name": "Restless Protector",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["29"],
+      "groupKey": null,
+      "id": "330",
+      "killScore": 0,
+      "name": "Xurath, Fist of the Warden",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "29", "30", "31"],
+      "groupKey": null,
+      "id": "331",
+      "killScore": 5,
+      "name": "Sanguine Oracle",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "29", "30", "31"],
+      "groupKey": null,
+      "id": "332",
+      "killScore": 3,
+      "name": "Stalking Grim",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "29", "30", "31"],
+      "groupKey": null,
+      "id": "333",
+      "killScore": 3,
+      "name": "Crimson Zealot",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "29", "30", "31"],
+      "groupKey": null,
+      "id": "334",
+      "killScore": 2,
+      "name": "Ravenous Brood",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "335",
+      "killScore": 0,
+      "name": "Blood Crystal",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["6", "29", "30", "31"],
+      "groupKey": null,
+      "id": "336",
+      "killScore": 4,
+      "name": "Ascended Bloodweaver",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": [],
+      "groupKey": null,
+      "id": "337",
+      "killScore": 0,
+      "name": "Sanguine Sybling",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["36"],
+      "groupKey": null,
+      "id": "339",
+      "killScore": 1,
+      "name": "Raptor Fledgling",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["36"],
+      "groupKey": null,
+      "id": "340",
+      "killScore": 4,
+      "name": "Savage Spiritualist",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11", "12", "24", "36"],
+      "groupKey": null,
+      "id": "341",
+      "killScore": 3,
+      "name": "Thornclaw Grizzly",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["11", "12", "13", "21", "24", "36"],
+      "groupKey": null,
+      "id": "342",
+      "killScore": 2,
+      "name": "Raging Razorback",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["36"],
+      "groupKey": null,
+      "id": "343",
+      "killScore": 3,
+      "name": "Wyldspeaker",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["36"],
+      "groupKey": null,
+      "id": "344",
+      "killScore": 2,
+      "name": "Fangstrider",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["36"],
+      "groupKey": null,
+      "id": "345",
+      "killScore": 1,
+      "name": "Groveblade",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["36"],
+      "groupKey": null,
+      "id": "346",
+      "killScore": 2,
+      "name": "Spear Centurion",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["36"],
+      "groupKey": null,
+      "id": "347",
+      "killScore": 5,
+      "name": "Feral Spiritclaw",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["36"],
+      "groupKey": null,
+      "id": "348",
+      "killScore": 5,
+      "name": "Elder Stormbane",
+      "status": "ACTIVE",
+      "variant": null
+    },
+    {
+      "dungeonIds": ["36"],
+      "groupKey": null,
+      "id": "349",
+      "killScore": 0,
+      "name": "Scrofa, Wild Incarnate",
+      "status": "ACTIVE",
+      "variant": null
+    }
+  ]
+}

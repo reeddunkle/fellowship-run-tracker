@@ -1,0 +1,135 @@
+{
+  "encounters": [
+    {
+      "dungeonId": "7",
+      "encounterId": "1",
+      "name": "Noor"
+    },
+    {
+      "dungeonId": "7",
+      "encounterId": "2",
+      "name": "Ancient Koros"
+    },
+    {
+      "dungeonId": "7",
+      "encounterId": "3",
+      "name": "Cithrel"
+    },
+    {
+      "dungeonId": "5",
+      "encounterId": "10",
+      "name": "Moar'gore, Master of Sacrifice"
+    },
+    {
+      "dungeonId": "5",
+      "encounterId": "11",
+      "name": "Vun'Kahr, the Thorned Maw"
+    },
+    {
+      "dungeonId": "5",
+      "encounterId": "12",
+      "name": "Prophet Ez'rath"
+    },
+    {
+      "dungeonId": "13",
+      "encounterId": "13",
+      "name": "First Mate Marrow"
+    },
+    {
+      "dungeonId": "13",
+      "encounterId": "14",
+      "name": "Bael'Aurum"
+    },
+    {
+      "dungeonId": "13",
+      "encounterId": "15",
+      "name": "Deathless Katrine"
+    },
+    {
+      "dungeonId": "23",
+      "encounterId": "20",
+      "name": "Fodir Kaldur"
+    },
+    {
+      "dungeonId": "23",
+      "encounterId": "21",
+      "name": "Chilgar the Drowned"
+    },
+    {
+      "dungeonId": "23",
+      "encounterId": "22",
+      "name": "Auga Handhafi"
+    },
+    {
+      "dungeonId": "12",
+      "encounterId": "26",
+      "name": "Warlord Brogg"
+    },
+    {
+      "dungeonId": "8",
+      "encounterId": "27",
+      "name": "Apostate Veras"
+    },
+    {
+      "dungeonId": "15",
+      "encounterId": "28",
+      "name": "Sinthara"
+    },
+    {
+      "dungeonId": "11",
+      "encounterId": "30",
+      "name": "Malgut the Fetid"
+    },
+    {
+      "dungeonId": "6",
+      "encounterId": "31",
+      "name": "Sin-Magir"
+    },
+    {
+      "dungeonId": "21",
+      "encounterId": "32",
+      "name": "Drazhul the Fleshbroker and Slavetrader Brull"
+    },
+    {
+      "dungeonId": "24",
+      "encounterId": "33",
+      "name": "Vexira"
+    },
+    {
+      "dungeonId": "25",
+      "encounterId": "34",
+      "name": "Godfall Titan"
+    },
+    {
+      "dungeonId": "29",
+      "encounterId": "35",
+      "name": "Xurath"
+    },
+    {
+      "dungeonId": "31",
+      "encounterId": "36",
+      "name": "Varux"
+    },
+    {
+      "dungeonId": "30",
+      "encounterId": "37",
+      "name": "Xul'Vorith"
+    },
+    {
+      "dungeonId": "30",
+      "encounterId": "38",
+      "name": "Han-Eth, Sentry of Xul"
+    },
+    {
+      "dungeonId": "30",
+      "encounterId": "39",
+      "name": "Vel'korath"
+    },
+    {
+      "dungeonId": "36",
+      "encounterId": "40",
+      "name": "Scrofa, Wild Incarnate"
+    }
+  ],
+  "steamBuildId": "27319798"
+}

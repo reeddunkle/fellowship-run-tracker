@@ -12,100 +12,57 @@
     "patches": []
   },
   "units": {
-    "additions": [
-      {
-        "dungeonIds": ["23"],
-        "groupKey": null,
-        "id": "16",
-        "name": "Coldbrine Elementalist",
-        "status": "ACTIVE",
-        "variant": null
-      },
-      {
-        "dungeonIds": ["23"],
-        "groupKey": "NIGHTMIST_FIEND",
-        "id": "17",
-        "name": "Nightmist Fiend",
-        "status": "ACTIVE",
-        "variant": "Boss"
-      },
-      {
-        "dungeonIds": ["23"],
-        "groupKey": null,
-        "id": "24",
-        "name": "Ice Tomb",
-        "status": "INACTIVE",
-        "variant": null
-      },
-      {
-        "dungeonIds": ["23"],
-        "groupKey": "NIGHTMIST_FIEND",
-        "id": "31",
-        "name": "Nightmist Fiend",
-        "status": "ACTIVE",
-        "variant": "Trash"
-      },
-      {
-        "dungeonIds": ["15"],
-        "groupKey": null,
-        "id": "112",
-        "name": "Gunpowder Rat",
-        "status": "INACTIVE",
-        "variant": null
-      },
-      {
-        "dungeonIds": ["11"],
-        "groupKey": "BLOODSTONE_TOTEM",
-        "id": "135",
-        "name": "Bloodstone Totem",
-        "status": "INACTIVE",
-        "variant": "Trash"
-      },
-      {
-        "dungeonIds": ["5"],
-        "groupKey": null,
-        "id": "184",
-        "name": "Chosen",
-        "status": "ACTIVE",
-        "variant": null
-      },
-      {
-        "dungeonIds": ["5"],
-        "groupKey": null,
-        "id": "202",
-        "name": "Twisted Root",
-        "status": "INACTIVE",
-        "variant": null
-      },
-      {
-        "dungeonIds": ["23"],
-        "groupKey": null,
-        "id": "269",
-        "name": "Grasping Pillar",
-        "status": "INACTIVE",
-        "variant": null
-      },
-      {
-        "dungeonIds": ["11"],
-        "groupKey": "BLOODSTONE_TOTEM",
-        "id": "279",
-        "name": "Bloodstone Totem",
-        "status": "INACTIVE",
-        "variant": "Boss"
-      }
-    ],
+    "additions": [],
     "patches": [
       {
-        "id": "15",
-        "dungeonIds": ["7", "8", "23", "31"]
+        "id": "17",
+        "dungeonIds": ["23"],
+        "groupKey": "NIGHTMIST_FIEND",
+        "variant": "Boss"
       },
       {
-        "id": "98",
-        "name": "Fading Deckhand"
+        "id": "24",
+        "dungeonIds": ["23"],
+        "status": "INACTIVE"
       },
       {
-        "id": "99",
-        "name": "Anguished Magister"
+        "id": "31",
+        "dungeonIds": ["23"],
+        "groupKey": "NIGHTMIST_FIEND",
+        "variant": "Trash"
+      },
+      {
+        "id": "112",
+        "dungeonIds": ["15"],
+        "status": "INACTIVE"
+      },
+      {
+        "id": "135",
+        "dungeonIds": ["11"],
+        "groupKey": "BLOODSTONE_TOTEM",
+        "status": "INACTIVE",
+        "variant": "Trash"
+      },
+      {
+        "id": "184",
+        "dungeonIds": ["5"]
+      },
+      {
+        "id": "202",
+        "dungeonIds": ["5"],
+        "status": "INACTIVE"
+      },
+      {
+        "id": "269",
+        "dungeonIds": ["23"],
+        "status": "INACTIVE"
+      },
+      {
+        "id": "279",
+        "dungeonIds": ["11"],
+        "groupKey": "BLOODSTONE_TOTEM",
+        "status": "INACTIVE",
+        "variant": "Boss"
       },
       {
         "id": "100",
@@ -116,30 +73,9 @@
         "dungeonIds": ["13", "15"]
       },
       {
-        "id": "110",
-        "dungeonIds": ["13", "15"],
-        "name": "Bleachbone Bouncer"
-      },
-      {
-        "id": "114",
-        "dungeonIds": ["13", "15"]
-      },
-      {
-        "id": "119",
-        "dungeonIds": ["13", "15"]
-      },
-      {
         "id": "120",
         "dungeonIds": ["12", "15", "21", "23"],
         "status": "INACTIVE"
-      },
-      {
-        "id": "126",
-        "dungeonIds": ["13", "15"]
-      },
-      {
-        "id": "127",
-        "dungeonIds": ["13", "15"]
       },
       {
         "id": "128",
@@ -147,171 +83,20 @@
         "name": "Barbarous Lasher"
       },
       {
-        "id": "139",
-        "name": "Bloodstone Colossus"
-      },
-      {
         "id": "142",
         "name": "Corrupted Dawnbloom"
-      },
-      {
-        "id": "160",
-        "dungeonIds": ["7", "8", "23", "31"]
       },
       {
         "id": "161",
         "dungeonIds": ["7", "8", "23", "31"]
       },
       {
-        "id": "164",
-        "name": "Icewyrm Sentinel"
-      },
-      {
-        "id": "165",
-        "name": "Eldrin Swordsman"
-      },
-      {
-        "id": "167",
-        "dungeonIds": ["7", "8", "31"],
-        "name": "Al'zerac Corruptor"
-      },
-      {
         "id": "182",
-        "dungeonIds": ["5", "11", "21"],
-        "name": "Wild Bloom"
-      },
-      {
-        "id": "199",
-        "name": "Vun’Kahr, Heart of Tuzari"
-      },
-      {
-        "id": "243",
-        "name": "Brutal Taskmaster"
-      },
-      {
-        "id": "247",
-        "name": "Cruel Warden"
-      },
-      {
-        "id": "248",
-        "name": "Arcane Dominator"
-      },
-      {
-        "id": "249",
-        "name": "Godstone Goliath"
+        "dungeonIds": ["5", "11", "21"]
       },
       {
         "id": "260",
         "dungeonIds": ["6", "7", "11", "12", "15", "21", "23", "25", "31"]
-      },
-      {
-        "id": "274",
-        "dungeonIds": [
-          "5",
-          "6",
-          "7",
-          "8",
-          "11",
-          "12",
-          "13",
-          "15",
-          "21",
-          "23",
-          "24",
-          "25",
-          "29",
-          "30",
-          "31",
-          "36"
-        ]
-      },
-      {
-        "id": "276",
-        "dungeonIds": [
-          "5",
-          "6",
-          "7",
-          "8",
-          "11",
-          "12",
-          "13",
-          "15",
-          "21",
-          "23",
-          "24",
-          "25",
-          "29",
-          "30",
-          "31",
-          "36"
-        ]
-      },
-      {
-        "id": "277",
-        "dungeonIds": [
-          "5",
-          "6",
-          "7",
-          "8",
-          "11",
-          "12",
-          "13",
-          "15",
-          "21",
-          "23",
-          "24",
-          "25",
-          "29",
-          "30",
-          "31",
-          "36"
-        ]
-      },
-      {
-        "id": "278",
-        "dungeonIds": [
-          "5",
-          "6",
-          "7",
-          "8",
-          "11",
-          "12",
-          "13",
-          "15",
-          "21",
-          "23",
-          "24",
-          "25",
-          "29",
-          "30",
-          "31",
-          "36"
-        ]
-      },
-      {
-        "id": "281",
-        "dungeonIds": [
-          "5",
-          "6",
-          "7",
-          "8",
-          "11",
-          "12",
-          "13",
-          "15",
-          "21",
-          "23",
-          "24",
-          "25",
-          "29",
-          "30",
-          "31",
-          "36"
-        ]
-      },
-      {
-        "id": "313",
-        "dungeonIds": ["7", "23", "31"]
       },
       {
         "id": "316",
