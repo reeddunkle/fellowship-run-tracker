@@ -27,9 +27,7 @@ import { type LiveSplitGatewayTransport } from "./node-live-split-gateway-transp
 const RESPONSE_TIMEOUT = "5 seconds";
 
 export type LiveSplitGatewayRequestError =
-  | Cause.TimeoutError
-  | LiveSplitGatewayUnavailableError
-  | Socket.SocketError;
+  Cause.TimeoutError | LiveSplitGatewayUnavailableError | Socket.SocketError;
 
 export type LiveSplitGatewayClientUnavailabilityCause =
   Cause.Cause<LiveSplitGatewayRequestError>;

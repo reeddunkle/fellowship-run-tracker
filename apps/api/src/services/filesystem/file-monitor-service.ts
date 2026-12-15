@@ -187,8 +187,7 @@ const makeFileMonitor = E.gen(function* () {
 
   const readLeadingText = (file: FileData) => {
     return readFileRange({
-      bytesToRead:
-        file.size < LEADING_TEXT_BYTES ? file.size : LEADING_TEXT_BYTES,
+      bytesToRead: ByteSize.min(file.size, LEADING_TEXT_BYTES),
       filePath: file.filePath,
       offset: ByteSize.bytes(0),
     }).pipe(

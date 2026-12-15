@@ -4,8 +4,7 @@ import { type DungeonRunNotFoundError } from "@frt/db/errors/dungeon-run-error.t
 import { type UnexpectedDatabaseError } from "@frt/db/errors/unexpected-database-error.ts";
 
 export type DungeonRunObservationDAOErrorReason =
-  | DungeonRunNotFoundError
-  | UnexpectedDatabaseError;
+  DungeonRunNotFoundError | UnexpectedDatabaseError;
 
 export class DungeonRunObservationDAOError extends Data.TaggedError(
   "DungeonRunObservationDAOError",

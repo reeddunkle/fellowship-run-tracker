@@ -79,8 +79,7 @@ export type LiveSplitGatewayRequestCommandInput =
     };
 
 export type LiveSplitGatewayCommandInput =
-  | LiveSplitGatewayRequestCommandInput
-  | LiveSplitGatewaySendCommandInput;
+  LiveSplitGatewayRequestCommandInput | LiveSplitGatewaySendCommandInput;
 
 type LiveSplitCommandWithArgument = Extract<
   LiveSplitGatewayCommandInput,

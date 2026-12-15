@@ -3,10 +3,7 @@ import { FELLOWSHIP_LOGS_POINT_POLICY_VERSION } from "@frt/shared/fellowship-log
 export type FellowshipLogsPointPool = "APPLICATION" | "DATABASE" | "USER";
 
 type FellowshipLogsSubscription =
-  | "GOLD"
-  | "PLATINUM"
-  | "SILVER"
-  | "UNSUBSCRIBED";
+  "GOLD" | "PLATINUM" | "SILVER" | "UNSUBSCRIBED";
 
 export const FELLOWSHIP_LOGS_BETA_POINT_POLICY = {
   effectiveDate: "2026-10-20",

@@ -23,9 +23,7 @@ import { makeQuery } from "@frt/api/services/fellowship-logs-gateway/query/make-
 import { type FellowshipLogsGatewayQueryError } from "@frt/api/services/fellowship-logs-gateway/validation/fellowship-logs-gateway-graphql-schema.ts";
 
 export type FellowshipLogsPointSystemOptInResult =
-  | "NOT_REQUIRED"
-  | "OPT_IN_REQUIRED"
-  | "OPTED_IN";
+  "NOT_REQUIRED" | "OPT_IN_REQUIRED" | "OPTED_IN";
 
 export type CheckPointSystemOptInError =
   | Exclude<

@@ -63,8 +63,7 @@ export type FellowshipLogsSessionTokens = {
 };
 
 type FellowshipLogsSessionUnavailableReason =
-  | "ClientRevoked"
-  | "ProfileUnavailable";
+  "ClientRevoked" | "ProfileUnavailable";
 
 export type FellowshipLogsCredentials =
   | {
@@ -123,12 +122,10 @@ type SetPointSystemOptInRequiredOptions = {
 type FellowshipLogsSessionUpdate = "SESSION_CHANGED" | "UPDATED";
 
 type ConnectionOperationError =
-  | FellowshipLogsConnectionError
-  | LocalProtectionAcknowledgementRequiredError;
+  FellowshipLogsConnectionError | LocalProtectionAcknowledgementRequiredError;
 
 type InstallConnectionError =
-  | ConnectionOperationError
-  | FellowshipLogsConnectionChangedError;
+  ConnectionOperationError | FellowshipLogsConnectionChangedError;
 
 export type FellowshipLogsConnectionShape = {
   readonly changes: Stream.Stream<number>;

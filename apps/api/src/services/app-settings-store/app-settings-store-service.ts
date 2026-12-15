@@ -30,9 +30,7 @@ export type AppSettingsValue = {
 };
 
 export type AppSettingsStoreSetError =
-  | AppSettingDAOError
-  | LiveSplitSettingDAOError
-  | SqlError.SqlError;
+  AppSettingDAOError | LiveSplitSettingDAOError | SqlError.SqlError;
 
 export type AppSettingsStoreShape = {
   readonly get: () => E.Effect<AppSettingsValue>;

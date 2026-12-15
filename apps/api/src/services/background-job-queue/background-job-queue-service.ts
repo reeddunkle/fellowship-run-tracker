@@ -55,8 +55,7 @@ type ResumeWaitingBackgroundJobsOptions = {
 };
 
 type BackgroundJobQueueCommandError =
-  | BackgroundJobQueueError
-  | BackgroundJobQueueNotFoundError;
+  BackgroundJobQueueError | BackgroundJobQueueNotFoundError;
 
 export type BackgroundJobQueueShape = {
   readonly cancel: (

@@ -23,8 +23,7 @@ export type FellowshipLogsLookupWorkflowCost = {
 };
 
 type FellowshipLogsLookupWorkflowDAOError =
-  | Schema.SchemaError
-  | SqlError.SqlError;
+  Schema.SchemaError | SqlError.SqlError;
 
 export type ClaimFellowshipLogsLookupWorkflowResult =
   | {

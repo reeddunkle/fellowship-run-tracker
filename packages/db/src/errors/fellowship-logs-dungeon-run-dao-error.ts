@@ -4,8 +4,7 @@ import { type DungeonRunNotReturnedAfterInsertError } from "@frt/db/errors/dunge
 import { type UnexpectedDatabaseError } from "@frt/db/errors/unexpected-database-error.ts";
 
 export type FellowshipLogsDungeonRunDAOErrorReason =
-  | DungeonRunNotReturnedAfterInsertError
-  | UnexpectedDatabaseError;
+  DungeonRunNotReturnedAfterInsertError | UnexpectedDatabaseError;
 
 export class FellowshipLogsDungeonRunDAOError extends Data.TaggedError(
   "FellowshipLogsDungeonRunDAOError",

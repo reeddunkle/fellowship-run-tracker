@@ -98,15 +98,12 @@
       "correctness": {
         "useImportExtensions": "on"
       },
-      "nursery": {
-        "noContinue": "on",
-        "noShadow": "on"
-      },
       "performance": {
         "noAccumulatingSpread": "on",
         "noBarrelFile": "on"
       },
       "style": {
+        "noContinue": "on",
         "noEnum": "on",
         "noExportedImports": "on",
         "noParameterAssign": "on",
@@ -133,8 +130,14 @@
       },
       "suspicious": {
         "noDoubleEquals": "on",
+        "noShadow": "on",
         "useIsArray": "on"
       }
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
     }
   },
   "overrides": [

@@ -1,5 +1,5 @@
-import { type RendererLogEntry } from "@frt/shared/electron-renderer/renderer-log-entry-schema.ts";
 import { type AppStateRpcRequest } from "@frt/shared/app-state/app-state-rpc.ts";
+import { type RendererLogEntry } from "@frt/shared/electron-renderer/renderer-log-entry-schema.ts";
 
 declare global {
   interface Window {

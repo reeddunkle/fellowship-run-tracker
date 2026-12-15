@@ -18,8 +18,7 @@ import {
 } from "@frt/shared/fellowship-logs/fellowship-logs-connection-schema.ts";
 
 type FellowshipLogsAuthorizationTransactionDAOError =
-  | Schema.SchemaError
-  | SqlError.SqlError;
+  Schema.SchemaError | SqlError.SqlError;
 
 type FellowshipLogsAuthorizationTransactionDAOValue = {
   readonly clientId: FellowshipLogsClientId;

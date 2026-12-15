@@ -18,8 +18,7 @@ type BackgroundJobIdOptions = {
 };
 
 type BackgroundJobQueueCommandError =
-  | BackgroundJobQueueError
-  | BackgroundJobQueueNotFoundError;
+  BackgroundJobQueueError | BackgroundJobQueueNotFoundError;
 
 export type BackgroundJobShape = {
   readonly cancel: (

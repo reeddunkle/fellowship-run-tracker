@@ -17,8 +17,7 @@ type DungeonRunHistoryOptions = {
 };
 
 export type DungeonRunHistoryError =
-  | DungeonRunApiResponseError
-  | DungeonRunStoreError;
+  DungeonRunApiResponseError | DungeonRunStoreError;
 
 export type DungeonRunHistoryShape = {
   readonly deleteHistory: (

@@ -20,8 +20,7 @@ type DungeonRunTableRequirementRow = {
 };
 
 export type DungeonRunTableRow =
-  | DungeonRunTableMilestoneRow
-  | DungeonRunTableRequirementRow;
+  DungeonRunTableMilestoneRow | DungeonRunTableRequirementRow;
 
 const UndefinedLastNumberOrder = Order.make<number | undefined>(
   (left, right) => {

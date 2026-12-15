@@ -23,9 +23,7 @@ import { type DungeonRunId } from "@frt/shared/dungeon-run/dungeon-run-id-schema
 const STARTED_AT = DateTime.makeUnsafe("2026-09-05T16:00:00.000Z");
 
 type Persistence =
-  | BackgroundJobDAO
-  | DungeonRunStore
-  | FellowshipLogsResponseDAO;
+  BackgroundJobDAO | DungeonRunStore | FellowshipLogsResponseDAO;
 
 function runSession<A, Error>(
   databaseFilename: string,

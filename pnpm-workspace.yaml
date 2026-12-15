@@ -40,7 +40,7 @@ allowBuilds:
 
 catalogs:
   biome:
-    "@biomejs/biome": "2.3.4"
+    "@biomejs/biome": "2.6.11"
   effect:
     # Match versions
     "@effect/platform-node": "4.2.0"

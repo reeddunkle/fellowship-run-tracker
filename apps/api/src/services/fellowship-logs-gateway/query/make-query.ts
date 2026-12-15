@@ -8,8 +8,7 @@ const OPERATION_HEADER_PATTERN =
   /^(\s*query(?:\s+\w+)?(?:\s*\([^)]*\))?)(\s*\{)/;
 
 export type FellowshipLogsGatewayQueryCapability =
-  | "UNCLASSIFIED"
-  | "USER_POINT_ELIGIBLE";
+  "UNCLASSIFIED" | "USER_POINT_ELIGIBLE";
 
 export type FellowshipLogsGatewayQuery = {
   readonly capability: FellowshipLogsGatewayQueryCapability;

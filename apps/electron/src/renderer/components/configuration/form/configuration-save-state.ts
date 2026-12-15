@@ -24,8 +24,7 @@ export type ConfigurationExistingSaveState = {
 };
 
 export type ConfigurationSaveState =
-  | ConfigurationCreateSaveState
-  | ConfigurationExistingSaveState;
+  ConfigurationCreateSaveState | ConfigurationExistingSaveState;
 
 function getCanonicalJson(
   configuration: ConfigurationApiConfiguration,

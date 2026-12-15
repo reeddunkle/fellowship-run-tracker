@@ -92,8 +92,7 @@ export type StartAuthorizationError =
   | LocalProtectionAcknowledgementRequiredError;
 
 type FellowshipLogsAuthorizationPointSystemOptIn =
-  | FellowshipLogsPointSystemOptInResult
-  | "UNCHECKED";
+  FellowshipLogsPointSystemOptInResult | "UNCHECKED";
 
 type CompleteAuthorizationOptions = {
   readonly callbackUrl: string;
